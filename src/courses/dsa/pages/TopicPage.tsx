@@ -171,7 +171,7 @@ export const DSATopicPage = () => {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
-                    className={`space-y-8 p-4 md:p-8 max-w-4xl mx-auto ${isFullscreen ? 'max-w-none pb-24 md:pb-12' : ''}`}
+                    className={`space-y-8 p-4 md:p-8 lg:p-12 max-w-7xl mx-auto ${isFullscreen ? 'max-w-none pb-24 md:pb-12' : ''}`}
                 >
 
 
@@ -225,7 +225,7 @@ export const DSATopicPage = () => {
                     )}
 
                     {/* Educational Content */}
-                    <div className="text-xl leading-relaxed font-hand text-ink">
+                    <div className="text-xl leading-relaxed text-slate-800">
                         {currentSection.content}
                     </div>
 
