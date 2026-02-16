@@ -3,7 +3,7 @@ import { useOutletContext, useNavigate } from 'react-router-dom';
 import { Topic, LayoutContextType } from '../../../types';
 import { AnimationCanvas } from '../components/AnimationEngine/AnimationCanvas';
 import { TeacherNote, SketchyHighlight, SketchyBox, SketchyButton } from '../../../components/Controls/SketchyComponents';
-import { Lightbulb, AlertTriangle, CheckCircle2, Languages, PanelLeftClose, PanelLeftOpen, Maximize, Minimize } from 'lucide-react';
+import { Lightbulb, AlertTriangle, CheckCircle2, Languages, PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, ChevronRight } from 'lucide-react';
 import { QuizComponent } from '../../dsa/components/Quiz';
 import { COURSE_MODULES } from '../data';
 
@@ -97,24 +97,76 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
   const displayRevisionHook = isTranslated && topic.telugu ? topic.telugu.revisionHook : topic.revisionHook;
   const displayStory = isTranslated && topic.telugu && topic.telugu.story ? topic.telugu.story : topic.story;
 
+  const currentModule = COURSE_MODULES.find(m => m.topics.some(t => t.id === topic.id));
+  const moduleTitle = currentModule ? currentModule.title : 'DBMS Module';
+
   return (
     <div ref={componentRef} className={isFullscreen ? 'bg-white overflow-y-auto h-screen w-full' : ''}>
-      <div className={`max-w-7xl mx-auto p-4 md:p-8 lg:p-12 ${isFullscreen ? 'max-w-none' : ''}`}>
-        {/* Floating Exit Focus Button */}
-        {isFullscreen && (
-          <div className="fixed top-4 right-6 z-50 group">
-            <button
-              onClick={toggleFullscreen}
-              className="bg-black/10 hover:bg-black/80 text-black hover:text-white backdrop-blur-sm border border-black/10 rounded-full p-2 flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md group-hover:pr-4 group-hover:w-auto w-10 h-10 overflow-hidden"
-              title="Exit Focus Mode"
-            >
-              <Minimize size={18} className="shrink-0" />
-              <span className="font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 w-0 group-hover:w-auto transition-all duration-300 ml-0 group-hover:ml-2 text-sm overflow-hidden">
-                Exit Focus
-              </span>
-            </button>
+
+      {/* Focus Mode Header */}
+      {isFullscreen && (
+        <div className="bg-white/90 backdrop-blur-sm border-b border-slate-100 p-4 sticky top-0 z-50 shadow-sm">
+          <div className="max-w-7xl mx-auto pr-4 md:pr-48 text-center md:text-left">
+            <div className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1">
+              {moduleTitle}
+            </div>
+            <h1 className="text-xl md:text-2xl font-black text-slate-800 leading-tight">
+              {displayTitle}
+            </h1>
           </div>
-        )}
+        </div>
+      )}
+      {/* Floating Focus Mode Controls - Direct child of fullscreen element */}
+      {isFullscreen && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:top-6 md:right-6 md:left-auto md:translate-x-0 z-[100] flex items-center gap-3 bg-black/90 md:bg-white/10 p-2 rounded-full backdrop-blur-md border border-white/20 shadow-2xl animate-in fade-in zoom-in duration-300">
+
+          {/* Previous Topic Button */}
+          {prevTopic && (
+            <button
+              onClick={(e) => { e.stopPropagation(); navigateToTopic(prevTopic.slug); }}
+              className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
+              title="Previous Topic"
+            >
+              <ChevronLeft size={24} />
+            </button>
+          )}
+
+          {/* Next Topic Button */}
+          {nextTopic && (
+            <button
+              onClick={(e) => { e.stopPropagation(); navigateToTopic(nextTopic.slug); }}
+              className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
+              title="Next Topic"
+            >
+              <ChevronRight size={24} />
+            </button>
+          )}
+
+          {/* Translate Button */}
+          {topic.telugu && (
+            <button
+              onClick={(e) => { e.stopPropagation(); setIsTranslated(!isTranslated); }}
+              className={`p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95 ${isTranslated ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white/10 md:bg-black/80 hover:bg-black text-white'}`}
+              title="Toggle Translation"
+            >
+              <Languages size={24} />
+            </button>
+          )}
+
+          <div className="w-px h-8 bg-white/20 mx-1"></div>
+
+          <button
+            onClick={(e) => { e.stopPropagation(); toggleFullscreen(); }}
+            className="bg-red-500/90 hover:bg-red-600 text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
+            title="Exit Focus Mode"
+          >
+            <Minimize size={24} />
+          </button>
+        </div>
+      )}
+
+      {/* Add padding bottom on mobile fullscreen to prevent content hidden behind controls */}
+      <div className={`max-w-7xl mx-auto p-4 md:p-8 lg:p-12 ${isFullscreen ? 'max-w-none pb-24 md:pb-12' : ''}`}>
 
         {/* Top Navigation - Hidden in Focus Mode */}
         {!isFullscreen && (
@@ -170,8 +222,8 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
               </div>
             </div>
 
-            {/* Translate Button for Module 1 and 2 */}
-            {(isModule1 || isModule2) && topic.telugu && (
+            {/* Translate Button for Module 1, 2, 3, 4, 5, 6 */}
+            {topic.telugu && (
               <SketchyButton
                 onClick={() => setIsTranslated(!isTranslated)}
                 active={isTranslated}
@@ -304,7 +356,7 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
                 <span className="bg-black text-white px-3 py-1 text-sm font-bold transform -rotate-2">CHECK YOUR KNOWLEDGE</span>
                 <h3 className="text-3xl font-black text-slate-800">Topic Quiz</h3>
               </div>
-              <QuizComponent mcqs={topic.mcqs} onComplete={handleQuizComplete} />
+              <QuizComponent key={topic.id} mcqs={topic.mcqs} onComplete={handleQuizComplete} />
             </div>
           )}
 

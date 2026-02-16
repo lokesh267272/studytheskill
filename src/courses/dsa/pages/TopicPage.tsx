@@ -7,7 +7,7 @@ import { QuizComponent } from '../components/Quiz';
 import { motion } from 'framer-motion';
 import { SketchyButton } from '../../../components/Controls/SketchyComponents';
 import { useSEO } from '../../../hooks/useSEO';
-import { PanelLeftClose, PanelLeftOpen, Maximize, Minimize } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, ChevronRight } from 'lucide-react';
 
 // Helper to slugify text (must match dsaMeta.ts logic)
 const slugify = (text: string) => {
@@ -102,6 +102,58 @@ export const DSATopicPage = () => {
             ref={componentRef}
             className={isFullscreen ? 'bg-white overflow-y-auto h-screen w-full' : ''}
         >
+            {/* Floating Focus Mode Controls - Direct child of fullscreen element */}
+            {isFullscreen && (
+                <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:top-6 md:right-6 md:left-auto md:translate-x-0 z-[100] flex items-center gap-3 bg-black/90 md:bg-white/10 p-2 rounded-full backdrop-blur-md border border-white/20 shadow-2xl animate-in fade-in zoom-in duration-300">
+
+                    {/* Previous Topic Button */}
+                    {prevSection && (
+                        <button
+                            onClick={(e) => { e.stopPropagation(); navigateToSection(prevSection); }}
+                            className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
+                            title="Previous Topic"
+                        >
+                            <ChevronLeft size={24} />
+                        </button>
+                    )}
+
+                    {/* Next Topic Button */}
+                    {nextSection && (
+                        <button
+                            onClick={(e) => { e.stopPropagation(); navigateToSection(nextSection); }}
+                            className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
+                            title="Next Topic"
+                        >
+                            <ChevronRight size={24} />
+                        </button>
+                    )}
+
+                    <div className="w-px h-8 bg-white/20 mx-1"></div>
+
+                    <button
+                        onClick={(e) => { e.stopPropagation(); toggleFullscreen(); }}
+                        className="bg-red-500/90 hover:bg-red-600 text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
+                        title="Exit Focus Mode"
+                    >
+                        <Minimize size={24} />
+                    </button>
+                </div>
+            )}
+
+            {/* Focus Mode Header */}
+            {isFullscreen && currentSection && (
+                <div className="bg-white/90 backdrop-blur-sm border-b border-gray-200 p-4 sticky top-0 z-40 shadow-sm">
+                    <div className="max-w-4xl mx-auto pr-4 md:pr-48 text-center md:text-left">
+                        <div className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1">
+                            {currentSection.module}
+                        </div>
+                        <h1 className="text-xl md:text-3xl font-black text-slate-800 leading-tight">
+                            {currentSection.title}
+                        </h1>
+                    </div>
+                </div>
+            )}
+
             {!currentSection ? (
                 <div className="p-8 text-center">
                     Topic not found.
@@ -119,23 +171,9 @@ export const DSATopicPage = () => {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
-                    className={`space-y-8 p-4 md:p-8 max-w-4xl mx-auto ${isFullscreen ? 'max-w-none' : ''}`}
+                    className={`space-y-8 p-4 md:p-8 max-w-4xl mx-auto ${isFullscreen ? 'max-w-none pb-24 md:pb-12' : ''}`}
                 >
-                    {/* Floating Exit Focus Button */}
-                    {isFullscreen && (
-                        <div className="fixed top-4 right-6 z-50 group">
-                            <button
-                                onClick={toggleFullscreen}
-                                className="bg-black/10 hover:bg-black/80 text-black hover:text-white backdrop-blur-sm border border-black/10 rounded-full p-2 flex items-center justify-center transition-all duration-300 shadow-sm hover:shadow-md group-hover:pr-4 group-hover:w-auto w-10 h-10 overflow-hidden"
-                                title="Exit Focus Mode"
-                            >
-                                <Minimize size={18} className="shrink-0" />
-                                <span className="font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 w-0 group-hover:w-auto transition-all duration-300 ml-0 group-hover:ml-2 text-sm overflow-hidden">
-                                    Exit Focus
-                                </span>
-                            </button>
-                        </div>
-                    )}
+
 
                     {/* Top Navigation - Hidden in Focus Mode */}
                     {!isFullscreen && (
