@@ -1,26 +1,16 @@
 import React, { useState } from 'react';
 import { Navbar } from './Layout/Navbar';
 import { Sidebar } from './Sidebar/Sidebar';
-import { Outlet, Navigate, useLocation } from 'react-router-dom';
-import { COURSE_MODULES } from '../data/conceptMeta';
-import { DSA_MODULES } from '../dsa/dsaMeta';
+import { Outlet, useLocation } from 'react-router-dom';
+import { COURSES } from '../courses/registry';
 
 export const MainLayout = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const location = useLocation();
 
-    // Determine context (DBMS or DSA) based on URL
-    const isDSA = location.pathname.startsWith('/dsa');
-
-    // Config based on context
-    const currentModules = isDSA ? DSA_MODULES : COURSE_MODULES;
-    const basePath = isDSA ? '/dsa' : '/dbms';
-    const sidebarTitle = isDSA ? (
-        <>DSA <br /> SKETCHY GUIDE</>
-    ) : (
-        <>DBMS <br /> MASTER</>
-    );
+    // Find the current course from URL
+    const currentCourse = COURSES.find(c => location.pathname.startsWith(c.basePath)) || COURSES[0];
 
     const mainRef = React.useRef<HTMLElement>(null);
 
@@ -45,9 +35,10 @@ export const MainLayout = () => {
                     isOpen={sidebarOpen}
                     onToggle={() => setSidebarOpen(!sidebarOpen)}
                     isCollapsed={isSidebarCollapsed}
-                    modules={currentModules}
-                    title={sidebarTitle}
-                    basePath={basePath}
+                    modules={currentCourse.modules}
+                    title={currentCourse.sidebarTitle}
+                    basePath={currentCourse.basePath}
+                    revisionPath={currentCourse.revisionPath}
                 />
 
                 <main ref={mainRef} className="flex-1 overflow-y-auto w-full relative">
@@ -58,7 +49,7 @@ export const MainLayout = () => {
 
                     {/* Footer Credit */}
                     <div className="w-full text-center py-4 text-xs text-slate-400 font-mono border-t border-slate-200 bg-white/50 backdrop-blur-sm z-10 relative">
-                        Core Concept Mastery • {isDSA ? 'DSA Module' : 'DBMS Module'}
+                        Core Concept Mastery • {currentCourse.name} Module
                     </div>
                 </main>
             </div>

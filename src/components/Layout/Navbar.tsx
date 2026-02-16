@@ -1,5 +1,7 @@
 import React from 'react';
-import { Search, Menu, Code, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Search, Menu, Code } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { COURSES } from '../../courses/registry';
 
 interface NavbarProps {
     sidebarOpen: boolean;
@@ -14,8 +16,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     isSidebarCollapsed = false,
     setIsSidebarCollapsed
 }) => {
-    const courses: string[] = [];
     const [searchOpen, setSearchOpen] = React.useState(false);
+    const location = useLocation();
 
     return (
         <div className="flex flex-col w-full z-50 sticky top-0">
@@ -71,33 +73,30 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
             </div>
 
-            {/* Secondary Bar - Horizontal Scrollable Courses */}
+            {/* Secondary Bar - Dynamic Course Links from Registry */}
             <div className="bg-[#1D2A35] text-white overflow-x-auto whitespace-nowrap scrollbar-hide">
                 <div className="flex px-2">
-                    {courses.map((course) => (
-                        <a
-                            href={`#${course.toLowerCase()}`}
-                            key={course}
-                            className={`
-                                px-4 py-3 text-sm hover:bg-black/30 transition-colors block !text-white
-                                ${course === 'SQL' ? 'bg-[#04AA6D] hover:bg-[#04AA6D]' : ''} 
-                            `}
-                        >
-                            {course}
-                        </a>
-                    ))}
-                    <a
-                        href="/dbms"
-                        className="px-4 py-3 text-sm bg-[#04AA6D] hover:bg-[#059862] transition-colors font-bold block !text-white"
-                    >
-                        DBMS
-                    </a>
-                    <a
-                        href="/dsa"
-                        className="px-4 py-3 text-sm bg-[#FF5722] hover:bg-[#E64A19] transition-colors font-bold block !text-white"
-                    >
-                        DSA
-                    </a>
+                    {COURSES.map((course) => {
+                        const isActive = location.pathname.startsWith(course.basePath);
+                        return (
+                            <a
+                                href={course.basePath}
+                                key={course.id}
+                                className={`px-4 py-3 text-sm transition-colors font-bold block !text-white`}
+                                style={{
+                                    backgroundColor: isActive ? course.color : 'transparent',
+                                }}
+                                onMouseEnter={(e) => {
+                                    if (!isActive) e.currentTarget.style.backgroundColor = course.color + '80';
+                                }}
+                                onMouseLeave={(e) => {
+                                    if (!isActive) e.currentTarget.style.backgroundColor = 'transparent';
+                                }}
+                            >
+                                {course.name}
+                            </a>
+                        );
+                    })}
                 </div>
             </div>
         </div>

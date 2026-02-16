@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { COURSE_MODULES } from '../../data/conceptMeta';
 import { Module, Topic } from '../../types';
 import { CheckSquare } from 'lucide-react';
 
@@ -12,6 +11,7 @@ interface Props {
     title: React.ReactNode;
     subtitle?: string;
     basePath: string; // e.g. /dbms or /dsa
+    revisionPath?: string; // Optional revision link
 }
 
 export const Sidebar: React.FC<Props> = ({
@@ -21,7 +21,8 @@ export const Sidebar: React.FC<Props> = ({
     modules,
     title,
     subtitle = "Core Concepts Mastery",
-    basePath
+    basePath,
+    revisionPath
 }) => {
     const { topicSlug } = useParams();
 
@@ -72,10 +73,10 @@ export const Sidebar: React.FC<Props> = ({
                         </div>
                     ))}
 
-                    {basePath === '/dbms' && (
+                    {revisionPath && (
                         <div className="pt-4 border-t-2 border-dashed border-slate-300">
                             <Link
-                                to="/dbms/revision"
+                                to={revisionPath}
                                 onClick={() => {
                                     if (window.innerWidth < 768) onToggle();
                                 }}
