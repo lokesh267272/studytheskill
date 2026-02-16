@@ -1,4 +1,5 @@
 import { Module } from '../../../types';
+import { module7Telugu } from './data_module7_telugu';
 
 export const module7: Module = {
     id: 'm7',
@@ -11,6 +12,15 @@ export const module7: Module = {
             definition: 'Joins are how we stitch tables back together. Inner Join finds matches. Left Join keeps everyone from the left (even without a match). Full Join keeps absolutely everyone.',
             why: 'Data is split into pieces to save space. Joins let us recombine them dynamically only when we need to see the full picture.',
             example: 'Inner Join: Show me students WITH a library card. Left Join: Show me ALL students, even those who haven\'t borrowed a book yet.',
+            story: `Think of **Venn Diagrams** or Puzzle Pieces.
+            
+            **Inner Join:** The intersection. Only where the two circles overlap. (Only Students who *have* a Library Card).
+            
+            **Left Join:** The entire Left circle, plus any overlapping part of the Right circle. If there is no overlap, the Right side is blank (NULL). (All Students, whether they have a card or not).
+            
+            **Right Join:** The entire Right circle.
+            
+            **Full Outer Join:** Everything in both circles. If they match, great. If not, show them anyway with NULLs on the missing side.`,
             belAngle: {
                 questionStyle: 'Which join returns all rows from both tables, filling NULLs where there is no match?',
                 answer: 'Full Outer Join.',
@@ -59,3 +69,9 @@ export const module7: Module = {
         }
     ]
 };
+
+// Merge Telugu content
+module7.topics = module7.topics.map(topic => ({
+    ...topic,
+    telugu: module7Telugu[topic.id]
+}));

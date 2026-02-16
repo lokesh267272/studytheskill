@@ -1,4 +1,5 @@
 import { Module } from '../../../types';
+import { module10Telugu } from './data_module10_telugu';
 
 export const module10: Module = {
     id: 'm10',
@@ -11,6 +12,14 @@ export const module10: Module = {
             definition: 'A Trigger is a "magic trap" that waits for an event. When you Insert, Update, or Delete, it springs into action automatically without you asking.',
             why: 'Great for automation! You don\'t want to trust users to remember to log changes. The database does it for you in the background.',
             example: 'If someone deletes a "Student", the Trigger automatically copies their file to a "Deleted Students Archive" for safety.',
+            story: `Think of a **Motion Sensor Light**.
+            
+            You don't have to flip the switch.
+            The moment you walk into the room (**Event**: INSERT/UPDATE), the light turns on automatically (**Action**).
+            
+            In a database:
+            The moment someone changes a Salary (**Event**), the Trigger wakes up and writes an entry in the Audit Log (**Action**). "Hey, User X changed the salary!".
+            It happens behind the scenes, instantly.`,
             belAngle: {
                 questionStyle: 'A special kind of stored procedure that executes automatically is?',
                 answer: 'Trigger.',
@@ -45,3 +54,9 @@ export const module10: Module = {
         }
     ]
 };
+
+// Merge Telugu content
+module10.topics = module10.topics.map(topic => ({
+    ...topic,
+    telugu: module10Telugu[topic.id]
+}));

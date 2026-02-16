@@ -1,4 +1,5 @@
 import { Module } from '../../../types';
+import { module6Telugu } from './data_module6_telugu';
 
 export const module6: Module = {
     id: 'm6',
@@ -11,6 +12,15 @@ export const module6: Module = {
             definition: 'These are your bread-and-butter commands. SELECT picks columns, WHERE filters rows, and ORDER BY sorts the final list.',
             why: 'Data is useless if you can\'t find what you need. These commands let you ask smart questions like "Show me all high-scoring students, sorted by rank."',
             example: 'SELECT Name FROM Students WHERE Age > 18 ORDER BY Grade;',
+            story: `Imagine you are ordering a Pizza.
+            
+            **SELECT (Columns):** You don't want the whole box, plastic, and receipt. You just want the "Slices" and "Toppings".
+            
+            **FROM (Table):** You have to tell the waiter *which* kitchen to look in (The Italian Kitchen, not the Sushi Bar).
+            
+            **WHERE (Rows):** You don't want *every* pizza. You only want the ones "Where Topping = Pepperoni".
+            
+            **ORDER BY (Sort):** The waiter brings them out. Do you want the biggest pizza first? Or the hottest? Or the cheapest?`,
             belAngle: {
                 questionStyle: 'Which clause is used to sort the result?',
                 answer: 'ORDER BY.',
@@ -63,6 +73,16 @@ export const module6: Module = {
             definition: 'GROUP BY mashes rows together into buckets (like "Department"). HAVING allows you to filter those buckets *after* they are formed.',
             why: 'You can\'t check an average before you calculate it! That\'s why we need HAVING—it works on the summary data, while WHERE works on raw data.',
             example: 'First `GROUP BY Department` to find average salary. Then `HAVING AVG(Salary) > 5000` to show only rich departments.',
+            story: `Imagine sorting a huge pile of Laundry.
+            
+            **WHERE (Filter):** First, you throw away all the dirty socks. You don't even want to group them. You filter them OUT individually.
+            
+            **GROUP BY (Buckets):** Now you group the clean clothes into piles: "Shirts", "Pants", "Socks".
+            
+            **HAVING (Filter Groups):** Now you look at the piles. You say "I only want piles that have *more than 5 items*". You aren't checking individual shirts anymore; you are checking the size of the *pile*.
+            You keep the big piles, and ignore the small ones.
+            
+            Summary: WHERE filters items. HAVING filters piles.`,
             belAngle: {
                 questionStyle: 'Can we use WHERE with aggregate functions (like SUM, AVG)?',
                 answer: 'No, use HAVING instead.',
@@ -111,3 +131,9 @@ export const module6: Module = {
         }
     ]
 };
+
+// Merge Telugu content
+module6.topics = module6.topics.map(topic => ({
+    ...topic,
+    telugu: module6Telugu[topic.id]
+}));

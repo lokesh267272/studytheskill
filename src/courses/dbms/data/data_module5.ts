@@ -1,4 +1,5 @@
 import { Module } from '../../../types';
+import { module5Telugu } from './data_module5_telugu';
 
 export const module5: Module = {
     id: 'm5',
@@ -11,6 +12,15 @@ export const module5: Module = {
             definition: 'ACID is the safety contract of databases. Atomicity, Consistency, Isolation, Durability. It guarantees that your data doesn\'t get corrupted, even if the power fails.',
             why: 'Imagine sending money. You want the money to leave your account AND arrive at the other side. You don\'t want it to vanish in mid-air if the server crashes.',
             example: 'Bank Transfer: "Debit A, Credit B". Atomicity says: Do BOTH, or do NEITHER. No halfway states allowed.',
+            story: `Think of a Bank Transfer like teleporting money.
+            
+            **Atomicity (All or Nothing):** The money disappears from A and appears in B. It shouldn't get lost in hyperspace. If the teleport fails halfway, the money should reappear in A.
+            
+            **Consistency (Rules):** You can't transfer more money than you have. The laws of physics (Database Constraints) still apply.
+            
+            **Isolation (Privacy):** If two people try to grab the same dollar bill at the exact same microsecond, they shouldn't tear it in half. They wait in line.
+            
+            **Durability (Saved Forever):** Once the teleport is confirmed, even if an asteroid hits the bank, the record of the new balance must survive (on a hard drive).`,
             belAngle: {
                 questionStyle: 'Which property ensures "all or nothing"?',
                 answer: 'Atomicity.',
@@ -69,6 +79,17 @@ export const module5: Module = {
             definition: 'A transaction goes through a lifecycle: Active (Working) -> Partially Committed (Done but not saved) -> Committed (Saved Forever). Or it Fails -> Aborts (Undoes everything).',
             why: 'We need to track exactly where we are so we know whether to "Rollback" (undo) or "Commit" (save) if something goes wrong.',
             example: 'It\'s like online shopping. Adding to cart (Active) -> Checkout (Partial) -> Payment Success (Committed). If card declines -> Cancel Order (Aborted).',
+            story: `Let's use an **Online Shopping** analogy strictly.
+            
+            **Active:** You are browsing, adding items to the cart. The connection is open.
+            
+            **Partially Committed:** You clicked "Pay Now". The money left your bank, but the store hasn't generated the invoice yet. It's in limbo.
+            
+            **Committed:** The order is Confirmed. You got the email. Even if you turn off your phone now, the order is safe.
+            
+            **Failed:** You clicked "Pay", but the internet cut out.
+            
+            **Aborted:** The system sees the failure and auto-refunds your money to the cart. It "rolls back" to before you clicked Pay.`,
             belAngle: {
                 questionStyle: 'A transaction reaches which state after the final statement has been executed?',
                 answer: 'Partially Committed.',
@@ -103,3 +124,9 @@ export const module5: Module = {
         }
     ]
 };
+
+// Merge Telugu content
+module5.topics = module5.topics.map(topic => ({
+    ...topic,
+    telugu: module5Telugu[topic.id]
+}));

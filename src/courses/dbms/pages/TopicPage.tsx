@@ -4,6 +4,7 @@ import { COURSE_MODULES } from '../data';
 import { TopicViewer } from './TopicViewer';
 import { RevisionView } from './RevisionView';
 import { useSEO } from '../../../hooks/useSEO';
+import { ErrorBoundary } from '../../../components/ErrorBoundary';
 
 export const TopicPage = () => {
     const { topicSlug } = useParams();
@@ -39,5 +40,9 @@ export const TopicPage = () => {
         );
     }
 
-    return <TopicViewer topic={foundTopic} />;
+    return (
+        <ErrorBoundary name={`TopicViewer (${foundTopic.title})`}>
+            <TopicViewer topic={foundTopic} />
+        </ErrorBoundary>
+    );
 };
