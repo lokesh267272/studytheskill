@@ -21,20 +21,20 @@ export const TopicPage = () => {
     useSEO(foundTopic ? {
         title: `${foundTopic.title} – DBMS`,
         description: foundTopic.definition?.slice(0, 160),
-        path: `/dbms/${foundTopic.slug}/`,
+        path: `/dbms/${foundTopic.slug!}/`,
     } : {});
 
     if (!foundTopic) {
         // Fallback or 404. For now, redirect to first topic.
         const firstTopic = COURSE_MODULES[0].topics[0];
         // Prevent infinite loop if URL is bad but valid
-        if (!topicSlug) return <Navigate to={`/dbms/${firstTopic.slug}`} replace />;
+        if (!topicSlug) return <Navigate to={`/dbms/${firstTopic.slug!}`} replace />;
 
         return (
             <div className="p-8 text-center text-red-500">
                 Topic not found: {topicSlug}
                 <div className="mt-4">
-                    <a href={`/dbms/${firstTopic.slug}`} className="text-blue-500 underline">Go to Home</a>
+                    <a href={`/dbms/${firstTopic.slug!}`} className="text-blue-500 underline">Go to Home</a>
                 </div>
             </div>
         );

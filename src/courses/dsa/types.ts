@@ -1,5 +1,5 @@
 import React from 'react';
-import { MCQ } from '../../types';
+import { Topic, MCQ } from '../../types';
 
 export enum SectionType {
     INTRO = 'INTRO',
@@ -11,12 +11,13 @@ export enum SectionType {
 
 export type { MCQ };
 
-export interface ContentSection {
-    id: string;
-    module: string; // New field to group sections
-    title: string;
-    shortTitle: string; // For sidebar
+export interface DSATopic extends Topic {
+    module: string; // Grouping
+    shortTitle: string; // Concept/Nav title
     type: SectionType;
-    content: React.ReactNode;
-    mcqs?: MCQ[];
+    content?: React.ReactNode; // Optional legacy support
+    animationType?: string; // For visualizations
 }
+
+// Alias for backward compatibility if needed, but we should use DSATopic
+export type ContentSection = DSATopic;

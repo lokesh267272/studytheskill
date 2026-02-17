@@ -21,7 +21,7 @@ export interface MCQ {
 export interface Topic {
     id: string;
     title: string;
-    slug: string;
+    slug?: string;
     definition?: string;
     why?: string;
     example?: string;
