@@ -9,7 +9,7 @@ const MemoryBox: React.FC<{ char: string, index: number, isNull: boolean }> = ({
         <div className={`w-12 h-12 border-2 border-black flex items-center justify-center font-bold text-xl shadow-sketch rounded-sm
             ${isNull ? 'bg-red-100 text-red-600 border-dashed' : 'bg-white'}
             group-hover:-translate-y-1 transition-transform
-        `}>
+        `}>  
             {char}
         </div>
         <span className="text-xs font-bold font-mono mt-1 text-blue-600">{index}</span>

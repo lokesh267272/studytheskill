@@ -1,9 +1,10 @@
 import { Topic } from '../../../types';
 
 export const module9Telugu: Record<string, Topic> = {
-    't9-1': {
+    't9-1': {   
         id: 't9-1',
         title: 'DDL, DML, DCL, TCL (Commands)',
+        slug: 'ddl-dml-dcl-tcl-commands',
         definition: 'SQL commands 4 types. DDL illu kattadam lanti structure (Create). DML intlo samanlu pettadam lanti data (Insert). DCL keys evariki ivvalo cheppedi (Grant). TCL lock cheyadam (Commit).',
         why: 'Manam chese pani batti command marutundi. Structure marustunnama? Data marustunnama?',
         example: 'DDL: CREATE Table. DML: INSERT Data. DCL: GRANT Access. TCL: COMMIT Save.',
