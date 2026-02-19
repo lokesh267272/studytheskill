@@ -27,6 +27,15 @@ const MemoryBox: React.FC<{ char: string, index: number, isNull: boolean, isHigh
             transition={{ type: "spring", stiffness: 400, damping: 20 }}
             whileHover={{ y: -4 }}
         >
+import { ArrowRight, ArrowUp, Lock, Unlock, ArrowDown } from 'lucide-react';
+
+const MemoryBox: React.FC<{ char: string, index: number, isNull: boolean }> = ({ char, index, isNull }) => (
+    <div className="flex flex-col items-center group">
+        <span className="text-xs text-gray-400 font-mono mb-1">{1000 + index}</span>
+        <div className={`w-12 h-12 border-2 border-black flex items-center justify-center font-bold text-xl shadow-sketch rounded-sm
+            ${isNull ? 'bg-red-100 text-red-600 border-dashed' : 'bg-white'}
+            group-hover:-translate-y-1 transition-transform
+        `}>  
             {char}
             {isNull && (
                 <motion.span
