@@ -28,30 +28,57 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
   const previousSidebarState = React.useRef(isSidebarCollapsed);
 
   const toggleFullscreen = () => {
-    if (!document.fullscreenElement && componentRef.current) {
-      previousSidebarState.current = isSidebarCollapsed; // Save current state
-      componentRef.current.requestFullscreen().catch((err) => {
-        console.error(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
-      });
+    const el = componentRef.current;
+    if (!el) return;
+
+    // iOS Safari doesn't support the Fullscreen API — use CSS fallback
+    const supportsFullscreen = !!(document.fullscreenEnabled ||
+      (document as any).webkitFullscreenEnabled);
+
+    if (!isFullscreen) {
+      previousSidebarState.current = isSidebarCollapsed;
       setIsSidebarCollapsed(true);
+
+      if (supportsFullscreen) {
+        const req = el.requestFullscreen?.() ??
+          (el as any).webkitRequestFullscreen?.();
+        if (req) {
+          req.catch(() => {
+            // Fallback to CSS if native fails
+            setIsFullscreen(true);
+          });
+          return;
+        }
+      }
+      // CSS fallback (iOS)
+      setIsFullscreen(true);
     } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen();
+      if (document.fullscreenElement || (document as any).webkitFullscreenElement) {
+        (document.exitFullscreen?.() ??
+          (document as any).webkitExitFullscreen?.());
+      } else {
+        // CSS fallback exit
+        setIsFullscreen(false);
+        setIsSidebarCollapsed(previousSidebarState.current);
       }
     }
   };
 
   useEffect(() => {
     const handleFullscreenChange = () => {
-      const isNowFullscreen = !!document.fullscreenElement;
+      const isNowFullscreen = !!(document.fullscreenElement ||
+        (document as any).webkitFullscreenElement);
       setIsFullscreen(isNowFullscreen);
       if (!isNowFullscreen) {
-        // Restore sidebar state when exiting focus mode
         setIsSidebarCollapsed(previousSidebarState.current);
       }
     };
     document.addEventListener('fullscreenchange', handleFullscreenChange);
-    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+    };
   }, []);
 
   // Scroll to top when topic changes while in Focus Mode
@@ -101,7 +128,7 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
   const moduleTitle = currentModule ? currentModule.title : 'DBMS Module';
 
   return (
-    <div ref={componentRef} className={isFullscreen ? 'bg-white overflow-y-auto h-screen w-full' : ''}>
+    <div ref={componentRef} className={isFullscreen ? 'bg-white overflow-y-auto fixed inset-0 z-[9999] h-screen w-screen' : ''}>
 
       {/* Focus Mode Header */}
       {isFullscreen && (
@@ -252,21 +279,78 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
             </section>
 
             {/* NEW: Story/Theory Section */}
-            {displayStory && (
-              <section className="bg-blue-50 p-4 md:p-6 rounded-xl border-l-4 border-blue-400">
-                <h3 className="text-xs font-black uppercase text-blue-500 mb-2 tracking-[0.2em]">Deep Dive</h3>
-                <div className="text-slate-700 text-sm md:text-base leading-relaxed whitespace-pre-line font-medium">
-                  {displayStory.split(/(\*\*.*?\*\*|\*.*?\*)/g).map((part, i) => {
-                    if (part.startsWith('**') && part.endsWith('**')) {
-                      return <strong key={i} className="font-black text-blue-500">{part.slice(2, -2)}</strong>;
-                    } else if (part.startsWith('*') && part.endsWith('*')) {
-                      return <em key={i} className="font-semibold text-blue-500 not-italic">{part.slice(1, -1)}</em>;
-                    }
-                    return <span key={i}>{part}</span>;
-                  })}
-                </div>
-              </section>
-            )}
+            {displayStory && (() => {
+              // Parse story content: code blocks, inline code, bold, italic, bullet lists
+              const renderInline = (text: string) => {
+                return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((seg, j) => {
+                  if (seg.startsWith('`') && seg.endsWith('`')) {
+                    return <code key={j} className="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-sm font-mono">{seg.slice(1, -1)}</code>;
+                  } else if (seg.startsWith('**') && seg.endsWith('**')) {
+                    return <strong key={j} className="font-black text-blue-500">{seg.slice(2, -2)}</strong>;
+                  } else if (seg.startsWith('*') && seg.endsWith('*')) {
+                    return <em key={j} className="font-semibold text-blue-500 not-italic">{seg.slice(1, -1)}</em>;
+                  }
+                  return <span key={j}>{seg}</span>;
+                });
+              };
+
+              const blocks = displayStory.split(/(```[\s\S]*?```)/g);
+
+              return (
+                <section className="bg-blue-50 p-4 md:p-6 rounded-xl border-l-4 border-blue-400">
+                  <h3 className="text-xs font-black uppercase text-blue-500 mb-2 tracking-[0.2em]">Deep Dive</h3>
+                  <div className="text-slate-700 text-sm md:text-base leading-relaxed font-medium space-y-2">
+                    {blocks.map((block, bi) => {
+                      if (block.startsWith('```') && block.endsWith('```')) {
+                        const code = block.slice(3, -3).replace(/^\n/, '');
+                        return (
+                          <pre key={bi} className="bg-slate-800 text-green-300 p-3 rounded-lg text-xs font-mono overflow-x-auto leading-relaxed my-2 shadow-inner">
+                            <code>{code}</code>
+                          </pre>
+                        );
+                      }
+                      const lines = block.split('\n');
+                      const elements: React.ReactNode[] = [];
+                      let bulletBuffer: string[] = [];
+
+                      const flushBullets = () => {
+                        if (bulletBuffer.length > 0) {
+                          elements.push(
+                            <ul key={`ul-${elements.length}`} className="list-disc pl-5 space-y-1 my-1">
+                              {bulletBuffer.map((item, li) => (
+                                <li key={li} className="leading-relaxed">{renderInline(item)}</li>
+                              ))}
+                            </ul>
+                          );
+                          bulletBuffer = [];
+                        }
+                      };
+
+                      lines.forEach((line, li) => {
+                        const trimmed = line.trim();
+                        if (trimmed.startsWith('- ')) {
+                          bulletBuffer.push(trimmed.slice(2));
+                        } else {
+                          flushBullets();
+                          if (trimmed === '') {
+                            elements.push(<div key={`br-${bi}-${li}`} className="h-1.5" />);
+                          } else {
+                            elements.push(
+                              <p key={`p-${bi}-${li}`} className="leading-relaxed">
+                                {renderInline(trimmed)}
+                              </p>
+                            );
+                          }
+                        }
+                      });
+                      flushBullets();
+
+                      return <React.Fragment key={bi}>{elements}</React.Fragment>;
+                    })}
+                  </div>
+                </section>
+              );
+            })()}
 
             <section>
               <h3 className="text-xs font-black uppercase text-slate-400 mb-2 tracking-[0.2em]">Why it matters?</h3>

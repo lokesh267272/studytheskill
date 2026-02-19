@@ -9,7 +9,7 @@ import { SketchyButton, SketchyBox, TeacherNote } from '../../../components/Cont
 import { useSEO } from '../../../hooks/useSEO';
 import {
     PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, ChevronRight,
-    Lightbulb, AlertTriangle, CheckCircle2
+    Lightbulb, AlertTriangle, CheckCircle2, Languages
 } from 'lucide-react';
 
 // Helper to slugify text (must match dsaMeta.ts logic)
@@ -62,35 +62,72 @@ export const DSATopicPage = () => {
         }
     };
 
+    const [isTranslated, setIsTranslated] = useState(false);
+
+    const telugu = (currentSection as any)?.telugu;
+    const displayDefinition = isTranslated && telugu?.definition ? telugu.definition : currentSection?.definition;
+    const displayWhy = isTranslated && telugu?.why ? telugu.why : currentSection?.why;
+    const displayExample = isTranslated && telugu?.example ? telugu.example : currentSection?.example;
+    const displayStory = isTranslated && telugu?.story ? telugu.story : currentSection?.story;
+    const displayRevisionHook = isTranslated && telugu?.revisionHook ? telugu.revisionHook : currentSection?.revisionHook;
+    const displayBelAngle = isTranslated && telugu?.belAngle ? telugu.belAngle : currentSection?.belAngle;
+
     const componentRef = React.useRef<HTMLDivElement>(null);
     const [isFullscreen, setIsFullscreen] = React.useState(false);
     const previousSidebarState = React.useRef(isSidebarCollapsed);
 
     const toggleFullscreen = () => {
-        if (!document.fullscreenElement && componentRef.current) {
-            previousSidebarState.current = isSidebarCollapsed; // Save current state
-            componentRef.current.requestFullscreen().catch((err) => {
-                console.error(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
-            });
+        const el = componentRef.current;
+        if (!el) return;
+
+        // iOS Safari doesn't support the Fullscreen API — use CSS fallback
+        const supportsFullscreen = !!(document.fullscreenEnabled ||
+            (document as any).webkitFullscreenEnabled);
+
+        if (!isFullscreen) {
+            previousSidebarState.current = isSidebarCollapsed;
             setIsSidebarCollapsed(true);
+
+            if (supportsFullscreen) {
+                const req = el.requestFullscreen?.() ??
+                    (el as any).webkitRequestFullscreen?.();
+                if (req) {
+                    req.catch(() => {
+                        // Fallback to CSS if native fails
+                        setIsFullscreen(true);
+                    });
+                    return;
+                }
+            }
+            // CSS fallback (iOS)
+            setIsFullscreen(true);
         } else {
-            if (document.exitFullscreen) {
-                document.exitFullscreen();
+            if (document.fullscreenElement || (document as any).webkitFullscreenElement) {
+                (document.exitFullscreen?.() ??
+                    (document as any).webkitExitFullscreen?.());
+            } else {
+                // CSS fallback exit
+                setIsFullscreen(false);
+                setIsSidebarCollapsed(previousSidebarState.current);
             }
         }
     };
 
     React.useEffect(() => {
         const handleFullscreenChange = () => {
-            const isNowFullscreen = !!document.fullscreenElement;
+            const isNowFullscreen = !!(document.fullscreenElement ||
+                (document as any).webkitFullscreenElement);
             setIsFullscreen(isNowFullscreen);
             if (!isNowFullscreen) {
-                // Restore sidebar state when exiting focus mode
                 setIsSidebarCollapsed(previousSidebarState.current);
             }
         };
         document.addEventListener('fullscreenchange', handleFullscreenChange);
-        return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+        return () => {
+            document.removeEventListener('fullscreenchange', handleFullscreenChange);
+            document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+        };
     }, []);
 
     // Scroll to top when section changes while in Focus Mode
@@ -119,7 +156,7 @@ export const DSATopicPage = () => {
     return (
         <div
             ref={componentRef}
-            className={isFullscreen ? 'bg-white overflow-y-auto h-screen w-full' : ''}
+            className={isFullscreen ? 'bg-white overflow-y-auto fixed inset-0 z-[9999] h-screen w-screen' : ''}
         >
             {/* Focus Mode Header */}
             {isFullscreen && (
@@ -129,7 +166,7 @@ export const DSATopicPage = () => {
                             {currentSection.module}
                         </div>
                         <h1 className="text-xl md:text-2xl font-black text-slate-800 leading-tight">
-                            {currentSection.title}
+                            {isTranslated && telugu?.title ? telugu.title : currentSection.title}
                         </h1>
                     </div>
                 </div>
@@ -158,6 +195,16 @@ export const DSATopicPage = () => {
                             title="Next Topic"
                         >
                             <ChevronRight size={24} />
+                        </button>
+                    )}
+
+                    {telugu && (
+                        <button
+                            onClick={(e) => { e.stopPropagation(); setIsTranslated(!isTranslated); }}
+                            className={`p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95 ${isTranslated ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white/10 md:bg-black/80 hover:bg-black text-white'}`}
+                            title="Toggle Translation"
+                        >
+                            <Languages size={24} />
                         </button>
                     )}
 
@@ -226,12 +273,22 @@ export const DSATopicPage = () => {
                                 <span className="inline-block bg-black text-white text-xs px-2 py-1 rounded font-bold">{currentSection.module}</span>
                             </div>
                             <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-slate-800 font-sans mb-2 md:mb-3 leading-tight transition-all">
-                                {currentSection.title}
+                                {isTranslated && telugu?.title ? telugu.title : currentSection.title}
                             </h1>
                             <div className="flex flex-wrap items-center gap-2 md:gap-3 text-slate-600 font-mono text-[10px] md:text-sm">
                                 <span className="tracking-widest opacity-70">INTERACTIVE CHEAT SHEET</span>
                             </div>
                         </div>
+
+                        {telugu && (
+                            <SketchyButton
+                                onClick={() => setIsTranslated(!isTranslated)}
+                                className={`flex items-center gap-2 text-xs md:text-sm w-full md:w-auto justify-center !py-2 !px-4 ${isTranslated ? '!bg-blue-100' : ''}`}
+                            >
+                                <Languages size={16} />
+                                {isTranslated ? 'English Mode' : 'Romanized Telugu Mode'}
+                            </SketchyButton>
+                        )}
                     </div>
                 )}
 
@@ -253,155 +310,205 @@ export const DSATopicPage = () => {
                         )}
                     </div>
                 ) : (
-                    /* New Structured 2-Column Layout */
-                    <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.8fr] gap-8 md:gap-12 items-start">
+                    /* Single-Column Sequential Study Flow
+                       Order: Definition → Example → Whiteboard → Deep Dive → Why → Breakdown → Confusion → Exam → Hook → Quiz
+                       Rationale: visual before theory creates curiosity; deep dive then fills the gaps with full understanding */
+                    <div className="max-w-4xl mx-auto space-y-10 md:space-y-14">
 
-                        {/* Left Col: Theory - Sticky on large screens */}
-                        <div className="space-y-6 md:space-y-8 lg:sticky lg:top-8">
+                        {/* ── 1. The Concept (Definition) ── */}
+                        {displayDefinition && (
+                            <section className="bg-white p-5 md:p-8 rounded-2xl border-2 border-slate-100 shadow-sm">
+                                <h3 className="text-xs font-black uppercase text-blue-500 mb-4 tracking-[0.2em]">The Concept</h3>
+                                <p className="text-lg md:text-xl font-bold leading-relaxed text-slate-800">
+                                    {displayDefinition}
+                                </p>
+                            </section>
+                        )}
 
-                            {/* 1. Definition / The Concept */}
-                            {currentSection.definition && (
-                                <section className="bg-white p-4 md:p-6 rounded-xl border-2 border-slate-100 shadow-sm">
-                                    <h3 className="text-sm font-black uppercase text-blue-500 mb-3 tracking-[0.2em]">The Concept</h3>
-                                    <div className="text-xl md:text-xl font-bold leading-relaxed text-slate-800">
-                                        <span className="relative inline-block">
-                                            {currentSection.definition}
-                                            <div className="absolute -bottom-1 left-0 w-full h-1 bg-yellow-300 opacity-50"></div>
-                                        </span>
-                                    </div>
-                                </section>
-                            )}
+                        {/* ── 2. Quick Example ── */}
+                        {displayExample && (
+                            <section className="flex items-start gap-3 bg-green-50 p-5 md:p-6 rounded-xl border-2 border-dashed border-green-200">
+                                <Lightbulb className="text-green-600 shrink-0 mt-0.5" size={20} />
+                                <div>
+                                    <h3 className="text-xs font-black uppercase text-green-600 mb-2 tracking-[0.2em]">Quick Example</h3>
+                                    <p className="text-slate-700 text-base md:text-lg leading-relaxed italic">{displayExample}</p>
+                                </div>
+                            </section>
+                        )}
 
-                            {/* 2. Deep Dive / Story */}
-                            {currentSection.story && (
-                                <section className="bg-blue-50 p-4 md:p-6 rounded-xl border-l-4 border-blue-400">
-                                    <h3 className="text-xs font-black uppercase text-blue-500 mb-2 tracking-[0.2em]">Deep Dive</h3>
-                                    <div className="text-slate-700 text-sm md:text-base leading-relaxed whitespace-pre-line font-medium">
-                                        {currentSection.story.split(/(\*\*.*?\*\*|\*.*?\*)/g).map((part, i) => {
-                                            if (part.startsWith('**') && part.endsWith('**')) {
-                                                return <strong key={i} className="font-black text-blue-500">{part.slice(2, -2)}</strong>;
-                                            } else if (part.startsWith('*') && part.endsWith('*')) {
-                                                return <em key={i} className="font-semibold text-blue-500 not-italic">{part.slice(1, -1)}</em>;
+                        {/* ── 3. Interactive Whiteboard (visuals, animations, code) ── */}
+                        {currentSection.content && (
+                            <section>
+                                <div className="flex justify-between items-center mb-5">
+                                    <h3 className="text-xs font-black uppercase text-slate-500 tracking-[0.3em]">Interactive Whiteboard</h3>
+                                    <span className="hidden md:inline text-[10px] font-mono text-slate-400 uppercase tracking-tighter">Visual Learning Mode</span>
+                                </div>
+                                <div className="text-base md:text-lg leading-relaxed text-slate-800">
+                                    {currentSection.content}
+                                </div>
+                            </section>
+                        )}
+
+                        {/* ── 4. Deep Dive / Story ── */}
+                        {displayStory && (() => {
+                            // Parse story content: code blocks, inline code, bold, italic, bullet lists
+                            const renderInline = (text: string) => {
+                                // Split by inline code, bold, italic — order matters
+                                return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((seg, j) => {
+                                    if (seg.startsWith('`') && seg.endsWith('`')) {
+                                        return <code key={j} className="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-sm font-mono">{seg.slice(1, -1)}</code>;
+                                    } else if (seg.startsWith('**') && seg.endsWith('**')) {
+                                        return <strong key={j} className="font-black text-blue-600">{seg.slice(2, -2)}</strong>;
+                                    } else if (seg.startsWith('*') && seg.endsWith('*')) {
+                                        return <em key={j} className="font-semibold text-blue-600 not-italic">{seg.slice(1, -1)}</em>;
+                                    }
+                                    return <span key={j}>{seg}</span>;
+                                });
+                            };
+
+                            // Split by code blocks first
+                            const blocks = displayStory.split(/(```[\s\S]*?```)/g);
+
+                            return (
+                                <section className="bg-blue-50 p-5 md:p-8 rounded-2xl border-l-4 border-blue-400">
+                                    <h3 className="text-xs font-black uppercase text-blue-500 mb-4 tracking-[0.2em]">Deep Dive</h3>
+                                    <div className="text-slate-700 text-base md:text-lg leading-relaxed font-medium space-y-3">
+                                        {blocks.map((block, bi) => {
+                                            // Code block
+                                            if (block.startsWith('```') && block.endsWith('```')) {
+                                                const code = block.slice(3, -3).replace(/^\n/, '');
+                                                return (
+                                                    <pre key={bi} className="bg-slate-800 text-green-300 p-4 rounded-xl text-sm font-mono overflow-x-auto leading-relaxed my-3 shadow-inner">
+                                                        <code>{code}</code>
+                                                    </pre>
+                                                );
                                             }
-                                            return <span key={i}>{part}</span>;
+                                            // Regular text: split into lines and handle bullets
+                                            const lines = block.split('\n');
+                                            const elements: React.ReactNode[] = [];
+                                            let bulletBuffer: string[] = [];
+
+                                            const flushBullets = () => {
+                                                if (bulletBuffer.length > 0) {
+                                                    elements.push(
+                                                        <ul key={`ul-${elements.length}`} className="list-disc pl-6 space-y-1.5 my-2">
+                                                            {bulletBuffer.map((item, li) => (
+                                                                <li key={li} className="leading-relaxed">{renderInline(item)}</li>
+                                                            ))}
+                                                        </ul>
+                                                    );
+                                                    bulletBuffer = [];
+                                                }
+                                            };
+
+                                            lines.forEach((line, li) => {
+                                                const trimmed = line.trim();
+                                                if (trimmed.startsWith('- ')) {
+                                                    bulletBuffer.push(trimmed.slice(2));
+                                                } else {
+                                                    flushBullets();
+                                                    if (trimmed === '') {
+                                                        // blank line = paragraph break
+                                                        elements.push(<div key={`br-${bi}-${li}`} className="h-2" />);
+                                                    } else {
+                                                        elements.push(
+                                                            <p key={`p-${bi}-${li}`} className="leading-loose">
+                                                                {renderInline(trimmed)}
+                                                            </p>
+                                                        );
+                                                    }
+                                                }
+                                            });
+                                            flushBullets();
+
+                                            return <React.Fragment key={bi}>{elements}</React.Fragment>;
                                         })}
                                     </div>
                                 </section>
-                            )}
+                            );
+                        })()}
 
-                            {/* 3. Why It Matters */}
-                            {currentSection.why && (
-                                <section>
-                                    <h3 className="text-xs font-black uppercase text-slate-400 mb-2 tracking-[0.2em]">Why it matters?</h3>
-                                    <p className="text-slate-600 text-sm md:text-lg leading-relaxed">{currentSection.why}</p>
-                                </section>
-                            )}
+                        {/* ── 5. Why It Matters ── */}
+                        {displayWhy && (
+                            <section className="bg-slate-50 p-5 md:p-6 rounded-xl border border-slate-200">
+                                <h3 className="text-xs font-black uppercase text-slate-400 mb-3 tracking-[0.2em]">Why It Matters</h3>
+                                <p className="text-slate-700 text-base md:text-lg leading-relaxed">{displayWhy}</p>
+                            </section>
+                        )}
 
-                            {/* 4. Example */}
-                            {currentSection.example && (
-                                <section>
-                                    <div className="flex items-start gap-4 bg-green-50/50 p-5 rounded-xl border-2 border-dashed border-green-200 transition-all">
-                                        <Lightbulb className="text-green-600 shrink-0 mt-1" size={24} />
-                                        <p className="text-slate-700 font-medium italic text-sm md:text-lg leading-snug">{currentSection.example}</p>
-                                    </div>
-                                </section>
-                            )}
-
-                            {/* Breakdown */}
-                            {currentSection.breakdown && (
-                                <section>
-                                    <h3 className="text-xs font-black uppercase text-slate-400 mb-2 tracking-[0.2em]">Breakdown</h3>
-                                    <div className="grid grid-cols-1 gap-3">
-                                        {currentSection.breakdown.map((item, idx) => (
-                                            <div key={idx} className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-                                                <div className="font-bold text-slate-800 mb-1">{item.label}</div>
-                                                <div className="text-slate-600 text-sm leading-snug">{item.text}</div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </section>
-                            )}
-                        </div>
-
-                        {/* Right Col: Whiteboard / Visuals */}
-                        <div className="space-y-4 w-full min-w-0">
-                            <div className="flex justify-between items-center px-2">
-                                {/* Only show header if there is content */}
-                                {currentSection.content ? (
-                                    <>
-                                        <h3 className="text-xs font-black uppercase text-slate-500 tracking-[0.3em]">Interactive Whiteboard</h3>
-                                        <span className="hidden md:inline text-[10px] font-mono text-slate-400 uppercase tracking-tighter">Visual Learning Mode</span>
-                                    </>
-                                ) : (
-                                    <div className="h-4"></div>
-                                )}
-                            </div>
-
-                            {/* The Actual Visualization Content */}
-                            <div className="text-xl leading-relaxed text-slate-800">
-                                {currentSection.content}
-                            </div>
-
-                            {/* Confusion / Alerts */}
-                            {currentSection.belAngle && currentSection.belAngle.confusion && (
-                                <TeacherNote>
-                                    <div className="flex items-start gap-4">
-                                        <AlertTriangle className="w-8 h-8 text-blue-400 shrink-0" />
-                                        <div className="text-sm md:text-lg">
-                                            <span className="font-black block text-xs uppercase mb-1 tracking-widest opacity-60">Don't Get Confused!</span>
-                                            {currentSection.belAngle.confusion}
+                        {/* ── 6. Breakdown (if any) ── */}
+                        {currentSection.breakdown && (
+                            <section>
+                                <h3 className="text-xs font-black uppercase text-slate-400 mb-4 tracking-[0.2em]">Breakdown</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {currentSection.breakdown.map((item, idx) => (
+                                        <div key={idx} className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                            <div className="font-bold text-slate-800 mb-1">{item.label}</div>
+                                            <div className="text-slate-600 text-base leading-relaxed">{item.text}</div>
                                         </div>
-                                    </div>
-                                </TeacherNote>
-                            )}
+                                    ))}
+                                </div>
+                            </section>
+                        )}
 
-                            {/* Exam Angle */}
-                            {currentSection.belAngle && currentSection.belAngle.questionStyle && (
-                                <SketchyBox className="!bg-yellow-50 !border-yellow-600 !p-6 md:!p-10 mt-8">
-                                    <div className="flex items-center gap-3 mb-6 border-b-2 border-yellow-200 pb-4">
-                                        <CheckCircle2 className="text-yellow-700" size={32} />
-                                        <h3 className="text-2xl md:text-3xl font-black text-yellow-900 tracking-tight">Critical Exam Angle</h3>
-                                    </div>
-
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                                        <div>
-                                            <div className="text-[10px] font-black text-yellow-800 uppercase mb-2 tracking-widest">Typical Question Pattern:</div>
-                                            <p className="font-serif text-lg md:text-xl italic text-slate-800 leading-tight">"{currentSection.belAngle.questionStyle}"</p>
-                                        </div>
-                                        <div className="bg-white/60 p-5 rounded-lg border border-yellow-200 shadow-sm">
-                                            <div className="text-[10px] font-black text-green-800 uppercase mb-2 tracking-widest">The Winning Answer:</div>
-                                            <p className="font-black text-lg md:text-2xl text-green-700">{currentSection.belAngle.answer}</p>
-                                        </div>
-                                    </div>
-                                </SketchyBox>
-                            )}
-
-                            {/* Revision Hook */}
-                            {currentSection.revisionHook && (
-                                <div className="text-center mt-12">
-                                    <div className="inline-block border-2 border-dashed border-slate-300 p-6 md:p-8 rounded-2xl bg-slate-50 shadow-inner max-w-full">
-                                        <div className="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-[0.3em]">Revision Hook</div>
-                                        <div className="font-mono text-lg md:text-3xl font-black tracking-tighter text-slate-800 px-4">
-                                            {currentSection.revisionHook}
-                                        </div>
+                        {/* ── 7. Don't Get Confused ── */}
+                        {displayBelAngle && displayBelAngle.confusion && (
+                            <TeacherNote>
+                                <div className="flex items-start gap-4">
+                                    <AlertTriangle className="w-7 h-7 text-blue-400 shrink-0 mt-0.5" />
+                                    <div className="text-base md:text-lg">
+                                        <span className="font-black block text-xs uppercase mb-1 tracking-widest opacity-60">Don't Get Confused!</span>
+                                        {displayBelAngle.confusion}
                                     </div>
                                 </div>
-                            )}
+                            </TeacherNote>
+                        )}
 
-                            {/* Section Quiz (if any) */}
-                            {currentSection.mcqs && currentSection.mcqs.length > 0 && (
-                                <div className="mt-16 pt-8 border-t-4 border-black/10">
-                                    <div className="flex items-center gap-3 mb-8">
-                                        <span className="bg-black text-white px-3 py-1 text-sm font-bold transform -rotate-2">CHECK YOUR KNOWLEDGE</span>
-                                        <h3 className="text-3xl font-black text-slate-800">Topic Quiz</h3>
+                        {/* ── 8. Exam Angle ── */}
+                        {displayBelAngle && displayBelAngle.questionStyle && (
+                            <SketchyBox className="!bg-yellow-50 !border-yellow-600 !p-5 md:!p-8">
+                                <div className="flex items-center gap-3 mb-5 border-b-2 border-yellow-200 pb-3">
+                                    <CheckCircle2 className="text-yellow-700" size={28} />
+                                    <h3 className="text-xl md:text-2xl font-black text-yellow-900 tracking-tight">Critical Exam Angle</h3>
+                                </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <div className="text-[10px] font-black text-yellow-800 uppercase mb-2 tracking-widest">Typical Question:</div>
+                                        <p className="font-serif text-base md:text-lg italic text-slate-800 leading-snug">"{displayBelAngle.questionStyle}"</p>
                                     </div>
-                                    <div className="bg-white p-1 rounded-xl shadow-lg border-2 border-slate-100">
-                                        <QuizComponent mcqs={currentSection.mcqs} onComplete={handleQuizComplete} />
+                                    <div className="bg-white/60 p-4 rounded-lg border border-yellow-200 shadow-sm">
+                                        <div className="text-[10px] font-black text-green-800 uppercase mb-2 tracking-widest">Winning Answer:</div>
+                                        <p className="font-black text-base md:text-xl text-green-700">{displayBelAngle.answer}</p>
                                     </div>
                                 </div>
-                            )}
+                            </SketchyBox>
+                        )}
 
-                        </div>
+                        {/* ── 9. Revision Hook ── */}
+                        {displayRevisionHook && (
+                            <div className="text-center">
+                                <div className="inline-block border-2 border-dashed border-slate-300 p-5 md:p-8 rounded-2xl bg-slate-50 shadow-inner max-w-full">
+                                    <div className="text-[10px] font-black text-slate-400 uppercase mb-3 tracking-[0.3em]">Remember This</div>
+                                    <div className="font-mono text-lg md:text-2xl font-black tracking-tight text-slate-800 px-2">
+                                        {displayRevisionHook}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* ── 10. Quiz ── */}
+                        {currentSection.mcqs && currentSection.mcqs.length > 0 && (
+                            <div className="pt-8 border-t-4 border-black/10">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <span className="bg-black text-white px-3 py-1 text-sm font-bold transform -rotate-2">CHECK YOUR KNOWLEDGE</span>
+                                    <h3 className="text-2xl md:text-3xl font-black text-slate-800">Topic Quiz</h3>
+                                </div>
+                                <div className="bg-white p-1 rounded-xl shadow-lg border-2 border-slate-100">
+                                    <QuizComponent mcqs={currentSection.mcqs} onComplete={handleQuizComplete} />
+                                </div>
+                            </div>
+                        )}
+
                     </div>
                 )}
             </motion.div>

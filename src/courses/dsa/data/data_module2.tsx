@@ -1,14 +1,20 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { SectionType, ContentSection } from '../types';
+import { module2Telugu } from './data_module2_telugu';
 import {
     ArrayMemoryView,
+    AccessVsSearchDemo,
     MatrixVisualizer,
     ArrayOperationsVisualizer,
     StaticVsDynamic
 } from '../components/ArrayVisualizations';
-import { Highlight, SketchCard } from '../components/SketchyUI';
+import { SketchCard } from '../components/SketchyUI';
 import { CodeSnippet } from '../components/CodeSnippet';
-import { CheckCircle, List } from 'lucide-react';
+import { CheckCircle2, XCircle } from 'lucide-react';
+
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
+const itemAnim = { hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } };
 
 const MODULE_NAME = "Module 2: Arrays";
 
@@ -16,380 +22,400 @@ export const module2Data: ContentSection[] = [
     {
         id: '201',
         module: MODULE_NAME,
-        title: 'What is an Array? (The Egg Carton)',
-        shortTitle: '1. Definition',
-        type: SectionType.INTRO,
+        title: 'What is an Array?',
+        shortTitle: '1. What is an Array?',
+        type: SectionType.CONCEPT,
+        slug: 'what-is-an-array',
+        definition: "An array is a collection of items of the same type stored at contiguous (touching, side-by-side) memory locations. Think of it like an egg carton: fixed slots, no gaps, all the same size.",
+        why: "Arrays are the foundation of almost every data structure. Lists, stacks, queues, hash tables — they all use arrays under the hood. Understanding arrays is understanding how computers store and access data efficiently.",
+        example: "A playlist of 10 songs is an array. Song 1 is at index 0, Song 5 is at index 4. To jump to any song instantly, the computer just calculates: start address + (index × size). No searching, no scanning — that's O(1) random access.",
+        story: `Let's build this from scratch.
+
+**The Egg Carton Analogy**
+Imagine a carton that holds exactly 12 eggs. All slots are the same size. They're stuck together in one block — no gaps. You can't suddenly add a 13th slot without getting a whole new carton. That's an array.
+
+**Three Rules**
+1. **Fixed Size:** (In many languages) You declare the size upfront. Want more space? You need a new, bigger array and copy everything over.
+2. **Contiguous:** All slots are in one block of memory, side by side. This is why the computer can instantly calculate where any element lives.
+3. **Same Type:** Every slot holds the same kind of data. Integers with integers. Strings with strings. No mixing eggs with bowling balls.
+
+**Zero-Based Indexing**
+In computer science, we start counting from 0. The first element is at index 0, the fifth at index 4, the nth at index n-1. Why? Because the index represents *how many steps* from the start. The first item is 0 steps away.
+
+**The Magic Formula**
+Because arrays are contiguous, the computer can calculate any element's address instantly:
+**Address = Start + (Index × Size)**
+That's why accessing \`arr[1000]\` takes the same time as \`arr[0]\` — it's just one addition and one memory lookup. **O(1) random access.**`,
+        revisionHook: "Array = Contiguous + Same Type + O(1) Access.",
+        belAngle: {
+            questionStyle: "What is the time complexity of accessing an array element by index?",
+            answer: "O(1) — the computer calculates the address with a simple formula and jumps directly to it.",
+            confusion: "Access by INDEX is O(1). But SEARCHING for a value (e.g., 'find where 42 is') is O(n) because you might have to check every element."
+        },
         content: (
             <div className="space-y-6">
-                <p className="text-xl">
-                    Think of an Array like an <Highlight>Egg Carton</Highlight>.
-                </p>
-                <SketchCard title="The Rules">
-                    <ul className="list-disc pl-6 space-y-2 text-lg">
-                        <li><strong>Fixed Size:</strong> You can't just magically add a 13th slot to a 12-egg carton.</li>
-                        <li><strong>Contiguous:</strong> All the slots are stuck together in one block.</li>
-                        <li><strong>Same Type:</strong> You put eggs in it. You don't mix eggs with bowling balls.</li>
-                    </ul>
+                <SketchCard title="Visual: How Arrays Live in Memory">
                     <ArrayMemoryView />
                 </SketchCard>
-                <div className="bg-blue-50 p-4 border-l-4 border-blue-500 rounded">
-                    <p><strong>Technical Definition:</strong> A collection of items of the same type stored at <span className="font-bold">contiguous</span> (touching) memory locations.</p>
-                </div>
+                <SketchCard title="O(1) Access vs O(n) Search — Teleport vs Walk">
+                    <AccessVsSearchDemo />
+                </SketchCard>
+                <SketchCard title="Indexing — The Apartment Building">
+                    <motion.div
+                        className="flex justify-center items-center gap-2 p-4 bg-gray-50 rounded-lg flex-wrap"
+                        variants={stagger}
+                        initial="hidden"
+                        animate="visible"
+                    >
+                        {[10, 20, 30, 40].map((v, i) => (
+                            <motion.div
+                                key={i}
+                                variants={itemAnim}
+                                transition={{ type: "spring", stiffness: 400, damping: 24 }}
+                                whileHover={{ scale: 1.06, y: -2 }}
+                                className="flex flex-col items-center cursor-default"
+                            >
+                                <div className="w-12 h-12 border-2 border-black flex items-center justify-center font-bold bg-white shadow-md">
+                                    {v}
+                                </div>
+                                <div className="text-red-500 font-bold font-code mt-1 text-xs">index {i}</div>
+                            </motion.div>
+                        ))}
+                    </motion.div>
+                    <p className="text-center text-sm mt-2">To get the 1st item → arr[0]. To get the 4th item → arr[3]. Zero-based!</p>
+                </SketchCard>
+                <CodeSnippet
+                    title="Array Declaration & Access"
+                    code={`let arr = [10, 20, 30, 40];  // JavaScript
+// or
+int arr[4] = {10, 20, 30, 40};  // C
+
+arr[0]   // 10  (first)
+arr[2]   // 30  (third)
+arr[3]   // 40  (fourth)
+// Access = O(1) — instant!`}
+                />
             </div>
         ),
         mcqs: [
-            { id: 201, question: "Why are arrays called 'contiguous'?", options: ["They contain different types", "They are stored in side-by-side memory blocks", "They are random"], correctIndex: 1, explanation: "Contiguous means 'touching' or 'side-by-side'. No gaps!" },
-            { id: 202, question: "Can you change the size of a standard array easily?", options: ["Yes, anytime", "No, it's fixed size", "Only on Tuesdays"], correctIndex: 1, explanation: "Standard arrays are fixed at creation. You'd need a new, bigger array to 'resize'." },
-            { id: 2021, question: "What type of data can an array hold?", options: ["Any mix of types", "Only one specific type", "Only Numbers"], correctIndex: 1, explanation: "Arrays are homogenous (same type)." }
+            { id: 2101, question: "Why are arrays called 'contiguous'?", options: ["They contain different types", "They are stored in side-by-side memory blocks", "They are random"], correctIndex: 1, explanation: "Contiguous means touching, no gaps. All elements in one block." },
+            { id: 2102, question: "What is the time complexity of arr[i]?", options: ["O(n)", "O(1)", "O(log n)"], correctIndex: 1, explanation: "Direct address calculation. Instant access." },
+            { id: 2103, question: "The first element is at index?", options: ["1", "0", "-1"], correctIndex: 1, explanation: "Zero-based indexing: first = 0 steps from start." },
+            { id: 2104, question: "To get the 5th element, you use index?", options: ["5", "4", "6"], correctIndex: 1, explanation: "1st=0, 2nd=1, 3rd=2, 4th=3, 5th=4." },
+            { id: 2105, question: "What type of data can an array hold?", options: ["Any mix of types", "Only one specific type per array", "Only numbers"], correctIndex: 1, explanation: "Arrays are homogeneous — same type in every slot." }
         ]
     },
     {
         id: '202',
         module: MODULE_NAME,
-        title: 'Array Indexing (The Apartment Building)',
-        shortTitle: '2. Indexing',
+        title: 'Array Operations — Insert, Delete, Search',
+        shortTitle: '2. Operations',
         type: SectionType.CONCEPT,
+        slug: 'array-operations',
+        definition: "Arrays excel at reading (O(1)) but struggle with inserting or deleting in the middle (O(n)) because elements must shift to make or fill space. Search in an unsorted array is O(n) because you must check every element.",
+        why: "When you choose a data structure, you trade off these operations. Need fast lookups by index? Use an array. Need frequent insertions in the middle? Consider a linked list. Understanding the cost of each operation helps you pick the right tool.",
+        example: "The Cinema Seat Problem: You and 4 friends sit in a row. A new friend arrives and wants to sit in the middle. Everyone to the right has to scoot over one seat. That shifting is O(n) — the same pain arrays feel when you insert in the middle.",
+        story: `Let's break down each operation.
+
+**Access (Read) — O(1)**
+You already know this. Give an index, get the value. The formula gets you there instantly. Netflix jumping to minute 55:00? Same idea.
+
+**Search (Find a value) — O(n)**
+If the array is unsorted, you have no choice: check index 0, then 1, then 2... until you find it or run out. Average case: ~n/2 checks. Worst case: n checks. So we say O(n).
+
+**Insert (at position) — O(n)**
+To insert at index 2, you must shift everything from index 2 onward one slot to the right. That's potentially n elements moving. The only cheap insert is at the *end* of a dynamic array — O(1) amortized (no shifting).
+
+**Delete (at position) — O(n)**
+Same story. Remove index 2? Everything after it must shift left to fill the gap. Up to n-1 elements move. O(n).
+
+**The Report Card**
+- **Access by index:** O(1) — Formula, direct jump
+- **Search (unsorted):** O(n) — Must check each
+- **Insert (middle):** O(n) — Shift right
+- **Delete (middle):** O(n) — Shift left`,
+        revisionHook: "Arrays: Fast Read O(1), Slow Insert/Delete O(n) in the middle.",
+        belAngle: {
+            questionStyle: "What is the best place to insert in an array if you want to avoid shifting?",
+            answer: "At the end — no elements need to move. O(1) for dynamic arrays.",
+            confusion: "Insert at beginning = shift all n elements = O(n). Insert at end = no shift = O(1). Big difference!"
+        },
         content: (
             <div className="space-y-6">
-                <p className="text-lg">
-                    Imagine a tall apartment building.
-                    In computer science, the <strong>Ground Floor is Floor 0</strong>.
-                </p>
-                <div className="flex justify-center items-center gap-1 p-4 bg-gray-50 rounded-lg">
-                    {[10, 20, 30, 40].map((v, i) => (
-                        <div key={i} className="flex flex-col items-center">
-                            <div className="w-12 h-12 border-2 border-black flex items-center justify-center font-bold bg-white shadow-md relative group cursor-pointer hover:-translate-y-1 transition-transform">
-                                {v}
-                                <span className="absolute -top-6 bg-black text-white text-xs px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Value</span>
-                            </div>
-                            <div className="text-red-500 font-bold font-mono mt-1 mb-1">Index {i}</div>
-                        </div>
-                    ))}
-                </div>
-                <div className="bg-yellow-50 p-3 border-l-4 border-yellow-500">
-                    <strong className="text-lg">The "Zero-Based" Rule:</strong>
-                    <p>To get the 1st item, ask for Index 0.</p>
-                    <p>To get the 5th item, ask for Index 4.</p>
-                </div>
+                <SketchCard title="Try It: Insert & Delete">
+                    <ArrayOperationsVisualizer />
+                    <p className="text-sm text-center mt-4 text-gray-600">Click Insert at index 1 or 2 and watch the elements shift.</p>
+                </SketchCard>
+                <CodeSnippet
+                    title="Insert at Position — The Scoot Logic"
+                    code={`// Insert 'x' at index 'pos'
+// Everyone from pos onward must move right
+for (int i = n; i > pos; i--) {
+    arr[i] = arr[i-1];  // scoot right
+}
+arr[pos] = x;  // finally place x
+// Time: O(n) — up to n elements shift`}
+                />
+                <SketchCard title="Time Complexity Report Card">
+                    <div className="overflow-x-auto">
+                        <table className="w-full border-2 border-black text-center bg-white rounded-lg text-sm">
+                            <thead>
+                                <tr className="bg-black text-white">
+                                    <th className="p-2">Action</th>
+                                    <th className="p-2">Speed</th>
+                                    <th className="p-2">Analogy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr className="border-b"><td className="p-2 font-bold">Access</td><td className="text-green-600 font-bold">O(1)</td><td className="p-2 text-xs">Teleport to address</td></tr>
+                                <tr className="border-b"><td className="p-2 font-bold">Search</td><td className="text-yellow-600 font-bold">O(n)</td><td className="p-2 text-xs">Knock every door</td></tr>
+                                <tr className="border-b"><td className="p-2 font-bold">Insert (middle)</td><td className="text-red-600 font-bold">O(n)</td><td className="p-2 text-xs">Cinema seat scoot</td></tr>
+                                <tr><td className="p-2 font-bold">Delete (middle)</td><td className="text-red-600 font-bold">O(n)</td><td className="p-2 text-xs">Fill the gap</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </SketchCard>
             </div>
         ),
         mcqs: [
-            { id: 203, question: "If you want the 3rd element, which index do you use?", options: ["Index 3", "Index 2", "Index 4"], correctIndex: 1, explanation: "1st is 0, 2nd is 1, 3rd is 2." },
-            { id: 204, question: "Why 0-based?", options: ["It's just a convention", "It represents an offset from the start", "Computers like 0"], correctIndex: 1, explanation: "Index 0 means '0 steps away from the beginning'." },
-            { id: 2022, question: "Index of the first element is?", options: ["1", "-1", "0"], correctIndex: 2, explanation: "Zero-based indexing." }
+            { id: 2106, question: "Why is insertion slow in the middle of an array?", options: ["The computer is lazy", "You must shift existing elements to make space", "RAM is slow"], correctIndex: 1, explanation: "You can't overwrite; you must make room by shifting." },
+            { id: 2107, question: "Searching for a value in an unsorted array takes?", options: ["O(1)", "O(n)", "O(log n)"], correctIndex: 1, explanation: "Must check every element until found." },
+            { id: 2108, question: "If you delete index 0, what happens to the rest?", options: ["They stay", "They shift left to fill the gap", "They become null"], correctIndex: 1, explanation: "Elements shift left to close the gap." },
+            { id: 2109, question: "Best place to insert (no shifting)?", options: ["Beginning", "Middle", "End"], correctIndex: 2, explanation: "At the end, nothing needs to move." },
+            { id: 2110, question: "Array space complexity?", options: ["O(1)", "O(n)", "O(n²)"], correctIndex: 1, explanation: "n elements = n slots of memory." }
         ]
     },
     {
         id: '203',
         module: MODULE_NAME,
-        title: 'The Magic of Random Access',
-        shortTitle: '3. Memory',
+        title: 'Types of Arrays — 1D & 2D',
+        shortTitle: '3. 1D & 2D',
         type: SectionType.CONCEPT,
+        slug: 'types-of-arrays',
+        definition: "A 1D array is a line of elements (like a queue). A 2D array is a grid of rows and columns (like a chessboard or Excel sheet). A 2D array is conceptually an 'array of arrays' — each row is itself an array.",
+        why: "1D arrays are everywhere: lists, buffers, strings (as char arrays). 2D arrays model matrices, images (pixels), game boards, and spreadsheets. Knowing both is essential for real programs.",
+        example: "1D: A todo list — [Buy milk, Call mom, Finish report]. 2D: A chessboard — 8 rows × 8 columns. To get the piece at row 2, column 5, you use board[2][5].",
+        story: `**1D Array — The Line**
+A single row of slots. Like a queue of people or a bookshelf. You need one index: arr[i].
+
+**2D Array — The Grid**
+Rows and columns. Like a spreadsheet or chessboard. You need two indices: arr[row][col]. In memory, 2D arrays are often stored as one long block: row 0 first, then row 1, then row 2... The formula for position becomes: base + (row × cols + col).
+
+**Why 2D = Array of Arrays?**
+In many languages, a 2D array is literally an array where each element is another array. So matrix[1] gives you the second row (a 1D array), and matrix[1][2] gives you the third element of that row.
+
+**Common Uses**
+- 1D: Lists, strings, buffers, stacks, queues (backed by arrays)
+- 2D: Images (rows × cols of pixels), game boards, adjacency matrices for graphs`,
+        animationType: 'none',
+        revisionHook: "1D = arr[i]. 2D = arr[row][col]. 2D is a grid.",
+        belAngle: {
+            questionStyle: "A spreadsheet is best modeled as?",
+            answer: "A 2D array — rows and columns of cells.",
+            confusion: "1D is a line. 2D is a grid. A table or spreadsheet has both dimensions."
+        },
         content: (
             <div className="space-y-6">
-                <p className="text-xl">How does Netflix jump to minute 55:00 instantly without rewinding?</p>
-                <p>Because it knows exactly <strong>where</strong> that minute is stored.</p>
-
-                <SketchCard title="The Math Formula">
-                    <p className="text-center font-mono bg-gray-100 p-2 rounded mb-4">Address = Start + (Index * Size)</p>
-                    <ArrayMemoryView />
-                    <p className="mt-4 text-sm">
-                        Because arrays are contiguous (no gaps), the computer can calculate the exact memory address of <em>any</em> element instantly.
-                        <br />
-                        <strong className="text-green-600">This is why Access is O(1).</strong>
-                    </p>
+                <SketchCard title="1D Array — The Line">
+                    <motion.div
+                        className="flex justify-center gap-1 p-4"
+                        variants={stagger}
+                        initial="hidden"
+                        animate="visible"
+                    >
+                        {[1, 2, 3, 4, 5].map((x, i) => (
+                            <motion.div
+                                key={x}
+                                variants={itemAnim}
+                                transition={{ type: "spring", stiffness: 400, damping: 24 }}
+                                whileHover={{ scale: 1.08, backgroundColor: '#93c5fd' }}
+                                className="w-10 h-10 border-2 border-black flex items-center justify-center bg-blue-100 font-bold cursor-default"
+                            >
+                                {x}
+                            </motion.div>
+                        ))}
+                    </motion.div>
+                    <p className="text-center text-sm">One index: arr[i]</p>
                 </SketchCard>
+                <SketchCard title="2D Array — The Grid">
+                    <MatrixVisualizer />
+                    <p className="text-center text-sm mt-2">Two indices: arr[row][col] — like Excel!</p>
+                </SketchCard>
+                <CodeSnippet
+                    title="2D Array Access"
+                    code={`// Chess board: 8 rows, 8 columns
+let board = [
+  ['R','N','B','Q','K','B','N','R'],  // row 0
+  ['P','P','P','P','P','P','P','P'],  // row 1
+  // ...
+];
+
+board[0][0]  // 'R' (top-left)
+board[1][4]  // 'P' (row 1, col 4)
+// 2D = array of arrays`}
+                />
             </div>
         ),
         mcqs: [
-            { id: 205, question: "Accessing array element at index 1000 takes?", options: ["O(n) time", "O(1) time", "O(1000) time"], correctIndex: 1, explanation: "It takes the exact same time as accessing index 0. It's just simple addition." },
-            { id: 206, question: "What is required for this O(1) magic?", options: ["Contiguous Memory", "Linked Nodes", "Sorted Data"], correctIndex: 0, explanation: "If data wasn't side-by-side, we couldn't predict the address." },
-            { id: 101, question: "What is the time complexity of accessing an array element by index?", options: ["O(1)", "O(n)", "O(log n)"], correctIndex: 0, explanation: "Direct access is instant." }
+            { id: 2111, question: "A 2D array is essentially?", options: ["Array of pointers", "Array of arrays", "Linked list"], correctIndex: 1, explanation: "Each row is a 1D array; the 2D array is an array of those." },
+            { id: 2112, question: "To access element at row 2, col 3, you use?", options: ["arr[2,3]", "arr[2][3]", "arr.get(2,3)"], correctIndex: 1, explanation: "Two indices: row first, then column." },
+            { id: 2113, question: "A queue of people is best modeled as?", options: ["2D array", "1D array", "Tree"], correctIndex: 1, explanation: "A single line — one dimension." },
+            { id: 2120, question: "How many indices does a 2D array element need?", options: ["One", "Two", "Three"], correctIndex: 1, explanation: "Row index and column index — two indices: arr[row][col]." },
+            { id: 2121, question: "In memory, a 2D array is stored as?", options: ["A tree structure", "One long contiguous block (row by row)", "Separate blocks per row"], correctIndex: 1, explanation: "Most languages store 2D arrays as one flat block: row 0, then row 1, etc." }
         ]
     },
     {
         id: '204',
         module: MODULE_NAME,
-        title: 'Types of Arrays',
-        shortTitle: '4. Types',
-        type: SectionType.CONCEPT,
+        title: 'Static vs Dynamic Arrays',
+        shortTitle: '4. Static vs Dynamic',
+        type: SectionType.VISUALIZATION,
+        slug: 'static-vs-dynamic-arrays',
+        definition: "A static array has fixed size at creation (C/C++ int arr[10]). A dynamic array grows automatically when full (Python list, Java ArrayList, JavaScript array) — internally by allocating a bigger block, copying everything over, and freeing the old one.",
+        why: "Static arrays are fast and predictable but rigid. Dynamic arrays give flexibility — you don't need to guess the size upfront. Most modern languages use dynamic arrays by default. Understanding the resize cost (occasional O(n) copy) explains why appending is usually O(1) amortized.",
+        example: "Static: A parking lot with exactly 50 spots. When full, you're done. Dynamic: A restaurant that adds more tables when busy — it 'resizes' by moving to a bigger space and copying everything over.",
+        story: `**Static Array (C/C++)**
+int arr[100];
+That's it. 100 slots, forever. Want 101? Create a new array of 101, copy 100 elements, delete the old one. The programmer does this manually.
+
+**Dynamic Array (Python list, ArrayList, JS array)**
+You just append. When the backing array is full, the language quietly:
+1. Allocates a new array (often 2× the size)
+2. Copies all elements
+3. Frees the old array
+4. Adds your new element
+
+So a single append is usually O(1), but occasionally O(n) when a resize happens. Averaged over many appends, it's O(1) per operation — we say *amortized* O(1).
+
+**The Tradeoff**
+- Static: No resize overhead, but fixed size
+- Dynamic: Flexible size, occasional expensive resize`,
+        revisionHook: "Static = fixed size. Dynamic = grows when full (copy & grow).",
+        belAngle: {
+            questionStyle: "How does a dynamic array grow when full?",
+            answer: "It allocates a new bigger array, copies all elements, then frees the old one. Occasional O(n) cost.",
+            confusion: "It does NOT stretch the same memory. It creates new memory and copies. That's why resize is O(n)."
+        },
         content: (
             <div className="space-y-6">
-                <div className="flex flex-col gap-8">
-                    <div className="text-center bg-white p-4 rounded shadow-sm">
-                        <h4 className="font-bold mb-2 text-xl">1D Array (The Line)</h4>
-                        <p className="mb-2 text-gray-500">Like a queue of people.</p>
-                        <div className="flex justify-center gap-1">
-                            {[1, 2, 3, 4].map(x => <div key={x} className="w-10 h-10 border-2 border-black flex items-center justify-center bg-blue-100 font-bold">{x}</div>)}
+                <SketchCard title="Static vs Dynamic">
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="border-2 border-red-300 p-4 rounded text-center bg-red-50">
+                            <h4 className="font-bold text-red-700">Static (C/C++)</h4>
+                            <p className="text-sm mt-2">Fixed size. Fast. Rigid. "Sorry, we're full."</p>
+                        </div>
+                        <div className="border-2 border-green-300 p-4 rounded text-center bg-green-50">
+                            <h4 className="font-bold text-green-700">Dynamic (List, ArrayList)</h4>
+                            <p className="text-sm mt-2">Auto-resizes when full. "Hold on, getting a bigger box."</p>
                         </div>
                     </div>
-                    <div className="text-center bg-white p-4 rounded shadow-sm">
-                        <h4 className="font-bold mb-2 text-xl">2D Array (The Grid)</h4>
-                        <p className="mb-2 text-gray-500">Like a Chessboard or Excel Sheet.</p>
-                        <MatrixVisualizer />
-                    </div>
-                </div>
+                </SketchCard>
+                <SketchCard title="Watch Dynamic Resize">
+                    <StaticVsDynamic />
+                    <p className="text-sm mt-2 text-center text-gray-600">Fill the array — when it hits the limit, it copies and grows.</p>
+                </SketchCard>
+                <CodeSnippet
+                    title="Dynamic Array in Action"
+                    code={`// Python
+my_list = []
+my_list.append(1)  # O(1)
+my_list.append(2)  # O(1)
+# ... when internal array full:
+#   1. Allocate 2x size
+#   2. Copy all elements  ← O(n)
+#   3. Append new element
+// Amortized: O(1) per append`}
+                />
             </div>
         ),
         mcqs: [
-            { id: 207, question: "A spreadsheet is an example of?", options: ["1D Array", "2D Array", "Linked List"], correctIndex: 1, explanation: "Rows and Columns!" },
-            { id: 204, question: "A 2D array is essentially?", options: ["Array of pointers", "Array of Arrays", "Linked List"], correctIndex: 1, explanation: "Rows of columns." },
-            { id: 2023, question: "How do you access an element in 2D array?", options: ["arr[x]", "arr[row][col]", "arr.get(x)"], correctIndex: 1, explanation: "Need 2 indices: Row and Column." }
+            { id: 2114, question: "How does a dynamic array grow?", options: ["It stretches memory", "It creates a new bigger array and copies everything", "It links extra blocks"], correctIndex: 1, explanation: "Allocate new → copy → free old. Classic resize." },
+            { id: 2115, question: "Example of dynamic array?", options: ["int arr[10] in C", "Python list / ArrayList", "Struct"], correctIndex: 1, explanation: "They handle resizing automatically." },
+            { id: 2116, question: "Disadvantage of dynamic array?", options: ["Slow access", "Occasional O(n) resize", "Complex syntax"], correctIndex: 1, explanation: "Resize is expensive but rare; amortized append is O(1)." },
+            { id: 2122, question: "What does 'amortized O(1)' mean for dynamic array append?", options: ["Every single append is O(1)", "On average over many appends, each costs O(1) even though rare resizes cost O(n)", "Append is always O(n)"], correctIndex: 1, explanation: "Occasional O(n) resizes are spread across many O(1) appends, making the average O(1)." },
+            { id: 2123, question: "When a dynamic array resizes, it typically allocates how much new space?", options: ["Same size", "2× the current size", "10× the current size"], correctIndex: 1, explanation: "Doubling strategy keeps resize events rare, achieving amortized O(1) append." }
         ]
     },
     {
         id: '205',
         module: MODULE_NAME,
-        title: 'The Problem with Arrays',
-        shortTitle: '5. Operations',
-        type: SectionType.VISUALIZATION,
-        content: (
-            <div className="space-y-6">
-                <h3 className="text-xl font-bold">The "Cinema Seat" Problem</h3>
-                <p>
-                    Imagine you and 4 friends are sitting in a row at the movies.
-                    Suddenly, a new friend arrives and wants to sit <strong>in the middle</strong>.
-                </p>
-                <div className="bg-red-50 p-4 border-l-4 border-red-500">
-                    <p>Everyone to the right has to stand up and <strong>scoot over</strong> one seat.</p>
-                    <p className="font-bold mt-2 text-red-700">This shifting takes TIME! O(n).</p>
-                </div>
-
-                <SketchCard title="Try It Yourself">
-                    <ArrayOperationsVisualizer />
-                    <p className="text-sm text-center mt-4 text-gray-500">
-                        Click <strong>Insert</strong> (at index 1 or 2) and watch the struggle.
-                    </p>
-                </SketchCard>
-
-                <CodeSnippet
-                    title="Code: The Scoot Over Logic"
-                    code={`
-// Inserting 'x' at index 'pos'
-// Everyone from the end must move one step right
-for (int i = n; i > pos; i--) {
-    arr[i] = arr[i-1]; // Move!
-}
-arr[pos] = x; // Finally sit down`}
-                />
-            </div>
-        ),
-        mcqs: [
-            { id: 208, question: "Why is insertion slow in arrays?", options: ["The computer is lazy", "You have to shift existing elements", "RAM is slow"], correctIndex: 1, explanation: "You can't overwrite data; you have to make space." },
-            { id: 203, question: "If you delete index 0, what happens to index 1?", options: ["Stays same", "Moves to index 0", "Becomes null"], correctIndex: 1, explanation: "Elements shift left to fill gap." },
-            { id: 2024, question: "Best place to insert in an array?", options: ["Beginning", "Middle", "End"], correctIndex: 2, explanation: "No shifting required at the end." }
-        ]
-    },
-    {
-        id: '206',
-        module: MODULE_NAME,
-        title: 'Time Complexity Report Card',
-        shortTitle: '6. Time Complexity',
-        type: SectionType.CONCEPT,
-        content: (
-            <div className="space-y-6">
-                <p className="text-lg text-center">Arrays are <span className="text-green-600 font-bold">Fast Readers</span> but <span className="text-red-600 font-bold">Slow Writers</span> (in the middle).</p>
-                <div className="overflow-x-auto">
-                    <table className="w-full border-2 border-black text-center bg-white shadow-sketch rounded-lg overflow-hidden">
-                        <thead>
-                            <tr className="bg-black text-white">
-                                <th className="p-3">Action</th>
-                                <th className="p-3">Speed</th>
-                                <th className="p-3">Real Life Analogy</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr className="border-b border-gray-300 hover:bg-gray-50">
-                                <td className="p-3 font-bold">Access (Read)</td>
-                                <td className="p-3 text-green-600 font-black text-lg">O(1)</td>
-                                <td className="p-3 text-sm">Teleporting to a house address.</td>
-                            </tr>
-                            <tr className="border-b border-gray-300 hover:bg-gray-50">
-                                <td className="p-3 font-bold">Search (Find)</td>
-                                <td className="p-3 text-yellow-600 font-bold">O(n)</td>
-                                <td className="p-3 text-sm">Knocking on every door to find 'Bob'.</td>
-                            </tr>
-                            <tr className="border-b border-gray-300 hover:bg-gray-50">
-                                <td className="p-3 font-bold">Insert (Middle)</td>
-                                <td className="p-3 text-red-600 font-bold">O(n)</td>
-                                <td className="p-3 text-sm">Scooting over in cinema seats.</td>
-                            </tr>
-                            <tr className="hover:bg-gray-50">
-                                <td className="p-3 font-bold">Delete (Middle)</td>
-                                <td className="p-3 text-red-600 font-bold">O(n)</td>
-                                <td className="p-3 text-sm">Filling the empty gap after someone leaves.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        ),
-        mcqs: [
-            { id: 209, question: "What is an Array BEST at?", options: ["Inserting data", "Random Access (Reading)", "Deleting data"], correctIndex: 1, explanation: "Instant access to any element is its superpower." },
-            { id: 210, question: "What is an Array WORST at?", options: ["Reading", "Modifying size / Inserting in middle", "Storing numbers"], correctIndex: 1, explanation: "Changing the structure (size/order) forces heavy shifting." },
-            { id: 2025, question: "Searching a value in unsorted array takes?", options: ["O(1)", "O(n)", "O(log n)"], correctIndex: 1, explanation: "Must check every element." }
-        ]
-    },
-    {
-        id: '207',
-        module: MODULE_NAME,
-        title: 'Space Complexity',
-        shortTitle: '7. Space Complexity',
-        type: SectionType.CONCEPT,
-        content: (
-            <div className="space-y-6">
-                <p className="text-xl">O(n) - Linear Space.</p>
-                <p>If you want to store 100 integers, you need 100 <span>slots</span>.</p>
-                <div className="bg-yellow-100 p-4 border-2 border-black rounded shadow-sm">
-                    <p className="font-bold">⚠️ Warning: Reservation Waste</p>
-                    <p className="mt-2 text-sm">
-                        In many languages, if you create an array of size 1000 but only put 1 item in it...
-                        <strong>You still use space for 1000.</strong>
-                    </p>
-                    <p className="text-xs text-gray-500 mt-1">It's like booking an entire hotel floor for one person.</p>
-                </div>
-            </div>
-        ),
-        mcqs: [
-            { id: 211, question: "If you declare arr[1000], how much space is reserved?", options: ["Space for 1 element", "Space for 1000 elements", "Depends on how many you use"], correctIndex: 1, explanation: "Arrays reserve the full block immediately." },
-            { id: 2026, question: "Array space complexity is?", options: ["O(1)", "O(n)", "O(n^2)"], correctIndex: 1, explanation: "Linear space relative to size." },
-            { id: 2027, question: "Do empty slots in allocated array consume memory?", options: ["Yes", "No"], correctIndex: 0, explanation: "Memory is reserved regardless of usage." }
-        ]
-    },
-    {
-        id: '208',
-        module: MODULE_NAME,
-        title: 'Static vs Dynamic Arrays',
-        shortTitle: '8. Static vs Dynamic',
-        type: SectionType.VISUALIZATION,
-        content: (
-            <div className="space-y-6">
-                <p className="text-lg">What happens if the array gets full?</p>
-
-                <div className="grid grid-cols-2 gap-4">
-                    <div className="border border-gray-300 p-3 rounded text-center">
-                        <h4 className="font-bold text-red-600">Static Array (C/C++)</h4>
-                        <p className="text-sm">"Sorry, we're full."</p>
-                        <p className="text-xs text-gray-500 mt-1">Fixed size. Fast. Rigid.</p>
-                    </div>
-                    <div className="border border-gray-300 p-3 rounded text-center">
-                        <h4 className="font-bold text-green-600">Dynamic Array (Python Lists/Java ArrayList)</h4>
-                        <p className="text-sm">"Hold on, let me get a bigger box."</p>
-                        <p className="text-xs text-gray-500 mt-1">Auto-resizes when full.</p>
-                    </div>
-                </div>
-
-                <SketchCard title="Dynamic Resize In Action">
-                    <StaticVsDynamic />
-                    <p className="text-sm mt-2 text-center text-gray-600 italic">
-                        Try filling the array. When it hits the limit, watch it <strong>Copy & Grow</strong>.
-                    </p>
-                </SketchCard>
-            </div>
-        ),
-        mcqs: [
-            { id: 212, question: "How does a Dynamic Array grow?", options: ["It stretches existing memory", "It creates a new bigger array and copies everything", "It links a new part"], correctIndex: 1, explanation: "It performs a 'Resize' operation: Create New -> Copy Old -> Delete Old." },
-            { id: 2028, question: "Example of Dynamic Array?", options: ["int arr[10]", "ArrayList / Python List", "Struct"], correctIndex: 1, explanation: "They handle resizing automatically." },
-            { id: 2029, question: "Disadvantage of Dynamic Array?", options: ["Occasional slow resize", "Slow access", "Complex syntax"], correctIndex: 0, explanation: "Resizing takes O(n) time occasionally." }
-        ]
-    },
-    {
-        id: '209',
-        module: MODULE_NAME,
-        title: 'Summary: Good vs Bad',
-        shortTitle: '9-10. Pros & Cons',
+        title: 'Summary & Cheat Sheet',
+        shortTitle: '5. Summary',
         type: SectionType.SUMMARY,
+        slug: 'arrays-summary',
+        definition: "Arrays: contiguous, same-type, O(1) access. Best at reading; worst at insert/delete in the middle. Static = fixed size; Dynamic = grows when full. Use arrays when you need fast random access; use linked lists when you need frequent insertions.",
+        why: "Quick reference for interviews. The three things: Access O(1), Shift O(n), Start at 0.",
+        example: "Use array for: sorting, binary search, hash table buckets, stack/queue backing. Avoid for: frequent insert/delete in middle — use linked list instead.",
+        story: `**The Good**
+- O(1) random access — unbeatable for lookups by index
+- Cache-friendly (contiguous = fast in practice)
+- Simple, efficient memory (no extra pointers)
+
+**The Bad**
+- Fixed size (static) or expensive resize (dynamic)
+- Insert/delete in middle = O(n) shifting
+- Can't easily add/remove without moving everyone
+
+**Pitfalls**
+1. **Off-by-one:** Looping 1 to n instead of 0 to n-1. Classic bug.
+2. **"Insert is fast" myth:** Only at the end! Middle insert = O(n).
+3. **Reservation waste:** arr[1000] with 1 item still uses space for 1000.
+
+**Quick Reference**
+- Access: O(1)
+- Search (unsorted): O(n)
+- Insert middle: O(n)
+- Delete middle: O(n)
+- Space: O(n)`,
+
+        revisionHook: "Array = O(1) access, O(n) shift. Start at 0. Use for random access.",
+        belAngle: {
+            questionStyle: "When should you prefer a linked list over an array?",
+            answer: "When you need frequent insertions/deletions in the middle — linked list avoids shifting.",
+            confusion: "Array wins for access and when you know the index. Linked list wins for dynamic insert/delete."
+        },
         content: (
             <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <SketchCard title="The Good ✅" className="bg-green-50">
-                        <ul className="space-y-2">
-                            <li className="flex items-center"><CheckCircle className="w-5 h-5 mr-2 text-green-600" /> <strong>Super Fast Reads:</strong> O(1) random access is unbeatable.</li>
-                            <li className="flex items-center"><CheckCircle className="w-5 h-5 mr-2 text-green-600" /> <strong>Efficient:</strong> Uses memory efficiently (no pointers).</li>
-                        </ul>
-                    </SketchCard>
-                    <SketchCard title="The Bad ❌" className="bg-red-50">
-                        <ul className="space-y-2">
-                            <li className="flex items-center"><CheckCircle className="w-5 h-5 mr-2 text-red-600" /> <strong>Fixed Size:</strong> Resizing is expensive.</li>
-                            <li className="flex items-center"><CheckCircle className="w-5 h-5 mr-2 text-red-600" /> <strong>Slow Edits:</strong> Inserting in the middle requires shifting.</li>
-                        </ul>
-                    </SketchCard>
-                </div>
-            </div>
-        ),
-        mcqs: [
-            { id: 201, question: "Which operation is fastest in an array?", options: ["Search", "Insertion", "Access"], correctIndex: 2, explanation: "Access is O(1)." },
-            { id: 202, question: "Arrays are best for?", options: ["Frequent Insertions", "Random Access", "Dynamic Size"], correctIndex: 1, explanation: "O(1) access is the main strength." },
-            { id: 2030, question: "If you need frequent insertions, use?", options: ["Array", "Linked List", "Stack"], correctIndex: 1, explanation: "Linked Lists handle insertion better." }
-        ]
-    },
-    {
-        id: '210',
-        module: MODULE_NAME,
-        title: 'Sneak Peek: Arrays vs Linked List',
-        shortTitle: '11. vs Linked List',
-        type: SectionType.CONCEPT,
-        content: (
-            <div className="space-y-6">
-                <p>Arrays are great, but what if you want to add/remove items <strong>without</strong> shifting everyone?</p>
-                <div className="flex flex-col gap-4">
-                    <div className="p-4 border-2 border-black bg-white shadow-sm">
-                        <span className="font-bold text-xl block mb-2">Structure Battle</span>
-                        <div className="flex gap-4">
-                            <div>
-                                <p className="font-bold text-gray-500 text-sm">Array</p>
-                                <p>⬛⬛⬛⬛ <br /><span className="text-xs">Rigid Block</span></p>
-                            </div>
-                            <div className="border-l border-gray-300 pl-4">
-                                <p className="font-bold text-gray-500 text-sm">Linked List</p>
-                                <p>⚫ ➡ ⚫ ➡ ⚫ <br /><span className="text-xs">Flexible Chain</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <p className="text-sm">We'll fight this battle in the next module!</p>
-            </div>
-        ),
-        mcqs: []
-    },
-    {
-        id: '211',
-        module: MODULE_NAME,
-        title: 'Common Traps to Avoid',
-        shortTitle: '12. Pitfalls',
-        type: SectionType.SUMMARY,
-        content: (
-            <div className="space-y-4">
-                <h3 className="text-xl font-bold text-red-600 mb-4">Don't screw this up!</h3>
-                <div className="bg-red-50 border-2 border-red-300 p-4 rounded transform rotate-1">
-                    <span className="text-2xl mr-2">1. The "Off-By-One" Error</span>
-                    <p className="mt-1">Traversing from 1 to n instead of 0 to n-1. <strong>Classic rookie mistake.</strong></p>
-                </div>
-                <div className="bg-red-50 border-2 border-red-300 p-4 rounded transform -rotate-1">
-                    <span className="text-2xl mr-2">2. The "Insert is Fast" Myth</span>
-                    <p className="mt-1">Unless you are inserting at the very end of a dynamic array, it is <strong>O(n)</strong>.</p>
-                </div>
-            </div>
-        ),
-        mcqs: []
-    },
-    {
-        id: '212',
-        module: MODULE_NAME,
-        title: 'Quick Cheat Sheet',
-        shortTitle: '13. Shortcuts',
-        type: SectionType.SUMMARY,
-        content: (
-            <div className="space-y-4">
                 <SketchCard title="The 3 Things to Remember" className="bg-yellow-50">
                     <ul className="space-y-3 font-bold text-lg">
-                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> Access is Instant O(1).</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> Shifting is Slow O(n).</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> Start counting at 0.</li>
+                        <li>Access by index is O(1) — instant.</li>
+                        <li>Insert/delete in middle is O(n) — shifting.</li>
+                        <li>Indexing starts at 0.</li>
                     </ul>
+                </SketchCard>
+                <SketchCard title="Pros & Cons">
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="bg-green-50 p-4 rounded border border-green-200">
+                            <div className="flex items-center gap-2 mb-2">
+                                <CheckCircle2 size={16} className="text-green-600 shrink-0" />
+                                <p className="font-bold text-green-800">Pros</p>
+                            </div>
+                            <p className="text-sm">O(1) access, cache-friendly, simple</p>
+                        </div>
+                        <div className="bg-red-50 p-4 rounded border border-red-200">
+                            <div className="flex items-center gap-2 mb-2">
+                                <XCircle size={16} className="text-red-600 shrink-0" />
+                                <p className="font-bold text-red-800">Cons</p>
+                            </div>
+                            <p className="text-sm">Fixed/resize cost, slow middle insert/delete</p>
+                        </div>
+                    </div>
                 </SketchCard>
             </div>
         ),
-        mcqs: []
+        mcqs: [
+            { id: 2117, question: "Which operation is fastest in an array?", options: ["Search", "Insertion", "Access by index"], correctIndex: 2, explanation: "Access is O(1)." },
+            { id: 2118, question: "Arrays are best for?", options: ["Frequent insertions in middle", "Random access by index", "Dynamic size without cost"], correctIndex: 1, explanation: "O(1) access is the main strength." },
+            { id: 2119, question: "Need frequent insert/delete in middle? Prefer?", options: ["Array", "Linked List", "Both same"], correctIndex: 1, explanation: "Linked list avoids shifting." },
+            { id: 2124, question: "What is the space complexity of an array of n elements?", options: ["O(1)", "O(n)", "O(n²)"], correctIndex: 1, explanation: "n elements need n slots of memory — linear space." },
+            { id: 2125, question: "Which is a classic off-by-one bug with arrays?", options: ["Starting index at 1 instead of 0", "Using a variable instead of a number", "Declaring the array too large"], correctIndex: 0, explanation: "Arrays are zero-indexed. Looping from 1 to n misses the first element and may go out of bounds." }
+        ]
     }
 ];
+
+// Merge Romanized Telugu translations
+module2Data.forEach(section => {
+    if (module2Telugu[section.id]) {
+        (section as any).telugu = module2Telugu[section.id];
+    }
+});

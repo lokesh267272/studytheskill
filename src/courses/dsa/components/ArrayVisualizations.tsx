@@ -1,7 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SketchButton } from './SketchyUI';
-import { ArrowRight, Trash2, Plus, Search, MousePointer, Copy, RefreshCw, ChevronsRight, ArrowDown } from 'lucide-react';
+import { ArrowRight, Trash2, Plus, Search, MousePointer, Copy, RefreshCw, ChevronsRight, ArrowDown, Zap } from 'lucide-react';
+
+// Stagger config for entrance animations
+const staggerContainer = {
+    hidden: { opacity: 0 },
+    visible: (i = 1) => ({
+        opacity: 1,
+        transition: { staggerChildren: 0.06, delayChildren: 0.03 * i },
+    }),
+};
+const staggerItem = {
+    hidden: { opacity: 0, y: 12, scale: 0.95 },
+    visible: { opacity: 1, y: 0, scale: 1 },
+};
 
 // 1. Array Memory View (Interactive Address Calculation)
 export const ArrayMemoryView: React.FC = () => {
@@ -9,74 +22,183 @@ export const ArrayMemoryView: React.FC = () => {
     const data = [10, 20, 30, 40, 50];
     const baseAddress = 1000;
     const size = 4; // 4 bytes for integer
+    const computedAddr = baseAddress + (highlightIndex * size);
 
     return (
         <div className="flex flex-col items-center gap-6 w-full">
-            {/* Memory Strip */}
-            <div className="flex items-end gap-0 border-b-4 border-black pb-1 px-4 overflow-x-auto max-w-full">
+            {/* Memory Strip — staggered entrance */}
+            <motion.div
+                className="flex items-end gap-0 border-b-4 border-black pb-1 px-4 max-w-full overflow-visible"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+            >
                 {data.map((val, idx) => (
-                    <div 
-                        key={idx} 
-                        className={`flex flex-col items-center gap-1 group cursor-pointer transition-all duration-300 relative px-1`}
+                    <motion.div
+                        key={idx}
+                        variants={staggerItem}
+                        transition={{ type: "spring", stiffness: 400, damping: 24 }}
+                        className="flex flex-col items-center gap-1 group cursor-pointer relative px-1"
                         onClick={() => setHighlightIndex(idx)}
                     >
                         <span className="text-[10px] font-mono text-gray-500 mb-1">
                             {baseAddress + (idx * size)}
                         </span>
-                        
                         <div className="relative">
-                            <motion.div 
-                                className={`w-14 h-14 border-2 border-black flex items-center justify-center text-xl font-bold shadow-sketch z-10 bg-white relative`}
+                            <motion.div
+                                className="w-14 h-14 border-2 border-black flex items-center justify-center text-xl font-bold shadow-sketch z-10 bg-white relative"
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.98 }}
                             >
                                 {val}
                             </motion.div>
-                            {/* Animated Background Highlight */}
                             {idx === highlightIndex && (
-                                <motion.div 
+                                <motion.div
                                     layoutId="mem-highlight"
                                     className="absolute inset-0 bg-highlight -z-0"
                                     initial={false}
-                                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                                    transition={{ type: "spring", stiffness: 400, damping: 28 }}
                                 />
                             )}
                         </div>
-
-                        <span className={`text-sm font-bold font-mono mt-1 ${idx === highlightIndex ? 'text-blue-600' : 'text-gray-400'}`}>
+                        <motion.span
+                            animate={{ color: idx === highlightIndex ? '#2563eb' : '#9ca3af' }}
+                            className="text-sm font-bold font-mono mt-1"
+                        >
                             [{idx}]
-                        </span>
-                    </div>
+                        </motion.span>
+                    </motion.div>
                 ))}
-            </div>
+            </motion.div>
 
-            {/* Address Calculator */}
-            <div className="bg-white border-2 border-black p-4 rounded-lg shadow-sketch w-full max-w-md">
+            {/* Address Calculator — animated formula result */}
+            <motion.div
+                className="bg-white border-2 border-black p-4 rounded-lg shadow-sketch w-full max-w-md"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.4 }}
+            >
                 <div className="flex flex-col gap-4">
                     <label className="font-bold flex justify-between">
                         <span>Select Index (i): <span className="text-blue-600 text-xl font-hand">{highlightIndex}</span></span>
                     </label>
-                    <input 
-                        type="range" 
-                        min="0" 
-                        max={data.length - 1} 
-                        value={highlightIndex} 
+                    <input
+                        type="range"
+                        min="0"
+                        max={data.length - 1}
+                        value={highlightIndex}
                         onChange={(e) => setHighlightIndex(Number(e.target.value))}
                         className="w-full accent-black cursor-pointer"
                     />
-                    
                     <div className="bg-gray-100 p-3 rounded border-2 border-dashed border-gray-400 font-mono text-sm md:text-base">
                         <p className="text-gray-500 mb-1">// Formula</p>
                         <p>
                             Address = <span className="text-purple-600">Base</span> + (<span className="text-blue-600">Index</span> × <span className="text-red-600">Size</span>)
                         </p>
-                        <p className="mt-2 font-bold text-lg border-t border-gray-300 pt-2">
-                            {baseAddress + (highlightIndex * size)} = <span className="text-purple-600">{baseAddress}</span> + (<span className="text-blue-600">{highlightIndex}</span> × <span className="text-red-600">{size}</span>)
-                        </p>
+                        <motion.p
+                            key={computedAddr}
+                            initial={{ opacity: 0.5, scale: 1.02 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            className="mt-2 font-bold text-lg border-t border-gray-300 pt-2"
+                        >
+                            {computedAddr} = <span className="text-purple-600">{baseAddress}</span> + (<span className="text-blue-600">{highlightIndex}</span> × <span className="text-red-600">{size}</span>)
+                        </motion.p>
                     </div>
                     <div className="text-right text-xs font-bold text-green-600">
                         ⚡ O(1) Time Calculation
                     </div>
                 </div>
+            </motion.div>
+        </div>
+    );
+};
+
+// 1b. O(1) Access vs O(n) Search — Teleport vs Walk
+export const AccessVsSearchDemo: React.FC = () => {
+    const arr = [14, 22, 7, 99, 31];
+    const [mode, setMode] = useState<'access' | 'search'>('access');
+    const [targetIndex, setTargetIndex] = useState(3);
+    const [currentPos, setCurrentPos] = useState(-1);
+    const [found, setFound] = useState(false);
+    const [running, setRunning] = useState(false);
+
+    const runAccess = () => {
+        setRunning(true);
+        setCurrentPos(-1);
+        setFound(false);
+        setTimeout(() => {
+            setCurrentPos(targetIndex);
+            setFound(true);
+            setTimeout(() => setRunning(false), 600);
+        }, 300);
+    };
+
+    const runSearch = async () => {
+        setRunning(true);
+        setCurrentPos(-1);
+        setFound(false);
+        const targetVal = arr[targetIndex];
+        for (let i = 0; i <= targetIndex; i++) {
+            setCurrentPos(i);
+            await new Promise(r => setTimeout(r, 400));
+        }
+        setFound(true);
+        setRunning(false);
+    };
+
+    return (
+        <div className="flex flex-col gap-4 w-full">
+            <div className="flex gap-2 justify-center">
+                <button
+                    onClick={() => { setMode('access'); setCurrentPos(-1); setFound(false); }}
+                    className={`px-3 py-1.5 font-bold text-sm border-2 rounded shadow-sm transition-all ${mode === 'access' ? 'bg-green-600 text-white border-green-700' : 'bg-white border-black hover:bg-gray-100'}`}
+                >
+                    <Zap size={14} className="inline mr-1" /> O(1) Access
+                </button>
+                <button
+                    onClick={() => { setMode('search'); setCurrentPos(-1); setFound(false); }}
+                    className={`px-3 py-1.5 font-bold text-sm border-2 rounded shadow-sm transition-all ${mode === 'search' ? 'bg-amber-500 text-white border-amber-600' : 'bg-white border-black hover:bg-gray-100'}`}
+                >
+                    <Search size={14} className="inline mr-1" /> O(n) Search
+                </button>
             </div>
+            <div className="flex gap-2 items-center justify-center">
+                <span className="text-sm font-bold">Target index:</span>
+                <input
+                    type="range"
+                    min={0}
+                    max={4}
+                    value={targetIndex}
+                    onChange={(e) => { setTargetIndex(Number(e.target.value)); setCurrentPos(-1); setFound(false); }}
+                    className="accent-black w-24"
+                />
+                <span className="font-mono font-bold w-6">{targetIndex}</span>
+                <SketchButton onClick={mode === 'access' ? runAccess : runSearch} disabled={running} className="text-sm">
+                    {running ? 'Running...' : 'Run'}
+                </SketchButton>
+            </div>
+            <div className="flex justify-center gap-1 p-3 bg-gray-50 rounded-lg">
+                {arr.map((val, idx) => (
+                    <motion.div
+                        key={idx}
+                        layout
+                        animate={{
+                            scale: currentPos === idx ? 1.15 : 1,
+                            backgroundColor: found && currentPos === idx ? '#86efac' : currentPos === idx ? '#bfdbfe' : '#e5e7eb',
+                            borderColor: found && currentPos === idx ? '#22c55e' : currentPos === idx ? '#3b82f6' : '#d1d5db',
+                            boxShadow: currentPos === idx ? '0 4px 12px rgba(0,0,0,0.15)' : 'none',
+                        }}
+                        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                        className="relative w-12 h-12 border-2 flex items-center justify-center font-bold rounded"
+                    >
+                        {val}
+                        <span className="absolute -bottom-5 text-[10px] font-mono text-gray-500">[{idx}]</span>
+                    </motion.div>
+                ))}
+            </div>
+            <p className="text-center text-xs text-gray-600">
+                {mode === 'access' ? 'Access: Jump directly to index — 1 step! O(1)' : 'Search: Step through until found — up to n steps. O(n)'}
+            </p>
         </div>
     );
 };
@@ -92,45 +214,58 @@ export const MatrixVisualizer: React.FC = () => {
 
     return (
         <div className="flex flex-col items-center gap-6">
-            <div className="grid grid-cols-3 gap-2 p-3 border-2 border-black bg-gray-50 rounded-lg shadow-sketch">
-                {matrix.map((row, rIdx) => (
+            <motion.div
+                className="grid grid-cols-3 gap-2 p-3 border-2 border-black bg-gray-50 rounded-lg shadow-sketch"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+            >
+                {matrix.map((row, rIdx) =>
                     row.map((val, cIdx) => {
                         const isRowHighlight = hoverCell?.r === rIdx;
                         const isColHighlight = hoverCell?.c === cIdx;
                         const isCellHighlight = isRowHighlight && isColHighlight;
 
                         return (
-                            <motion.div 
-                                key={`${rIdx}-${cIdx}`} 
-                                onMouseEnter={() => setHoverCell({r: rIdx, c: cIdx})}
+                            <motion.div
+                                key={`${rIdx}-${cIdx}`}
+                                variants={staggerItem}
+                                onMouseEnter={() => setHoverCell({ r: rIdx, c: cIdx })}
                                 onMouseLeave={() => setHoverCell(null)}
-                                animate={{ 
-                                    scale: isCellHighlight ? 1.15 : 1,
-                                    backgroundColor: isCellHighlight ? '#fef08a' : (isRowHighlight || isColHighlight ? '#f0f9ff' : '#ffffff'),
-                                    zIndex: isCellHighlight ? 10 : 1
+                                animate={{
+                                    scale: isCellHighlight ? 1.12 : 1,
+                                    backgroundColor: isCellHighlight ? '#fef08a' : (isRowHighlight || isColHighlight ? '#e0f2fe' : '#ffffff'),
+                                    zIndex: isCellHighlight ? 10 : 1,
+                                    boxShadow: isCellHighlight ? '0 4px 12px rgba(0,0,0,0.15)' : '0 0 0 rgba(0,0,0,0)',
                                 }}
-                                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                                transition={{ type: "spring", stiffness: 450, damping: 22 }}
                                 className="w-12 h-12 md:w-16 md:h-16 border-2 border-black flex items-center justify-center font-bold text-lg relative cursor-pointer rounded-sm"
                             >
                                 {val}
                                 {isCellHighlight && (
-                                    <motion.span 
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
+                                    <motion.span
+                                        initial={{ opacity: 0, y: 8, scale: 0.9 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        transition={{ type: "spring", stiffness: 500 }}
                                         className="absolute -top-3 -right-3 bg-black text-white text-[10px] px-1 rounded z-10 font-mono shadow-sm"
                                     >
                                         [{rIdx}][{cIdx}]
                                     </motion.span>
                                 )}
                             </motion.div>
-                        )
+                        );
                     })
-                ))}
-            </div>
-            
-            <div className="h-8 font-bold font-mono text-xl text-blue-600">
+                )}
+            </motion.div>
+
+            <motion.div
+                className="h-8 font-bold font-mono text-xl text-blue-600"
+                key={hoverCell ? `${hoverCell.r}-${hoverCell.c}` : 'empty'}
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+            >
                 {hoverCell ? `arr[${hoverCell.r}][${hoverCell.c}]` : "Hover over a cell"}
-            </div>
+            </motion.div>
         </div>
     );
 };
@@ -271,45 +406,55 @@ export const ArrayOperationsVisualizer: React.FC = () => {
             </div>
 
             {/* Visual Array */}
-            <div className="flex justify-center items-end h-32 gap-2 w-full overflow-x-auto px-4">
+            <div className="flex justify-center items-end min-h-[5.5rem] gap-2 w-full px-4 overflow-visible">
                 <AnimatePresence mode="popLayout">
                     {arr.map((val, idx) => {
                         const isShifting = shiftingIndices.includes(idx);
-                        // We use a composite key for INSERT/DELETE to force re-render/animation correctly
-                        // but for search we want stability, so we just use index if not modifying structure
-                        const key = mode === 'SEARCH' ? idx : `${val}-${idx}-${arr.length}`; 
+                        const key = mode === 'SEARCH' ? idx : `${val}-${idx}-${arr.length}`;
 
                         return (
                             <motion.div
                                 key={key}
                                 layout
-                                initial={{ scale: 0.5, opacity: 0, y: -20 }}
-                                animate={{ 
-                                    scale: 1, 
+                                initial={{ scale: 0.6, opacity: 0, y: -16 }}
+                                animate={{
+                                    scale: 1,
                                     opacity: 1,
                                     y: 0,
-                                    x: isShifting ? 10 : 0, 
+                                    x: isShifting ? 18 : 0,
                                     backgroundColor: isShifting ? '#fed7aa' : '#ffffff',
-                                    borderColor: isShifting ? '#f97316' : '#000000'
+                                    borderColor: isShifting ? '#ea580c' : '#000000',
+                                    boxShadow: isShifting ? '0 2px 8px rgba(234,88,12,0.3)' : '2px 2px 0 0 #000',
                                 }}
-                                exit={{ scale: 0, opacity: 0, y: 30, rotate: 10 }}
-                                transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                                className={`w-12 h-12 md:w-14 md:h-14 border-2 flex flex-col items-center justify-center font-bold shadow-sketch cursor-default bg-white relative shrink-0 rounded-sm`}
+                                exit={{ scale: 0.3, opacity: 0, y: 20, transition: { duration: 0.25 } }}
+                                transition={{ type: "spring", stiffness: 380, damping: 24 }}
+                                className="w-12 h-12 md:w-14 md:h-14 border-2 flex flex-col items-center justify-center font-bold shadow-sketch cursor-default bg-white relative shrink-0 rounded-sm"
                             >
-                                {isShifting ? <ChevronsRight size={16} className="text-orange-600 animate-pulse"/> : val}
-                                
+                                {isShifting ? (
+                                    <motion.span animate={{ x: [0, 3, 0] }} transition={{ repeat: Infinity, duration: 0.6 }}>
+                                        <ChevronsRight size={16} className="text-orange-600" />
+                                    </motion.span>
+                                ) : (
+                                    val
+                                )}
                                 <span className="absolute -bottom-6 text-[10px] text-gray-500 font-mono">[{idx}]</span>
-                                
-                                {/* Gliding Pointer for Search/Action */}
                                 {animatingIndex === idx && (
-                                    <motion.div 
+                                    <motion.div
                                         layoutId="array-active-pointer"
                                         className="absolute -top-10 text-blue-600 z-20"
-                                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                                        initial={{ scale: 0.8, opacity: 0 }}
+                                        animate={{ scale: 1, opacity: 1 }}
+                                        exit={{ opacity: 0 }}
+                                        transition={{ type: "spring", stiffness: 400, damping: 22 }}
                                     >
                                         <div className="flex flex-col items-center">
                                             <span className="text-[10px] bg-blue-100 px-1 border border-blue-300 rounded mb-1">curr</span>
-                                            <ArrowDown size={24} className="animate-bounce" />
+                                            <motion.div
+                                                animate={{ y: [0, 4, 0] }}
+                                                transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut" }}
+                                            >
+                                                <ArrowDown size={24} />
+                                            </motion.div>
                                         </div>
                                     </motion.div>
                                 )}
@@ -329,6 +474,7 @@ export const StaticVsDynamic: React.FC = () => {
     const [elements, setElements] = useState<number[]>([1, 2]);
     const [capacity, setCapacity] = useState(3);
     const [isResizing, setIsResizing] = useState(false);
+    const [copyPhase, setCopyPhase] = useState<'idle' | 'copying' | 'done'>('idle');
 
     const addElement = async () => {
         if (isResizing) return;
@@ -336,12 +482,14 @@ export const StaticVsDynamic: React.FC = () => {
         if (elements.length < capacity) {
             setElements([...elements, elements.length + 1]);
         } else {
-            // Trigger resize
             setIsResizing(true);
-            // Wait for visual effect
-            await new Promise(r => setTimeout(r, 1500));
+            setCopyPhase('copying');
+            await new Promise(r => setTimeout(r, 800));
+            setCopyPhase('done');
             setCapacity(capacity * 2);
             setElements([...elements, elements.length + 1]);
+            await new Promise(r => setTimeout(r, 400));
+            setCopyPhase('idle');
             setIsResizing(false);
         }
     };
@@ -350,33 +498,64 @@ export const StaticVsDynamic: React.FC = () => {
         setElements([1, 2]);
         setCapacity(3);
         setIsResizing(false);
+        setCopyPhase('idle');
     };
 
     return (
         <div className="flex flex-col items-center gap-4 w-full">
             <div className="flex justify-between w-full max-w-sm">
-                <div className="font-bold">Size: {elements.length}</div>
-                <div className="font-bold text-red-600">Capacity: {capacity}</div>
+                <motion.div className="font-bold" key={elements.length} initial={{ scale: 1.1 }} animate={{ scale: 1 }}>
+                    Size: {elements.length}
+                </motion.div>
+                <motion.div
+                    className="font-bold text-red-600"
+                    key={capacity}
+                    initial={{ opacity: 0.5 }}
+                    animate={{ opacity: 1 }}
+                >
+                    Capacity: {capacity}
+                </motion.div>
             </div>
 
-            <div className="relative p-6 border-4 border-dashed border-gray-300 rounded-lg min-h-[120px] w-full flex flex-wrap gap-2 justify-start content-start transition-all duration-500"
-                 style={{ borderColor: isResizing ? '#fca5a5' : '#d1d5db', transform: isResizing ? 'scale(1.02)' : 'scale(1)' }}>
-                
-                {/* Capacity Slots Background */}
+            <motion.div
+                className="relative p-6 border-4 border-dashed rounded-lg min-h-[120px] w-full flex flex-wrap gap-2 justify-start content-start overflow-hidden"
+                animate={{
+                    borderColor: isResizing ? '#f87171' : '#d1d5db',
+                    scale: isResizing ? 1.02 : 1,
+                    backgroundColor: copyPhase === 'copying' ? '#fef2f2' : 'transparent',
+                }}
+                transition={{ duration: 0.4 }}
+            >
+                {/* Capacity Slots Background — staggered reveal on resize */}
                 <div className="absolute inset-0 p-6 flex flex-wrap gap-2 pointer-events-none z-0">
                     {Array.from({ length: capacity }).map((_, i) => (
-                        <div key={i} className="w-10 h-10 border-2 border-gray-200 rounded-sm"></div>
+                        <motion.div
+                            key={i}
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 0.5, scale: 1 }}
+                            transition={{ delay: isResizing && i >= capacity / 2 ? (i - capacity / 2) * 0.05 : 0 }}
+                            className="w-10 h-10 border-2 border-gray-200 rounded-sm"
+                        />
                     ))}
                 </div>
 
-                {/* Actual Elements */}
-                <AnimatePresence>
+                {/* Actual Elements — copy migration feel */}
+                <AnimatePresence mode="popLayout">
                     {elements.map((val, idx) => (
                         <motion.div
                             key={val}
-                            initial={{ scale: 0, rotate: -20 }}
-                            animate={{ scale: 1, rotate: 0 }}
                             layout
+                            initial={{ scale: 0, rotate: -15, opacity: 0 }}
+                            animate={{
+                                scale: 1,
+                                rotate: 0,
+                                opacity: 1,
+                                x: copyPhase === 'copying' ? [0, 4, 0] : 0,
+                            }}
+                            transition={{
+                                scale: { type: "spring", stiffness: 400, damping: 24 },
+                                x: copyPhase === 'copying' ? { duration: 0.3, repeat: 1 } : {},
+                            }}
                             className="w-10 h-10 border-2 border-black bg-blue-100 flex items-center justify-center font-bold z-10 shadow-sm rounded-sm"
                         >
                             {val}
@@ -385,31 +564,43 @@ export const StaticVsDynamic: React.FC = () => {
                 </AnimatePresence>
 
                 {isResizing && (
-                    <motion.div 
-                        initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                        className="absolute inset-0 bg-white/80 flex items-center justify-center z-20 font-bold text-red-600 text-center backdrop-blur-sm"
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="absolute inset-0 bg-white/85 flex items-center justify-center z-20 font-bold text-red-600 text-center backdrop-blur-sm rounded-lg"
                     >
-                        <motion.div 
-                            initial={{ scale: 0.8 }} animate={{ scale: 1 }}
+                        <motion.div
+                            key={copyPhase}
+                            initial={{ scale: 0.9, y: 8 }}
+                            animate={{ scale: 1, y: 0 }}
                             className="bg-white p-4 border-2 border-red-500 shadow-sketch rounded-lg"
                         >
-                            <Copy className="inline mb-1 mr-2"/>
-                            Doubling Capacity...
-                            <br/><span className="text-xs text-black font-normal font-hand">Copying elements to new larger block</span>
+                            <Copy className="inline mb-1 mr-2" />
+                            {copyPhase === 'done' ? 'Done! Capacity doubled.' : 'Doubling Capacity...'}
+                            <br />
+                            <span className="text-xs text-black font-normal font-hand">
+                                {copyPhase === 'copying' ? 'Copying elements to new block...' : 'Ready for more elements'}
+                            </span>
                         </motion.div>
                     </motion.div>
                 )}
-            </div>
+            </motion.div>
 
             <div className="flex gap-4">
                 <SketchButton onClick={addElement} disabled={isResizing}>
-                    <Plus className="inline mr-1" size={18}/> Add Element
+                    <Plus className="inline mr-1" size={18} /> Add Element
                 </SketchButton>
-                <button onClick={reset} className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 border-2 border-transparent hover:border-black transition-all">
-                    <RefreshCw size={20}/>
-                </button>
+                <motion.button
+                    onClick={reset}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="p-2 bg-gray-200 rounded-full hover:bg-gray-300 border-2 border-transparent hover:border-black transition-all"
+                >
+                    <RefreshCw size={20} />
+                </motion.button>
             </div>
-            
+
             <p className="text-xs text-center text-gray-500 max-w-xs font-hand">
                 When <strong>Size == Capacity</strong>, the array creates a new larger block and copies everything. This is O(n), but happens rarely!
             </p>

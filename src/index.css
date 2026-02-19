@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -25,6 +25,7 @@
 /* DSA Module Custom Styles */
 @theme {
   --font-hand: "Patrick Hand", cursive;
+  --font-code: "Fira Code", ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
 
   --color-paper: #ffffff;
   --color-ink: #1a1a1a;

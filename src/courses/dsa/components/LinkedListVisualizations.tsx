@@ -1,180 +1,496 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence, useMotionValue, useTransform, animate } from 'framer-motion';
 import { SketchButton } from './SketchyUI';
-import { ArrowRight, ArrowUp, Plus, Trash2, Link as LinkIcon, ChevronsRight } from 'lucide-react';
+import { ArrowRight, ArrowUp, Plus, Trash2, RotateCcw, Play } from 'lucide-react';
+import { AlgorithmStepWalker } from './AlgorithmStepWalker';
 
-// 1. Node Anatomy (Data | Next)
+// ─── Shared animation config ─────────────────────────────────────────────────
+const spring = { type: "spring" as const, stiffness: 300, damping: 25 };
+const springBouncy = { type: "spring" as const, stiffness: 400, damping: 18 };
+const springGentle = { type: "spring" as const, stiffness: 200, damping: 20 };
+
+// Animated SVG arrow path component
+const AnimatedArrow: React.FC<{
+    x1: number; y1: number; x2: number; y2: number;
+    delay?: number; color?: string; dashed?: boolean; curved?: boolean;
+    controlX?: number; controlY?: number;
+}> = ({ x1, y1, x2, y2, delay = 0, color = '#374151', dashed = false, curved = false, controlX, controlY }) => {
+    const pathLength = useMotionValue(0);
+
+    useEffect(() => {
+        const controls = animate(pathLength, 1, {
+            duration: 0.6,
+            delay,
+            ease: "easeOut"
+        });
+        return controls.stop;
+    }, [delay, pathLength]);
+
+    const d = curved && controlX !== undefined && controlY !== undefined
+        ? `M ${x1} ${y1} Q ${controlX} ${controlY} ${x2} ${y2}`
+        : `M ${x1} ${y1} L ${x2} ${y2}`;
+
+    return (
+        <motion.path
+            d={d}
+            stroke={color}
+            strokeWidth={2}
+            fill="none"
+            strokeDasharray={dashed ? "6,4" : "none"}
+            style={{ pathLength }}
+            markerEnd="url(#arrowhead-animated)"
+        />
+    );
+};
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 1. NodeAnatomy — "Build-a-Node" Animation
+// ═══════════════════════════════════════════════════════════════════════════════
 export const NodeAnatomy: React.FC = () => {
+    const [key, setKey] = useState(0);
+    const replay = () => setKey(k => k + 1);
+
     return (
         <div className="flex flex-col items-center gap-6 p-4">
-            <div className="flex items-center gap-4">
-                {/* Node */}
-                <div className="flex border-4 border-black bg-white shadow-sketch rounded-lg overflow-hidden transform hover:scale-105 transition-transform cursor-help">
-                    {/* Data Section */}
-                    <div className="p-4 bg-yellow-100 border-r-4 border-black w-28 text-center flex flex-col items-center justify-center">
-                        <span className="font-bold text-2xl">10</span>
-                        <span className="text-[10px] uppercase font-bold tracking-widest text-gray-500 mt-1">Data</span>
-                    </div>
-                    {/* Pointer Section */}
-                    <div className="p-4 bg-blue-100 w-28 text-center flex flex-col items-center justify-center relative group">
-                        <div className="w-4 h-4 bg-black rounded-full mb-1 group-hover:bg-blue-600 transition-colors"></div>
-                        <span className="text-[10px] uppercase font-bold tracking-widest text-gray-500">Next</span>
+            <div className="flex items-center gap-4" key={key}>
+                {/* Node assembles from parts */}
+                <div className="flex border-4 border-black bg-white shadow-sketch rounded-lg overflow-hidden">
+                    {/* Data slides in from left */}
+                    <motion.div
+                        initial={{ x: -80, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        transition={{ ...springBouncy, delay: 0.2 }}
+                        className="p-4 bg-yellow-100 border-r-4 border-black w-28 text-center flex flex-col items-center justify-center relative"
+                    >
+                        <motion.span
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ ...springBouncy, delay: 0.5 }}
+                            className="font-bold text-2xl"
+                        >
+                            10
+                        </motion.span>
+                        <motion.span
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.7, duration: 0.4 }}
+                            className="text-[10px] uppercase font-bold tracking-widest text-gray-500 mt-1"
+                        >
+                            Data
+                        </motion.span>
+                        {/* Assembly flash */}
+                        <motion.div
+                            initial={{ opacity: 0.6 }}
+                            animate={{ opacity: 0 }}
+                            transition={{ delay: 0.3, duration: 0.5 }}
+                            className="absolute inset-0 bg-yellow-300"
+                        />
+                    </motion.div>
+
+                    {/* Pointer slides in from right */}
+                    <motion.div
+                        initial={{ x: 80, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        transition={{ ...springBouncy, delay: 0.4 }}
+                        className="p-4 bg-blue-100 w-28 text-center flex flex-col items-center justify-center relative group"
+                    >
+                        <motion.div
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ ...springBouncy, delay: 0.8 }}
+                            className="w-4 h-4 bg-black rounded-full mb-1 group-hover:bg-blue-600 transition-colors"
+                        />
+                        <motion.span
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.9, duration: 0.4 }}
+                            className="text-[10px] uppercase font-bold tracking-widest text-gray-500"
+                        >
+                            Next
+                        </motion.span>
+
+                        {/* Assembly flash */}
+                        <motion.div
+                            initial={{ opacity: 0.6 }}
+                            animate={{ opacity: 0 }}
+                            transition={{ delay: 0.5, duration: 0.5 }}
+                            className="absolute inset-0 bg-blue-300"
+                        />
 
                         {/* Hover Tooltip */}
                         <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs bg-black text-white px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                             Address: 0x4F2A
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
 
-                {/* Arrow */}
-                <div className="flex flex-col items-center animate-pulse">
-                    <ArrowRight size={48} strokeWidth={2.5} className="text-gray-700" />
-                    <span className="text-xs font-mono text-gray-500">Points to</span>
-                </div>
+                {/* Arrow draws itself */}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ ...spring, delay: 1.0 }}
+                    className="flex flex-col items-center"
+                >
+                    <motion.div
+                        animate={{ x: [0, 6, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                    >
+                        <ArrowRight size={48} strokeWidth={2.5} className="text-gray-700" />
+                    </motion.div>
+                    <motion.span
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 1.2, duration: 0.5 }}
+                        className="text-xs font-mono text-gray-500"
+                    >
+                        Points to
+                    </motion.span>
+                </motion.div>
 
-                {/* Next Node Placeholder */}
-                <div className="w-16 h-16 border-4 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-300 font-bold text-2xl">
-                    ?
-                </div>
+                {/* Next Node Placeholder fades in */}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ ...springBouncy, delay: 1.3 }}
+                    className="w-16 h-16 border-4 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-400 font-bold text-2xl"
+                >
+                    <motion.span
+                        animate={{ opacity: [0.3, 1, 0.3] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                    >
+                        ?
+                    </motion.span>
+                </motion.div>
             </div>
-            <p className="text-sm bg-gray-50 p-2 border border-black rounded shadow-sm">
-                <strong>Tip:</strong> A node has two distinct parts. The <span className="text-yellow-600 font-bold">Data</span> holds the value, and the <span className="text-blue-600 font-bold">Next Pointer</span> holds the address of the neighbor.
-            </p>
+
+            {/* Tip + Replay */}
+            <div className="flex items-center gap-3 flex-wrap justify-center">
+                <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 1.5, duration: 0.5 }}
+                    className="text-sm bg-gray-50 p-2 border border-black rounded shadow-sm"
+                >
+                    <strong>Tip:</strong> A node has two distinct parts. The <span className="text-yellow-600 font-bold">Data</span> holds the value, and the <span className="text-blue-600 font-bold">Next Pointer</span> holds the address of the neighbor.
+                </motion.p>
+                <motion.button
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1.6 }}
+                    onClick={replay}
+                    className="flex items-center gap-1 px-3 py-1.5 bg-gray-100 border-2 border-black rounded-md text-xs font-bold hover:bg-gray-200 active:scale-95 transition-all shadow-sm"
+                >
+                    <RotateCcw size={14} /> Replay
+                </motion.button>
+            </div>
         </div>
     );
 };
 
-// 2. Scattered Memory Visualization
+// ═══════════════════════════════════════════════════════════════════════════════
+// 2. ScatteredMemory — "Islands Appear" Animation
+// ═══════════════════════════════════════════════════════════════════════════════
 export const ScatteredMemory: React.FC = () => {
-    // Simulating random memory blocks
+    const [key, setKey] = useState(0);
+
     const nodes = [
-        { id: 1, val: 10, x: 20, y: 20, nextId: 2 },
-        { id: 2, val: 20, x: 180, y: 80, nextId: 3 },
-        { id: 3, val: 30, x: 60, y: 140, nextId: null },
+        { id: 1, val: 10, x: 20, y: 30, nextId: 2 },
+        { id: 2, val: 20, x: 200, y: 90, nextId: 3 },
+        { id: 3, val: 30, x: 80, y: 160, nextId: null },
     ];
 
     return (
-        <div className="relative w-full h-64 border-2 border-black bg-white rounded-lg overflow-hidden p-4 shadow-inner">
-            <div className="absolute top-2 left-2 bg-yellow-100 px-2 py-1 border border-black text-xs font-bold z-10 shadow-sm">RAM (Heap Memory)</div>
-
-            {/* Draw Lines */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
-                <defs>
-                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                        <polygon points="0 0, 10 3.5, 0 7" fill="black" />
-                    </marker>
-                </defs>
-                {nodes.map((node) => {
-                    const nextNode = nodes.find(n => n.id === node.nextId);
-                    if (!nextNode) return null;
-                    return (
-                        <g key={`line-${node.id}`}>
-                            <path
-                                d={`M ${node.x + 60} ${node.y + 24} Q ${node.x + 100} ${node.y} ${nextNode.x} ${nextNode.y + 24}`}
-                                stroke="black"
-                                strokeWidth="2"
-                                fill="none"
-                                strokeDasharray="5,5"
-                                markerEnd="url(#arrowhead)"
-                                className="animate-[dash_20s_linear_infinite]"
-                            />
-                        </g>
-                    );
-                })}
-            </svg>
-
-            {/* Draw Nodes */}
-            {nodes.map(node => (
-                <div
-                    key={node.id}
-                    className="absolute w-24 h-12 border-2 border-black bg-white flex shadow-sketch z-10 hover:scale-110 transition-transform cursor-pointer"
-                    style={{ left: node.x, top: node.y }}
+        <div className="relative" key={key}>
+            <div className="relative w-full h-72 border-2 border-black bg-gradient-to-br from-blue-50 via-white to-blue-50 rounded-lg overflow-hidden p-4 shadow-inner">
+                {/* RAM Label */}
+                <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="absolute top-2 left-2 bg-yellow-100 px-2 py-1 border border-black text-xs font-bold z-10 shadow-sm rounded"
                 >
-                    <div className="w-2/3 border-r-2 border-black flex items-center justify-center font-bold bg-yellow-50">{node.val}</div>
-                    <div className="w-1/3 flex items-center justify-center bg-blue-100">
-                        <div className="w-2 h-2 bg-black rounded-full"></div>
-                    </div>
-                    {/* Address Tag */}
-                    <div className="absolute -top-5 left-0 text-[10px] bg-gray-200 px-1 border border-black font-mono">0x{node.id}00</div>
-                    {/* Pointer Value */}
-                    <div className="absolute -bottom-5 right-0 text-[10px] text-blue-600 font-mono font-bold">
-                        {node.nextId ? `-> 0x${node.nextId}00` : 'NULL'}
-                    </div>
-                </div>
-            ))}
+                    RAM (Heap Memory)
+                </motion.div>
 
-            {/* Random Noise Blocks */}
-            <div className="absolute top-10 right-20 w-12 h-8 border border-gray-200 bg-gray-100 opacity-50"></div>
-            <div className="absolute bottom-10 left-40 w-16 h-8 border border-gray-200 bg-gray-100 opacity-50"></div>
-        </div>
-    );
-};
+                {/* Random noise blocks (other memory) */}
+                {[
+                    { top: 15, right: 30, w: 50, h: 25 },
+                    { top: 80, right: 60, w: 40, h: 20 },
+                    { top: 180, left: 250, w: 55, h: 22 },
+                    { top: 50, left: 150, w: 35, h: 18 },
+                ].map((block, i) => (
+                    <motion.div
+                        key={`noise-${i}`}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 0.15 }}
+                        transition={{ delay: 0.1 * i, duration: 0.6 }}
+                        className="absolute border border-gray-300 bg-gray-200 rounded-sm"
+                        style={{
+                            top: block.top,
+                            ...(block.right !== undefined ? { right: block.right } : {}),
+                            ...(block.left !== undefined ? { left: block.left } : {}),
+                            width: block.w,
+                            height: block.h,
+                        }}
+                    />
+                ))}
 
-// 3. Types of Linked Lists
-export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ type }) => {
-    return (
-        <div className="flex items-center justify-center gap-1 overflow-x-auto py-8">
-            {[10, 20, 30].map((val, i) => (
-                <React.Fragment key={i}>
-                    {/* Doubly Link Back */}
-                    {type === 'DOUBLY' && i > 0 && (
-                        <div className="flex flex-col items-center -mr-2 z-0 relative top-3">
-                            <div className="w-8 h-[2px] bg-black"></div>
-                            <div className="absolute left-0 -top-1 border-t-[4px] border-t-transparent border-r-[6px] border-r-black border-b-[4px] border-b-transparent"></div>
-                        </div>
-                    )}
+                {/* Arrow SVG layer */}
+                <svg className="absolute inset-0 w-full h-full pointer-events-none z-5">
+                    <defs>
+                        <marker id="arrowhead-animated" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#374151" />
+                        </marker>
+                    </defs>
+                    {nodes.map((node) => {
+                        const nextNode = nodes.find(n => n.id === node.nextId);
+                        if (!nextNode) return null;
+                        return (
+                            <AnimatedArrow
+                                key={`arrow-${node.id}`}
+                                x1={node.x + 75}
+                                y1={node.y + 24}
+                                x2={nextNode.x + 10}
+                                y2={nextNode.y + 24}
+                                delay={0.5 + node.id * 0.6}
+                                curved
+                                controlX={(node.x + 75 + nextNode.x + 10) / 2}
+                                controlY={Math.min(node.y, nextNode.y) - 10}
+                                dashed
+                            />
+                        );
+                    })}
+                </svg>
 
-                    {/* Node */}
-                    <div className="flex flex-col items-center group z-10">
-                        <div className="flex border-2 border-black bg-white shadow-sketch rounded-sm overflow-hidden">
-                            {type === 'DOUBLY' && <div className="w-6 border-r-2 border-black bg-green-100 flex items-center justify-center text-[8px] font-bold">PREV</div>}
-                            <div className="w-10 h-10 flex items-center justify-center font-bold text-lg">{val}</div>
-                            <div className="w-8 border-l-2 border-black bg-blue-100 flex items-center justify-center text-[8px] font-bold relative">
-                                NEXT
-                                <div className="absolute w-1 h-1 bg-black rounded-full"></div>
+                {/* Animated Nodes */}
+                {nodes.map((node, index) => (
+                    <motion.div
+                        key={node.id}
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{
+                            scale: 1,
+                            opacity: 1,
+                            y: [0, -4, 0, 4, 0],
+                        }}
+                        transition={{
+                            scale: { ...springBouncy, delay: index * 0.5 },
+                            opacity: { duration: 0.3, delay: index * 0.5 },
+                            y: { duration: 3 + index * 0.5, repeat: Infinity, ease: "easeInOut", delay: 1 + index * 0.3 },
+                        }}
+                        className="absolute z-10 cursor-pointer group"
+                        style={{ left: node.x, top: node.y }}
+                    >
+                        {/* The node */}
+                        <div className="flex w-28 h-12 border-2 border-black bg-white shadow-sketch rounded-sm overflow-hidden group-hover:shadow-lg group-hover:scale-110 transition-all duration-200">
+                            <div className="w-2/3 border-r-2 border-black flex items-center justify-center font-bold bg-yellow-50 text-lg">{node.val}</div>
+                            <div className="w-1/3 flex items-center justify-center bg-blue-100">
+                                <motion.span
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ delay: 0.5 + index * 0.5, duration: 0.4 }}
+                                    className="text-[8px] font-mono font-bold text-blue-700 leading-tight text-center"
+                                >
+                                    {node.nextId ? `0x${(1000 + node.nextId * 920).toString(16).toUpperCase()}` : <span className="text-red-500">NULL</span>}
+                                </motion.span>
                             </div>
                         </div>
-                    </div>
 
-                    {/* Forward Link */}
-                    {i < 2 && (
-                        <div className="flex flex-col items-center -ml-2 z-0 relative -top-3">
-                            <ArrowRight size={32} strokeWidth={1.5} />
-                        </div>
-                    )}
-                </React.Fragment>
-            ))}
+                        {/* Address tag */}
+                        <motion.div
+                            initial={{ opacity: 0, y: -5 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.3 + index * 0.5, duration: 0.4 }}
+                            className="absolute -top-5 left-0 text-[10px] bg-gray-800 text-white px-1.5 py-0.5 rounded font-mono shadow-sm"
+                        >
+                            0x{(1000 + node.id * 920).toString(16).toUpperCase()}
+                        </motion.div>
 
-            {/* End Connections */}
-            {type === 'CIRCULAR' ? (
-                <div className="relative ml-2">
-                    <div className="w-10 h-10 flex items-center justify-center text-[10px] font-bold border-2 border-dashed border-black rounded-full bg-gray-50">HEAD</div>
-                    {/* Loop Visual */}
-                    <div className="absolute top-1/2 left-1/2 w-48 h-20 border-b-2 border-l-2 border-r-2 border-black rounded-b-full border-dashed opacity-30 -translate-x-[90%] pointer-events-none"></div>
-                </div>
-            ) : (
-                <div className="flex flex-col items-center mx-2 opacity-50">
-                    <ArrowRight size={24} />
-                    <span className="text-red-600 font-bold text-xs border border-red-200 bg-red-50 px-1">NULL</span>
-                </div>
-            )}
+                        {/* Pointer value */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.8 + index * 0.5, duration: 0.4 }}
+                            className="absolute -bottom-5 right-0 text-[10px] text-blue-600 font-mono font-bold"
+                        >
+                            {node.nextId ? `→ 0x${(1000 + node.nextId * 920).toString(16).toUpperCase()}` : <span className="text-red-500">NULL</span>}
+                        </motion.div>
+                    </motion.div>
+                ))}
+            </div>
+
+            {/* Replay button */}
+            <div className="flex justify-end mt-2">
+                <button
+                    onClick={() => setKey(k => k + 1)}
+                    className="flex items-center gap-1 px-2 py-1 bg-gray-100 border border-gray-300 rounded text-xs font-bold hover:bg-gray-200 active:scale-95 transition-all"
+                >
+                    <RotateCcw size={12} /> Replay
+                </button>
+            </div>
         </div>
     );
 };
 
-// 4. Linked List Playground (Interactive)
-import { AlgorithmStepWalker } from './AlgorithmStepWalker';
+// ═══════════════════════════════════════════════════════════════════════════════
+// 3. Types of Linked Lists — Animated Switcher
+// ═══════════════════════════════════════════════════════════════════════════════
+export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ type }) => {
+    const [key, setKey] = useState(0);
+    const values = [10, 20, 30];
 
+    useEffect(() => {
+        setKey(k => k + 1);
+    }, [type]);
+
+    return (
+        <div className="relative" key={`${type}-${key}`}>
+            <div className="flex items-center justify-center gap-0 overflow-x-auto py-10 px-4 min-h-[100px]">
+                <AnimatePresence mode="wait">
+                    {values.map((val, i) => (
+                        <React.Fragment key={`${type}-node-${i}`}>
+                            {/* Doubly backward arrow */}
+                            {type === 'DOUBLY' && i > 0 && (
+                                <motion.div
+                                    initial={{ opacity: 0, scaleX: 0 }}
+                                    animate={{ opacity: 1, scaleX: 1 }}
+                                    transition={{ delay: 0.5 + i * 0.3, duration: 0.4 }}
+                                    className="flex flex-col items-center -mr-1 z-0 relative top-4"
+                                    style={{ originX: 1 }}
+                                >
+                                    <div className="w-8 h-[2px] bg-green-600" />
+                                    <div className="absolute left-0 -top-[3px] border-t-[4px] border-t-transparent border-r-[6px] border-r-green-600 border-b-[4px] border-b-transparent" />
+                                </motion.div>
+                            )}
+
+                            {/* Node */}
+                            <motion.div
+                                initial={{ opacity: 0, y: -30, scale: 0.5 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                transition={{ ...springBouncy, delay: i * 0.25 }}
+                                className="flex flex-col items-center group z-10"
+                            >
+                                <div className="flex border-2 border-black bg-white shadow-sketch rounded-sm overflow-hidden hover:shadow-lg transition-shadow">
+                                    {type === 'DOUBLY' && (
+                                        <motion.div
+                                            initial={{ width: 0, opacity: 0 }}
+                                            animate={{ width: 24, opacity: 1 }}
+                                            transition={{ delay: 0.3 + i * 0.25, duration: 0.3 }}
+                                            className="border-r-2 border-black bg-green-100 flex items-center justify-center text-[7px] font-bold overflow-hidden"
+                                        >
+                                            PREV
+                                        </motion.div>
+                                    )}
+                                    <motion.div
+                                        className="w-10 h-10 flex items-center justify-center font-bold text-lg"
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        transition={{ delay: 0.15 + i * 0.25 }}
+                                    >
+                                        {val}
+                                    </motion.div>
+                                    <motion.div
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        transition={{ delay: 0.2 + i * 0.25 }}
+                                        className="w-10 border-l-2 border-black bg-blue-100 flex flex-col items-center justify-center text-[7px] font-bold"
+                                    >
+                                        <span className="text-[6px] text-gray-500 uppercase">Next</span>
+                                        <span className="text-[7px] text-blue-700 font-mono">
+                                            {i < values.length - 1 ? `0x${(100 + (i + 1) * 10).toString(16).toUpperCase()}` : (type === 'CIRCULAR' ? '0x6E' : <span className="text-red-500">NULL</span>)}
+                                        </span>
+                                    </motion.div>
+                                </div>
+                                <motion.span
+                                    initial={{ opacity: 0, y: 5 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: 0.4 + i * 0.25, duration: 0.3 }}
+                                    className="text-[9px] text-gray-400 font-mono mt-1"
+                                >
+                                    0x{(100 + i * 10).toString(16).toUpperCase()}
+                                </motion.span>
+                            </motion.div>
+
+                            {/* Forward arrow */}
+                            {i < values.length - 1 && (
+                                <motion.div
+                                    initial={{ opacity: 0, scaleX: 0 }}
+                                    animate={{ opacity: 1, scaleX: 1 }}
+                                    transition={{ delay: 0.4 + i * 0.3, duration: 0.4 }}
+                                    className="flex flex-col items-center z-0 relative -top-3"
+                                    style={{ originX: 0 }}
+                                >
+                                    <ArrowRight size={28} strokeWidth={2} className="text-gray-700" />
+                                </motion.div>
+                            )}
+                        </React.Fragment>
+                    ))}
+
+                    {/* End: NULL or loop-back */}
+                    {type === 'CIRCULAR' ? (
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ ...springBouncy, delay: 1.0 }}
+                            className="relative ml-2"
+                        >
+                            <motion.div
+                                animate={{ rotate: [0, 360] }}
+                                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                                className="w-12 h-12 flex items-center justify-center text-[9px] font-bold border-2 border-dashed border-green-600 rounded-full bg-green-50"
+                            >
+                                HEAD
+                            </motion.div>
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 0.4 }}
+                                transition={{ delay: 1.2, duration: 0.6 }}
+                                className="absolute top-1/2 left-1/2 w-52 h-20 border-b-2 border-l-2 border-r-2 border-black rounded-b-full border-dashed -translate-x-[85%] pointer-events-none"
+                            />
+                            <motion.span
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 1.4 }}
+                                className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] text-green-700 font-bold whitespace-nowrap"
+                            >
+                                ↩ loops back
+                            </motion.span>
+                        </motion.div>
+                    ) : (
+                        <motion.div
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.9, duration: 0.4 }}
+                            className="flex flex-col items-center mx-2"
+                        >
+                            <ArrowRight size={24} className="text-gray-400" />
+                            <motion.span
+                                animate={{ opacity: [0.5, 1, 0.5] }}
+                                transition={{ duration: 2, repeat: Infinity }}
+                                className="text-red-600 font-bold text-xs border border-red-200 bg-red-50 px-1.5 py-0.5 rounded"
+                            >
+                                NULL
+                            </motion.span>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </div>
+        </div>
+    );
+};
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 4. Linked List Playground — Rich Interactive Operations
+// ═══════════════════════════════════════════════════════════════════════════════
 export const LinkedListPlayground: React.FC = () => {
     const [list, setList] = useState<number[]>([10, 20, 30]);
     const [inputValue, setInputValue] = useState(99);
     const [isAnimating, setIsAnimating] = useState(false);
-    const [message, setMessage] = useState("Ready");
+    const [message, setMessage] = useState("Ready — try an operation!");
     const [highlightIndex, setHighlightIndex] = useState<number | null>(null);
     const [currPointer, setCurrPointer] = useState<number | null>(null);
+    const [scanIndex, setScanIndex] = useState<number | null>(null);
+    const [deleteIndex, setDeleteIndex] = useState<number | null>(null);
 
-    // Algorithm Steps State
     const [algoSteps, setAlgoSteps] = useState<string[]>([]);
     const [activeStep, setActiveStep] = useState<number | null>(null);
     const [algoTitle, setAlgoTitle] = useState("");
@@ -190,29 +506,31 @@ export const LinkedListPlayground: React.FC = () => {
             "newNode.next = head",
             "head = newNode"
         ]);
-        setMessage("Creating New Node...");
 
-        // Step 0: Create Node
+        // Step 0: Create
         setActiveStep(0);
-        await sleep(800);
+        setMessage("🔨 Creating new node...");
+        await sleep(1000);
 
-        // Step 1: Link to Head
-        setMessage("newNode.next = head");
+        // Step 1: Link
         setActiveStep(1);
-        setList([inputValue, ...list]); // Visually, it appears at start
+        setMessage("🔗 Linking newNode.next → head");
+        setList([inputValue, ...list]);
         setHighlightIndex(0);
-        await sleep(800);
+        await sleep(1000);
 
-        // Step 2: Update Head
-        setMessage("head = newNode");
+        // Step 2: Update head
         setActiveStep(2);
+        setMessage("📌 Updating head pointer");
         await sleep(800);
 
-        // Finish
+        // Complete
         setActiveStep(null);
         setHighlightIndex(null);
+        setMessage("✅ Inserted at head!");
+        await sleep(600);
         setIsAnimating(false);
-        setMessage("Ready.");
+        setMessage("Ready — try an operation!");
     };
 
     const insertTail = async () => {
@@ -223,10 +541,10 @@ export const LinkedListPlayground: React.FC = () => {
         if (list.length === 0) {
             setAlgoSteps(["if (head == null) head = newNode"]);
             setActiveStep(0);
-            setMessage("List empty. Head = newNode.");
+            setMessage("📌 List empty → head = newNode");
             setList([inputValue]);
-            await sleep(1000);
-            setActiveStep(null);
+            setHighlightIndex(0);
+            await sleep(1200);
         } else {
             setAlgoSteps([
                 "Create new node(val)",
@@ -237,39 +555,44 @@ export const LinkedListPlayground: React.FC = () => {
 
             // Step 0: Create
             setActiveStep(0);
-            setMessage("Creating New Node...");
-            await sleep(600);
+            setMessage("🔨 Creating new node...");
+            await sleep(800);
 
-            // Step 1: Init Curr
+            // Step 1: Start at head
             setActiveStep(1);
-            setMessage("Start at Head...");
+            setMessage("👉 Starting at HEAD...");
             setCurrPointer(0);
-            await sleep(600);
+            setScanIndex(0);
+            await sleep(800);
 
-            // Step 2: Traverse
+            // Step 2: Traverse with scan glow
             setActiveStep(2);
-            for (let i = 0; i < list.length - 1; i++) {
+            for (let i = 0; i < list.length; i++) {
                 setCurrPointer(i);
-                setMessage(`Checking node ${list[i]}... Next exists? Yes.`);
-                await sleep(600);
-                setCurrPointer(i + 1); // Move to next
+                setScanIndex(i);
+                setMessage(`🔍 Scanning node [${list[i]}]... ${i < list.length - 1 ? 'next exists → move' : 'next is NULL → found tail!'}`);
+                await sleep(700);
             }
-            setMessage("Reached last node.");
-            await sleep(600);
+            await sleep(400);
 
-            // Step 3: Link
+            // Step 3: Link new node
             setActiveStep(3);
-            setMessage("curr.next = newNode");
+            setScanIndex(null);
+            setMessage("🔗 Linking tail.next → newNode");
             setList([...list, inputValue]);
-            setHighlightIndex(list.length); // The new last index
+            setHighlightIndex(list.length);
             setCurrPointer(null);
-            await sleep(1000);
+            await sleep(1200);
         }
 
         setHighlightIndex(null);
+        setScanIndex(null);
+        setCurrPointer(null);
         setActiveStep(null);
+        setMessage("✅ Inserted at tail!");
+        await sleep(600);
         setIsAnimating(false);
-        setMessage("Ready.");
+        setMessage("Ready — try an operation!");
     };
 
     const deleteHead = async () => {
@@ -282,24 +605,29 @@ export const LinkedListPlayground: React.FC = () => {
             "free(temp)"
         ]);
 
+        // Step 0: Mark
         setActiveStep(0);
-        setHighlightIndex(0);
-        setMessage("Marking head to delete...");
-        await sleep(600);
+        setDeleteIndex(0);
+        setMessage("🎯 Marking head for deletion...");
+        await sleep(1000);
 
+        // Step 1: Move head
         setActiveStep(1);
-        setMessage("Moving head forward...");
-        setList(list.slice(1)); // Visually remove immediately for simplicity in React, or could animate exit
-        setHighlightIndex(null);
-        await sleep(600);
+        setMessage("📌 Moving head → next node");
+        await sleep(800);
 
+        // Step 2: Free
         setActiveStep(2);
-        setMessage("Memory freed.");
-        await sleep(500);
+        setMessage("🗑️ Freeing old head memory...");
+        setList(list.slice(1));
+        setDeleteIndex(null);
+        await sleep(800);
 
         setActiveStep(null);
+        setMessage("✅ Head deleted!");
+        await sleep(600);
         setIsAnimating(false);
-        setMessage("Ready.");
+        setMessage("Ready — try an operation!");
     };
 
     return (
@@ -307,7 +635,7 @@ export const LinkedListPlayground: React.FC = () => {
             {/* Left: Visualization */}
             <div className="flex-1 flex flex-col items-center w-full">
                 {/* Control Panel */}
-                <div className="flex gap-4 items-center flex-wrap justify-center bg-gray-50 p-2 rounded border border-gray-200 mb-4">
+                <div className="flex gap-3 items-center flex-wrap justify-center bg-gray-50 p-3 rounded-lg border border-gray-200 mb-4">
                     <div className="flex items-center gap-2">
                         <span className="text-sm font-bold">Value:</span>
                         <input
@@ -329,136 +657,339 @@ export const LinkedListPlayground: React.FC = () => {
                 </div>
 
                 {/* Status Message */}
-                <div className="h-8 font-bold text-blue-600 font-hand text-lg mb-2">{message}</div>
+                <motion.div
+                    key={message}
+                    initial={{ opacity: 0, y: -5 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="h-10 font-bold text-blue-700 text-base mb-2 text-center px-4"
+                >
+                    {message}
+                </motion.div>
 
                 {/* Visualization Area */}
-                <div className="flex items-center gap-0 overflow-x-auto w-full p-4 min-h-[180px] pt-12 scrollbar-thin border-2 border-dashed border-gray-200 rounded-lg relative">
+                <div className="flex items-center gap-0 overflow-x-auto w-full p-4 min-h-[200px] pt-14 scrollbar-thin border-2 border-dashed border-gray-200 rounded-lg relative bg-gradient-to-b from-gray-50 to-white">
                     {/* Head Label */}
-                    <div className="flex flex-col items-center mr-2 opacity-80 relative z-10">
-                        <div className="text-xs font-bold bg-black text-white px-2 py-1 rounded mb-1">HEAD</div>
-                        <ArrowRight size={20} className="text-black" />
+                    <div className="flex flex-col items-center mr-3 relative z-10 shrink-0">
+                        <motion.div
+                            layout
+                            className="text-xs font-bold bg-black text-white px-2 py-1 rounded-md mb-1 shadow-md"
+                        >
+                            HEAD
+                        </motion.div>
+                        <motion.div
+                            animate={{ x: [0, 4, 0] }}
+                            transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
+                        >
+                            <ArrowRight size={20} className="text-black" />
+                        </motion.div>
                     </div>
 
                     <AnimatePresence mode='popLayout'>
-                        {list.map((val, i) => (
-                            <motion.div
-                                key={`${val}-${i}`} // Composite key
-                                layout
-                                initial={{ opacity: 0, y: -30, scale: 0.8 }}
-                                animate={{
-                                    opacity: 1,
-                                    y: 0,
-                                    scale: highlightIndex === i ? 1.05 : 1,
-                                }}
-                                exit={{ opacity: 0, scale: 0, y: 30 }}
-                                transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                                className={`flex items-center shrink-0 relative group`}
-                            >
-                                {/* Current Pointer Indicator */}
-                                {currPointer === i && (
-                                    <motion.div
-                                        layoutId="curr-pointer"
-                                        className="absolute -top-12 left-1/2 -translate-x-1/2 text-purple-600 font-bold flex flex-col items-center z-20"
-                                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                                    >
-                                        <span className="text-xs bg-purple-100 px-1 border border-purple-300 rounded shadow-sm">curr</span>
-                                        <ArrowUp className="rotate-180" size={24} />
-                                    </motion.div>
-                                )}
+                        {list.map((val, i) => {
+                            const isHighlighted = highlightIndex === i;
+                            const isScanned = scanIndex !== null && i <= scanIndex;
+                            const isBeingDeleted = deleteIndex === i;
+                            const isCurrent = currPointer === i;
 
-                                {/* The Node Block */}
-                                <div className={`flex flex-col items-center relative z-10 mx-1`}>
-                                    <div className={`flex border-2 ${highlightIndex === i ? 'border-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]' : 'border-black shadow-sketch'} bg-white rounded overflow-hidden transition-all duration-300`}>
-                                        {/* Data Part */}
-                                        <div className={`w-12 h-12 flex items-center justify-center font-bold text-lg border-r-2 border-black ${highlightIndex === i ? 'bg-blue-50' : 'bg-yellow-50'}`}>
-                                            {val}
-                                        </div>
+                            return (
+                                <motion.div
+                                    key={`node-${val}-${i}-${list.length}`}
+                                    layout
+                                    initial={{ opacity: 0, y: -40, scale: 0.6 }}
+                                    animate={{
+                                        opacity: isBeingDeleted ? 0.4 : 1,
+                                        y: 0,
+                                        scale: isHighlighted ? 1.08 : isBeingDeleted ? 0.9 : 1,
+                                        rotate: isBeingDeleted ? 3 : 0,
+                                    }}
+                                    exit={{
+                                        opacity: 0,
+                                        scale: 0,
+                                        y: 40,
+                                        rotate: -10,
+                                        transition: { duration: 0.5 }
+                                    }}
+                                    transition={{ ...spring, delay: isHighlighted ? 0.1 : 0 }}
+                                    className="flex items-center shrink-0 relative group"
+                                >
+                                    {/* Current Pointer */}
+                                    {isCurrent && (
+                                        <motion.div
+                                            layoutId="curr-pointer"
+                                            className="absolute -top-14 left-1/2 -translate-x-1/2 flex flex-col items-center z-20"
+                                            transition={{ ...springGentle }}
+                                        >
+                                            <span className="text-xs bg-purple-500 text-white px-2 py-0.5 rounded-md shadow-md font-bold">
+                                                curr
+                                            </span>
+                                            <motion.div
+                                                animate={{ y: [0, 3, 0] }}
+                                                transition={{ duration: 0.6, repeat: Infinity }}
+                                            >
+                                                <ArrowUp className="rotate-180 text-purple-500" size={20} />
+                                            </motion.div>
+                                        </motion.div>
+                                    )}
 
-                                        {/* Pointer Part */}
-                                        <div className={`w-10 h-12 flex items-center justify-center ${highlightIndex === i ? 'bg-blue-100' : 'bg-gray-100'}`}>
-                                            <div className="w-2 h-2 bg-black rounded-full"></div>
-                                        </div>
+                                    {/* The Node Block */}
+                                    <div className="flex flex-col items-center relative z-10 mx-1">
+                                        <motion.div
+                                            className={`flex border-2 rounded-md overflow-hidden transition-all duration-300 ${isBeingDeleted
+                                                ? 'border-red-500 bg-red-50 shadow-[0_0_15px_rgba(239,68,68,0.4)]'
+                                                : isHighlighted
+                                                    ? 'border-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.5)]'
+                                                    : isScanned
+                                                        ? 'border-purple-400 shadow-[0_0_12px_rgba(147,51,234,0.3)]'
+                                                        : 'border-black shadow-sketch'
+                                                }`}
+                                            animate={isScanned && !isHighlighted ? {
+                                                borderColor: ['#9333ea', '#a855f7', '#9333ea'],
+                                            } : {}}
+                                            transition={{ duration: 1, repeat: Infinity }}
+                                        >
+                                            {/* Data */}
+                                            <div className={`w-14 h-14 flex items-center justify-center font-bold text-lg border-r-2 border-black transition-colors duration-300 ${isBeingDeleted ? 'bg-red-100 text-red-600 line-through' :
+                                                isHighlighted ? 'bg-blue-100 text-blue-800' :
+                                                    isScanned ? 'bg-purple-50' :
+                                                        'bg-yellow-50'
+                                                }`}>
+                                                {val}
+                                            </div>
+                                            {/* Pointer */}
+                                            <div className={`w-12 h-14 flex flex-col items-center justify-center transition-colors duration-300 ${isBeingDeleted ? 'bg-red-50' :
+                                                isHighlighted ? 'bg-blue-50' :
+                                                    isScanned ? 'bg-purple-50' :
+                                                        'bg-gray-100'
+                                                }`}>
+                                                <span className="text-[6px] text-gray-400 uppercase font-bold">Next</span>
+                                                <motion.span
+                                                    animate={isScanned ? { scale: [1, 1.2, 1] } : {}}
+                                                    transition={{ duration: 0.5 }}
+                                                    className={`text-[7px] font-mono font-bold ${isBeingDeleted ? 'text-red-400' : 'text-blue-700'}`}
+                                                >
+                                                    {i < list.length - 1 ? `0x${(1000 + (i + 1) * 4).toString(16)}` : <span className="text-red-500">NULL</span>}
+                                                </motion.span>
+                                            </div>
+                                        </motion.div>
+                                        <span className="text-[9px] text-gray-400 font-mono mt-1">
+                                            0x{(1000 + i * 4).toString(16)}
+                                        </span>
                                     </div>
-                                    <span className="text-[10px] text-gray-300 font-mono mt-1 opacity-0 group-hover:opacity-100 transition-opacity">0x{1000 + i * 4}</span>
-                                </div>
 
-                                {/* The Link Arrow */}
-                                {i < list.length - 1 ? (
-                                    <div className="text-black mx-1">
-                                        <ArrowRight size={24} strokeWidth={2} />
-                                    </div>
-                                ) : (
-                                    <div className="flex flex-col items-center mx-2 opacity-50">
-                                        <ArrowRight size={24} />
-                                        <span className="text-red-500 font-bold text-[10px]">NULL</span>
-                                    </div>
-                                )}
-                            </motion.div>
-                        ))}
+                                    {/* Arrow link */}
+                                    {i < list.length - 1 ? (
+                                        <motion.div
+                                            initial={{ opacity: 0, scaleX: 0 }}
+                                            animate={{ opacity: 1, scaleX: 1 }}
+                                            transition={{ delay: 0.2 }}
+                                            className="text-black mx-1"
+                                            style={{ originX: 0 }}
+                                        >
+                                            <ArrowRight size={24} strokeWidth={2} />
+                                        </motion.div>
+                                    ) : (
+                                        <motion.div
+                                            layout
+                                            className="flex flex-col items-center mx-2 opacity-60"
+                                        >
+                                            <ArrowRight size={22} className="text-gray-400" />
+                                            <motion.span
+                                                animate={{ opacity: [0.5, 1, 0.5] }}
+                                                transition={{ duration: 2, repeat: Infinity }}
+                                                className="text-red-500 font-bold text-[10px]"
+                                            >
+                                                NULL
+                                            </motion.span>
+                                        </motion.div>
+                                    )}
+                                </motion.div>
+                            );
+                        })}
                     </AnimatePresence>
 
                     {list.length === 0 && (
-                        <div className="flex flex-col items-center mx-2 opacity-50">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 0.6 }}
+                            className="flex flex-col items-center mx-2"
+                        >
                             <span className="text-red-500 font-bold text-sm">NULL</span>
-                        </div>
+                            <span className="text-xs text-gray-400 mt-1">Empty list</span>
+                        </motion.div>
                     )}
                 </div>
             </div>
 
             {/* Right: Code Walker */}
             {algoSteps.length > 0 && (
-                <div className="w-full md:w-64 shrink-0 animate-fade-in-up">
+                <motion.div
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.4 }}
+                    className="w-full md:w-64 shrink-0"
+                >
                     <AlgorithmStepWalker
                         title={algoTitle}
                         steps={algoSteps}
                         activeStep={activeStep}
                     />
-                </div>
+                </motion.div>
             )}
         </div>
     );
 };
 
-// 5. Array vs Linked List Comparison
+// ═══════════════════════════════════════════════════════════════════════════════
+// 5. Array vs Linked List — Animated Comparison
+// ═══════════════════════════════════════════════════════════════════════════════
 export const LLvsArray: React.FC = () => {
+    const [key, setKey] = useState(0);
+
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-            <div className="border-2 border-black p-4 bg-gray-50 rounded-lg shadow-sm">
-                <h4 className="font-bold text-center mb-4 text-red-600 bg-red-50 p-2 border border-red-200 rounded">Array (Contiguous)</h4>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full" key={key}>
+            {/* Array */}
+            <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5 }}
+                className="border-2 border-black p-4 bg-gray-50 rounded-lg shadow-sm group"
+            >
+                <h4 className="font-bold text-center mb-4 text-red-600 bg-red-50 p-2 border border-red-200 rounded">
+                    Array (Contiguous)
+                </h4>
                 <div className="flex justify-center my-6">
-                    {[1, 2, 3, 4].map(x => (
-                        <div key={x} className="w-12 h-12 border-2 border-black bg-white flex flex-col items-center justify-center -mr-[2px] font-bold relative z-0 hover:z-10 hover:scale-110 transition-transform">
+                    {[1, 2, 3, 4].map((x, i) => (
+                        <motion.div
+                            key={x}
+                            initial={{ opacity: 0, scaleY: 0 }}
+                            animate={{ opacity: 1, scaleY: 1 }}
+                            transition={{ delay: 0.3 + i * 0.15, ...springBouncy }}
+                            className="w-12 h-12 border-2 border-black bg-white flex flex-col items-center justify-center -mr-[2px] font-bold relative z-0 hover:z-10 hover:scale-110 hover:bg-green-50 transition-all cursor-pointer"
+                            style={{ originY: 1 }}
+                        >
                             {x}
-                            <span className="text-[8px] absolute -bottom-4 text-gray-500">{1000 + (x - 1) * 4}</span>
-                        </div>
+                            <motion.span
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 0.5 + i * 0.15 }}
+                                className="text-[8px] absolute -bottom-4 text-gray-500 font-mono"
+                            >
+                                {1000 + (x - 1) * 4}
+                            </motion.span>
+                        </motion.div>
                     ))}
                 </div>
-                <ul className="mt-8 text-sm space-y-2 list-disc pl-4 text-gray-700">
-                    <li><span className="font-bold text-red-600">Fixed Size</span> (Hard to grow)</li>
-                    <li><span className="font-bold text-green-600">Fast Access O(1)</span> (Math works)</li>
-                    <li><span className="font-bold text-red-600">Slow Insert O(n)</span> (Shifting)</li>
-                </ul>
-            </div>
 
-            <div className="border-2 border-black p-4 bg-white rounded-lg shadow-sketch">
-                <h4 className="font-bold text-center mb-4 text-green-600 bg-green-50 p-2 border border-green-200 rounded">Linked List (Scattered)</h4>
+                {/* Contiguous highlight bar */}
+                <motion.div
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ delay: 1.0, duration: 0.6, ease: "easeOut" }}
+                    className="h-1 bg-green-400 rounded-full mx-4 mt-6 mb-2"
+                    style={{ originX: 0 }}
+                />
+                <p className="text-center text-[10px] text-green-600 font-bold">▲ All neighbors — contiguous memory</p>
+
+                <ul className="mt-4 text-sm space-y-2 list-disc pl-4 text-gray-700">
+                    {[
+                        { text: 'Fixed Size', color: 'red', note: '(Hard to grow)' },
+                        { text: 'Fast Access O(1)', color: 'green', note: '(Math works)' },
+                        { text: 'Slow Insert O(n)', color: 'red', note: '(Shifting)' },
+                    ].map((item, i) => (
+                        <motion.li
+                            key={i}
+                            initial={{ opacity: 0, x: -15 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.2 + i * 0.15, duration: 0.4 }}
+                        >
+                            <span className={`font-bold text-${item.color}-600`}>{item.text}</span> {item.note}
+                        </motion.li>
+                    ))}
+                </ul>
+            </motion.div>
+
+            {/* Linked List */}
+            <motion.div
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="border-2 border-black p-4 bg-white rounded-lg shadow-sketch group"
+            >
+                <h4 className="font-bold text-center mb-4 text-green-600 bg-green-50 p-2 border border-green-200 rounded">
+                    Linked List (Scattered)
+                </h4>
                 <div className="flex justify-center items-center gap-2 my-6">
                     {[1, 2, 3].map((x, i) => (
                         <React.Fragment key={x}>
-                            <div className="w-10 h-10 border-2 border-black bg-white flex items-center justify-center text-xs font-bold rounded-full relative">
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0 }}
+                                animate={{
+                                    opacity: 1,
+                                    scale: 1,
+                                    y: [0, i === 1 ? -3 : 3, 0],
+                                }}
+                                transition={{
+                                    opacity: { delay: 0.5 + i * 0.25, duration: 0.3 },
+                                    scale: { ...springBouncy, delay: 0.5 + i * 0.25 },
+                                    y: { duration: 2 + i * 0.5, repeat: Infinity, ease: "easeInOut", delay: 1.5 },
+                                }}
+                                className="w-12 h-12 border-2 border-black bg-white flex items-center justify-center text-sm font-bold rounded-full relative hover:scale-110 hover:bg-blue-50 transition-all cursor-pointer shadow-sm"
+                            >
                                 {x}
-                                <span className="absolute -top-4 text-[8px] text-gray-400">0x{2000 + i * 120}</span>
-                            </div>
-                            {i < 2 && <ArrowRight size={16} className="text-gray-400" />}
+                                <motion.span
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ delay: 0.8 + i * 0.25 }}
+                                    className="absolute -top-4 text-[8px] text-gray-400 font-mono"
+                                >
+                                    0x{(2000 + i * 120).toString(16)}
+                                </motion.span>
+                            </motion.div>
+                            {i < 2 && (
+                                <motion.div
+                                    initial={{ opacity: 0, scaleX: 0 }}
+                                    animate={{ opacity: 1, scaleX: 1 }}
+                                    transition={{ delay: 0.8 + i * 0.3, duration: 0.4 }}
+                                    style={{ originX: 0 }}
+                                >
+                                    <ArrowRight size={16} className="text-gray-400" />
+                                </motion.div>
+                            )}
                         </React.Fragment>
                     ))}
                 </div>
-                <ul className="mt-8 text-sm space-y-2 list-disc pl-4 text-gray-700">
-                    <li><span className="font-bold text-green-600">Dynamic Size</span> (Grow freely)</li>
-                    <li><span className="font-bold text-red-600">Slow Access O(n)</span> (Must walk)</li>
-                    <li><span className="font-bold text-green-600">Fast Insert O(1)</span> (At head)</li>
+
+                {/* Scattered indicator */}
+                <div className="flex justify-center gap-3 mt-6 mb-2">
+                    {[0, 1, 2].map(i => (
+                        <motion.div
+                            key={i}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 0.5 }}
+                            transition={{ delay: 1.0 + i * 0.1 }}
+                            className="w-2 h-2 bg-blue-400 rounded-full"
+                        />
+                    ))}
+                </div>
+                <p className="text-center text-[10px] text-blue-600 font-bold">▲ Scattered — connected by pointers</p>
+
+                <ul className="mt-4 text-sm space-y-2 list-disc pl-4 text-gray-700">
+                    {[
+                        { text: 'Dynamic Size', color: 'green', note: '(Grow freely)' },
+                        { text: 'Slow Access O(n)', color: 'red', note: '(Must walk)' },
+                        { text: 'Fast Insert O(1)', color: 'green', note: '(At head)' },
+                    ].map((item, i) => (
+                        <motion.li
+                            key={i}
+                            initial={{ opacity: 0, x: 15 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 1.2 + i * 0.15, duration: 0.4 }}
+                        >
+                            <span className={`font-bold text-${item.color}-600`}>{item.text}</span> {item.note}
+                        </motion.li>
+                    ))}
                 </ul>
-            </div>
+            </motion.div>
         </div>
     );
 };

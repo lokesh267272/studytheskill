@@ -1,15 +1,14 @@
 import React from 'react';
 import { SectionType, ContentSection } from '../types';
 import {
-    LoopVisualizer,
     SpeedComparison,
     SearchVisualizer,
     ComplexityGraph,
-    RecursionVisualizer,
-    NestedLoopVisualizer
+    MemoryVisualizer,
 } from '../components/Visualizations';
-import { Highlight, SketchCard } from '../components/SketchyUI';
+import { SketchCard } from '../components/SketchyUI';
 import { CodeSnippet } from '../components/CodeSnippet';
+import { module1Telugu } from './data_module1_telugu';
 
 
 const MODULE_NAME = "Module 1: Time & Space Complexity";
@@ -18,475 +17,473 @@ export const module1Data: ContentSection[] = [
     {
         id: '1',
         module: MODULE_NAME,
-        title: 'Why Do We Need Time & Space Complexity?',
-        shortTitle: '1. Why?',
-        type: SectionType.INTRO,
-        slug: 'why-complexity',
-        definition: "Time Complexity is a theoretical concept that quantifies the amount of time an algorithm takes to run as a function of the length of the string representing the input. Simply put, it's a 'Ruler' we use to measure steps, not seconds.",
-        why: "If you build a feature for 10 users, speed doesn't matter. But if you build for 10 million users, a slow algorithm can crash your entire system and cost your company millions.",
-        example: "Imagine finding a name in a phone book. You can read every name (Scanner) or flip to the right letter (Hacker). The difference is massive.",
-        story: `Let's play a game called **"Find Zoe"**.
-        
-        I hand you a phone book with 1,000,000 names. You need to find "Zoe".
+        title: 'What is Time Complexity?',
+        shortTitle: '1. Time Complexity',
+        type: SectionType.CONCEPT,
+        slug: 'what-is-time-complexity',
+        definition: "Time Complexity measures how many steps (operations) an algorithm takes to finish, based on the size of its input. It is NOT about seconds or minutes — it is about counting how much work the computer has to do as the input grows.",
+        why: "Imagine two apps that both search for a contact name. App A checks every single contact one by one. App B jumps straight to the right letter. For 100 contacts, both feel instant. For 10 million contacts, App A freezes and App B still works in a blink. Time Complexity tells you WHICH app will survive at scale.",
+        example: "Think of scanning groceries at a checkout counter. If you have 5 items, the scanner beeps 5 times. If you have 100 items, it beeps 100 times. The number of beeps grows directly with the number of items — that is Linear Time, written as O(n).",
+        story: `Let's break this down from scratch, no prior knowledge needed.
 
-        **Method A: The Scroller (Novice)**
-        You start at the very first page and read every single name. *"Aaron... Abby... Adam..."*
-        
-        *The Problem:* Zoe starts with 'Z'. You have to read 999,999 names before you find her. If the book doubles in size, your work doubles. This is **O(n)**.
+**What is an "operation"?**
+An operation is any single thing the computer does: adding two numbers, comparing values, printing something on screen, or looking up an item. Each of these counts as 1 step.
 
-        **Method B: The Hacker (Pro)**
-        You don't read names. You grab the side tab labeled **'Z'** and flip exactly to the end.
-        
-        *The Power:* It doesn't matter if the book has 10 names or 10 billion names. You flip to 'Z' in **one motion**. This is **O(1)**.
+**Why do we count steps instead of time?**
+Because time depends on your machine. A gaming PC finishes faster than an old laptop, but both run the SAME number of steps. Steps are universal. Seconds are not.
 
-        For 5 names, nobody cares. But for **1 Billion Users** (like Facebook)? Method A takes 30 years. Method B takes 0.1 seconds.`,
-        revisionHook: "Complexity measures STEPS, not SECONDS.",
+**How does input size matter?**
+The "input" is the data you give to your code. If your code processes a list of names, the input size (called **n**) is the number of names. Time complexity answers: "If n doubles, does my work double? Or does it explode?"
+
+**The Big Idea — Big-O Notation**
+We write time complexity using Big-O notation like O(n), O(1), or O(n²). This tells us the GROWTH RATE of the work:
+- **O(1) — Constant:** The work stays the same no matter how big the input is. Like checking if a light switch is on — it takes 1 step whether you have 1 room or 1000 rooms.
+- **O(n) — Linear:** The work grows at the same rate as the input. 10 items = 10 steps. 1 million items = 1 million steps.
+- **O(n²) — Quadratic:** The work grows as the SQUARE of the input. 10 items = 100 steps. 1000 items = 1,000,000 steps. This gets dangerously slow.
+
+**The Golden Rule**
+We drop constants when writing Big-O. If your code does 3n + 5 steps, we write O(n) because at massive scale, the "3" and the "5" barely matter. What matters is that it grows linearly.`,
+        revisionHook: "Time Complexity = How many STEPS, not how many SECONDS.",
         animationType: 'speed_comparison',
         belAngle: {
-            questionStyle: "Why don't we measure algorithm speed in seconds?",
-            answer: "Because hardware speeds vary. We need a metric independent of the machine.",
-            confusion: "Faster computer != Better Algorithm. A supercomputer running O(n^2) will eventually lose to a phone running O(log n)."
+            questionStyle: "A loop runs from 1 to n. What is the time complexity?",
+            answer: "O(n) — because the loop runs once for each item, so the number of steps equals the number of items.",
+            confusion: "Do not count seconds. Count how many times the loop body executes. One loop over n items = n executions = O(n)."
         },
         content: (
             <div className="space-y-6">
-                <SketchCard title="The Race">
+                <SketchCard title="How It Works — Step by Step">
+                    <div className="space-y-3 py-4 text-sm">
+                        <p><strong>Step 1:</strong> Look at your code and find the parts that repeat (loops, recursive calls).</p>
+                        <p><strong>Step 2:</strong> Ask "How many times does this repeat, based on the input size n?"</p>
+                        <p><strong>Step 3:</strong> Write it in Big-O form. Drop constants and small terms.</p>
+                        <div className="bg-gray-50 p-3 rounded border mt-3">
+                            <p className="font-mono text-center">2n + 100 steps → <strong>O(n)</strong></p>
+                            <p className="font-mono text-center">n × n steps → <strong>O(n²)</strong></p>
+                            <p className="font-mono text-center">5 steps (always) → <strong>O(1)</strong></p>
+                        </div>
+                    </div>
+                </SketchCard>
+
+                <SketchCard title="Visual: The Speed Race">
                     <SpeedComparison />
+                </SketchCard>
+
+                <CodeSnippet
+                    title="O(1) — Constant Time (instant, no matter what)"
+                    code={`function getFirstItem(arr) {
+    return arr[0];   // Always 1 step
+}
+// 10 items? 1 step.
+// 10 million items? Still 1 step.
+// Time Complexity = O(1)`}
+                />
+                <CodeSnippet
+                    title="O(n) — Linear Time (grows with input)"
+                    code={`function printAll(arr) {
+    for (let i = 0; i < arr.length; i++) {
+        console.log(arr[i]);   // 1 step per item
+    }
+}
+// 10 items = 10 steps
+// 1000 items = 1000 steps
+// Time Complexity = O(n)`}
+                />
+                <CodeSnippet
+                    title="O(n²) — Quadratic Time (loop inside a loop)"
+                    code={`function printAllPairs(arr) {
+    for (let i = 0; i < arr.length; i++) {       // outer: n times
+        for (let j = 0; j < arr.length; j++) {   // inner: n times each
+            console.log(arr[i], arr[j]);
+        }
+    }
+}
+// 10 items = 100 steps (10 × 10)
+// 1000 items = 1,000,000 steps (1000 × 1000)
+// Time Complexity = O(n²) — VERY SLOW for big inputs`}
+                />
+
+                <SketchCard title="The Complexity Ladder — Fast to Slow">
+                    <ComplexityGraph types={['O(1)', 'O(log n)', 'O(n)', 'O(n log n)', 'O(n^2)']} />
+                    <div className="text-sm space-y-1 mt-3 px-2">
+                        <p><strong>O(1)</strong> — Constant: Instant. Example: accessing an array by index.</p>
+                        <p><strong>O(log n)</strong> — Logarithmic: Cuts the problem in half each step. Example: binary search.</p>
+                        <p><strong>O(n)</strong> — Linear: Touches every item once. Example: a single for-loop.</p>
+                        <p><strong>O(n log n)</strong> — Linearithmic: Efficient sorting. Example: merge sort.</p>
+                        <p><strong>O(n²)</strong> — Quadratic: Loop inside loop. Example: bubble sort. Avoid for large data!</p>
+                    </div>
                 </SketchCard>
             </div>
         ),
         mcqs: [
-            { id: 1, question: "Why don't we measure algorithms in percentages or seconds?", options: ["Because hardware speeds vary", "Because seconds act differently in code", "Because it's impossible"], correctIndex: 0, explanation: "Exactly! A fast code on a slow computer might look slow. We need a hardware-independent metric." },
-            { id: 2, question: "What is the 'Input Size' usually called?", options: ["x", "n", "i"], correctIndex: 1, explanation: "We use 'n' to represent the number of items we are processing." },
-            { id: 1001, question: "If 'The Scroller' takes 1 sec per contact, how long for 100 contacts?", options: ["1 sec", "100 secs", "Constant time"], correctIndex: 1, explanation: "Linear scaling: 100 * 1 = 100 seconds." },
-            { id: 1002, question: "Does 'Big-O' tell you exactly how many seconds an algorithm runs?", options: ["Yes, precise seconds", "No, it measures scalability/growth", "Yes, but only for fast computers"], correctIndex: 1, explanation: "It measures how the number of operations GROWS as input grows, not wall-clock time." }
+            { id: 1, question: "What does Time Complexity measure?", options: ["How many seconds the code takes", "How many operations the code performs relative to input size", "How many lines of code there are"], correctIndex: 1, explanation: "Time Complexity counts operations (steps), not wall-clock time. It tells us how work scales with input." },
+            { id: 2, question: "Why don't we measure algorithm speed in seconds?", options: ["Because hardware speeds vary — a fast PC finishes quicker than a slow one", "Because algorithms don't use clocks", "Because seconds are too small"], correctIndex: 0, explanation: "A gaming PC and an old laptop run the same algorithm in different seconds, but the same number of steps. Steps are universal." },
+            { id: 3, question: "A function always returns the first element of an array. Its time complexity is:", options: ["O(n)", "O(1)", "O(n²)"], correctIndex: 1, explanation: "It does 1 step regardless of array size. That is constant time — O(1)." },
+            { id: 4, question: "A single for-loop runs from 0 to n. What is the time complexity?", options: ["O(1)", "O(n)", "O(n²)"], correctIndex: 1, explanation: "The loop runs n times, once for each item. That is linear — O(n)." },
+            { id: 5, question: "Your code does 3n + 10 steps. In Big-O notation, this is:", options: ["O(3n + 10)", "O(n)", "O(10)"], correctIndex: 1, explanation: "We drop constants (3) and small additive terms (10). The growth rate is linear, so O(n)." },
+            { id: 6, question: "Two SEPARATE for-loops, each running n times. Total complexity?", options: ["O(n²)", "O(n)", "O(2n)"], correctIndex: 1, explanation: "Separate loops ADD: O(n) + O(n) = O(2n) = O(n). We drop the constant 2." },
+            { id: 7, question: "A for-loop INSIDE another for-loop, both running n times. Total complexity?", options: ["O(n)", "O(2n)", "O(n²)"], correctIndex: 2, explanation: "Nested loops MULTIPLY: n × n = n². Each outer step triggers a full inner loop." },
+            { id: 8, question: "Which grows faster: O(n) or O(n²)?", options: ["O(n)", "O(n²)", "They grow at the same rate"], correctIndex: 1, explanation: "O(n²) grows much faster. At n=1000: O(n)=1,000 steps but O(n²)=1,000,000 steps." }
         ]
     },
     {
         id: '2',
         module: MODULE_NAME,
-        title: 'What is Time Complexity?',
-        shortTitle: '2. Time Complexity',
+        title: 'What is Space Complexity?',
+        shortTitle: '2. Space Complexity',
         type: SectionType.CONCEPT,
-        slug: 'what-is-time-complexity',
-        definition: "Formally, Time Complexity estimates the number of elementary operations performed by the algorithm in relation to the input size. Simply put: 'If I give you n items, how many times do you have to touch them?'",
-        why: "It predicts how your code behaves as data grows. Will it slow down slightly, or will it freeze properly?",
-        example: "Scanning 5 items at a checkout = 5 Beeps. Scanning 100 items = 100 Beeps. This is Linear Time O(n).",
-        story: `Forget the clock. Think about **Effort**.
+        slug: 'what-is-space-complexity',
+        definition: "Space Complexity measures how much extra memory (RAM) your algorithm needs to do its job, as a function of the input size. Just like Time Complexity counts steps, Space Complexity counts how much memory you use on top of the input itself.",
+        why: "Memory is not infinite. Your phone has 4-8 GB of RAM. If your app creates a huge copy of every dataset it touches, it will crash. In server environments, excessive memory means higher cloud bills. Knowing space complexity helps you write lean, efficient code.",
+        example: "Imagine sorting a deck of cards on a table. The cards themselves are the Input Space — you cannot change that. The empty spots on the table where you temporarily place cards while sorting? That is Auxiliary Space — the EXTRA memory your algorithm uses. We want to minimize this extra space.",
+        story: `Let's make this super simple.
 
-        It's like scanning items at a supermarket checkout.
-        Scanning 5 items? 5 Beeps.
-        Scanning 100 items? 100 Beeps.
-        
-        That's **Linear Time O(n)**.
+**What counts as "space"?**
+Every variable, every array, every object your code creates takes up memory. Space complexity asks: "How much EXTRA stuff did you create while solving the problem?"
 
-        If you had a magic scanner that beeped ONCE for the whole cart regardless of size, that would be **Constant Time O(1)**.
-        
-        We represent this effort using **Big-O Notation** because we care about the worst-case scenario (when the cart is full!).`,
-        revisionHook: "Effort = Function of Input Size (n)",
-        animationType: 'loop_visualizer',
+**Two types of space:**
+1. **Input Space:** The data you were given. You cannot control this. If someone gives you a list of 1 million names, that is 1 million slots of memory no matter what.
+2. **Auxiliary Space:** The EXTRA memory YOUR code uses while processing. This is what we optimize!
+
+**Total Space = Input Space + Auxiliary Space**
+When people say "space complexity," they usually mean Auxiliary Space.
+
+**The Backpack Analogy**
+Think of it like packing for a trip:
+- The clothes you MUST bring (input) = fixed, can't change.
+- The extra bags, toiletries, and accessories you add (auxiliary) = YOUR choice!
+- Packing light (O(1) auxiliary) = you reuse the same small pouch for everything.
+- Packing heavy (O(n) auxiliary) = you bring a new bag for every outfit.
+
+**Why O(1) space is the goal:**
+If your code only creates a few variables (like a counter or a sum), no matter how big the input is, that is O(1) space — constant. You used the same tiny amount of scratch paper whether the input was 10 items or 10 million.
+
+**When O(n) space is unavoidable:**
+Sometimes you need to create a new array or a hash map to solve the problem efficiently. This costs O(n) space, but it might save you from O(n²) time. This is the famous Space-Time Tradeoff — use more memory to go faster.`,
+        revisionHook: "Space Complexity = How much EXTRA memory does your code need?",
+        animationType: 'none',
         belAngle: {
-            questionStyle: "A loop runs from 1 to n. What is the complexity?",
-            answer: "O(n) (Linear Time)",
-            confusion: "Don't overcomplicate it. One loop = O(n). Nested loop = O(n^2)."
+            questionStyle: "You create a new array of size n inside your function. What is the auxiliary space?",
+            answer: "O(n) — because the extra array grows proportionally to the input size.",
+            confusion: "Input Space is NOT auxiliary. Only the extra stuff you create counts. If you modify the input array in-place and only use 2 temp variables, that is O(1) auxiliary space."
         },
         content: (
             <div className="space-y-6">
+                <SketchCard title="How It Works — Step by Step">
+                    <div className="space-y-3 py-4 text-sm">
+                        <p><strong>Step 1:</strong> Ignore the input itself — focus on what NEW memory your code allocates.</p>
+                        <p><strong>Step 2:</strong> Count variables, arrays, objects, and recursive call stack frames.</p>
+                        <p><strong>Step 3:</strong> Express the total extra memory as a function of n (the input size).</p>
+                        <div className="bg-gray-50 p-3 rounded border mt-3">
+                            <p className="font-mono text-center">3 variables → <strong>O(1)</strong> (constant, doesn't grow with n)</p>
+                            <p className="font-mono text-center">new array of size n → <strong>O(n)</strong> (grows with input)</p>
+                            <p className="font-mono text-center">2D grid of n×n → <strong>O(n²)</strong> (grows as square of input)</p>
+                        </div>
+                    </div>
+                </SketchCard>
+
+                <SketchCard title="Visual: O(1) vs O(n) Memory Allocation">
+                    <MemoryVisualizer />
+                </SketchCard>
+
                 <CodeSnippet
-                    title="Real World: The Beeping Scanner"
-                    code={`
-// n is the number of items in your cart
-function scanGroceries(cart) {
-    for (let item of cart) {
-        console.log("Beep!"); // 1 Operation
+                    title="O(1) Space — Only a Few Variables (Best!)"
+                    code={`function findSum(arr) {
+    let total = 0;               // 1 variable
+    for (let i = 0; i < arr.length; i++) {
+        total += arr[i];         // reusing the same variable
     }
+    return total;
 }
-// 10 items = 10 beeps
-// n items = n beeps
-// Time Complexity = O(n)`}
+// Whether arr has 10 or 10 million items,
+// we only created 1 extra variable (total).
+// Auxiliary Space = O(1) — Constant!`}
                 />
+                <CodeSnippet
+                    title="O(n) Space — Creating a New Array"
+                    code={`function doubleAll(arr) {
+    let result = [];             // brand new array
+    for (let i = 0; i < arr.length; i++) {
+        result.push(arr[i] * 2); // result grows with input!
+    }
+    return result;
+}
+// If arr has 1000 items, result also has 1000 items.
+// Extra memory grows WITH the input size.
+// Auxiliary Space = O(n)`}
+                />
+                <CodeSnippet
+                    title="O(1) vs O(n) Space — The Tradeoff"
+                    code={`// SLOW but memory-friendly: O(n²) time, O(1) space
+function hasDuplicateSlow(arr) {
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            if (arr[i] === arr[j]) return true;
+        }
+    }
+    return false;
+}
+
+// FAST but uses more memory: O(n) time, O(n) space
+function hasDuplicateFast(arr) {
+    const seen = new Set();      // extra memory!
+    for (let item of arr) {
+        if (seen.has(item)) return true;
+        seen.add(item);
+    }
+    return false;
+}
+// We traded O(n) space for a massive speed boost.`}
+                />
+
+                <SketchCard title="Space-Time Tradeoff at a Glance">
+                    <div className="grid grid-cols-2 gap-4 py-4 text-sm text-center">
+                        <div className="border-2 border-black p-3 rounded bg-red-50">
+                            <p className="font-bold">No Extra Memory</p>
+                            <p>Time: O(n²)</p>
+                            <p>Space: O(1)</p>
+                            <p className="text-xs mt-1 text-gray-600">Slow but lean</p>
+                        </div>
+                        <div className="border-2 border-black p-3 rounded bg-green-50">
+                            <p className="font-bold">With a HashSet</p>
+                            <p>Time: O(n)</p>
+                            <p>Space: O(n)</p>
+                            <p className="text-xs mt-1 text-gray-600">Fast but uses more memory</p>
+                        </div>
+                    </div>
+                    <p className="text-center text-xs text-gray-600 mt-2">In most real-world apps, speed wins. Use extra memory when you can afford it.</p>
+                </SketchCard>
             </div>
         ),
         mcqs: [
-            { id: 3, question: "Time complexity counts...", options: ["Seconds passed", "Operations performed", "Lines of code"], correctIndex: 1, explanation: "It counts the fundamental steps/operations relative to input size." },
-            { id: 4, question: "If a loop runs from 1 to n, what is the complexity?", options: ["O(1)", "O(n)", "O(n^2)"], correctIndex: 1, explanation: "One step for each of the n items." },
-            { id: 201, question: "What if a loop runs from 1 to n, but steps by 2 (i+=2)?", options: ["O(n)", "O(n/2)", "O(log n)"], correctIndex: 0, explanation: "It runs n/2 times. We drop constants, so it's still O(n)." },
-            { id: 202, question: "Two separate loops: one runs 'n' times, the next runs 'm' times. Total?", options: ["O(n * m)", "O(n + m)", "O(n^2)"], correctIndex: 1, explanation: "Since they are not nested, we add their complexities." },
-            { id: 203, question: "Code that prints 'Hello' 5 times, regardless of n?", options: ["O(n)", "O(5)", "O(1)"], correctIndex: 2, explanation: "Constant time. It doesn't grow with input n." }
+            { id: 101, question: "What does Space Complexity measure?", options: ["How much disk space the program uses", "How much EXTRA memory (RAM) the algorithm needs relative to input size", "How many lines of code there are"], correctIndex: 1, explanation: "Space Complexity is about the extra memory your algorithm allocates while running, scaled to the input size." },
+            { id: 102, question: "What is 'Auxiliary Space'?", options: ["The input array itself", "The EXTRA memory your code creates beyond the input", "The total RAM of the computer"], correctIndex: 1, explanation: "Auxiliary Space = only the additional memory your algorithm uses (variables, new arrays, etc.), NOT the input." },
+            { id: 103, question: "A function uses 3 variables (no arrays, no recursion). Auxiliary space?", options: ["O(n)", "O(3)", "O(1)"], correctIndex: 2, explanation: "3 variables is a constant amount of memory. It does not grow with input size. O(1)." },
+            { id: 104, question: "You create a new array of size n inside a function. Auxiliary space?", options: ["O(1)", "O(n)", "O(n²)"], correctIndex: 1, explanation: "The new array grows proportionally with the input. That is O(n) auxiliary space." },
+            { id: 105, question: "What is the Space-Time Tradeoff?", options: ["Faster computers use less memory", "You can often use MORE memory to make your algorithm FASTER (or vice versa)", "Time and space are always equal"], correctIndex: 1, explanation: "Using a HashMap or Set takes O(n) space but gives O(1) lookups, turning O(n²) algorithms into O(n)." },
+            { id: 106, question: "Recursive function calls affect space complexity because:", options: ["They use more CPU", "Each call adds a frame to the Call Stack, using memory", "They create new variables only"], correctIndex: 1, explanation: "Every recursive call sits on the call stack until it returns. n recursive calls = O(n) stack space." },
+            { id: 107, question: "Modifying the input array directly (in-place) instead of creating a copy helps improve:", options: ["Time Complexity", "Space Complexity", "Both equally"], correctIndex: 1, explanation: "In-place operations avoid creating extra arrays, reducing auxiliary space." },
+            { id: 108, question: "Total Space Complexity = ?", options: ["Auxiliary Space only", "Input Space only", "Input Space + Auxiliary Space"], correctIndex: 2, explanation: "Total space is everything: the input data plus any extra memory you allocate." }
         ]
     },
     {
         id: '3',
         module: MODULE_NAME,
-        title: 'What is Space Complexity?',
-        shortTitle: '3. Space Complexity',
-        type: SectionType.CONCEPT,
-        slug: 'what-is-space-complexity',
-        definition: "Space Complexity is the total amount of memory space that an algorithm uses during its execution essentially as a function of the size of the input. Simply put, it measures how much extra RAM your code needs to finish the job.",
-        why: "Memory is expensive and limited. If your app eats all the RAM, the OS will kill it (crash).",
-        example: "Sorting a deck of cards on a table. Input Space = The Cards. Auxiliary Space = The empty spots on the table you use to move cards around.",
-        story: `This is the **"Backpack Problem"**.
-        
-        **Input Space:** The space taken by the data itself. (The books you have to study). You can't change this.
-        
-        **Auxiliary Space:** The **extra** scratch paper you need while calculating. This is what we optimize!
-        
-        Ideally, we want the "Extra" stuff to be **O(1)** (Constant). Meaning, even if I give you 1000 books, you only need 1 sheet of scratch paper.
-        
-        If you need 1 sheet per book, that's **O(n)** space, which is expensive!`,
-        revisionHook: "Auxiliary Space = Extra Scratch Paper",
-        animationType: 'none', // Custom illustration in content
-        belAngle: {
-            questionStyle: "Does Input Space count towards Auxiliary Space?",
-            answer: "No. Auxiliary Space is only the EXTRA memory used.",
-            confusion: "Total Space = Input + Auxiliary. Usually we optimize Auxiliary."
-        },
-        content: (
-            <div className="space-y-6">
-                <SketchCard title="Your Memory Desk">
-                    <div className="flex gap-2 justify-center py-6">
-                        <div className="w-16 h-16 border-2 border-dashed border-gray-400 bg-gray-100 flex items-center justify-center text-xs text-center p-1">Input (Can't change)</div>
-                        <div className="w-1 bg-black mx-2"></div>
-                        <div className="w-16 h-16 border-2 border-black bg-highlight flex items-center justify-center animate-bounce text-xs text-center p-1 font-bold">Extra Vars</div>
-                    </div>
-                    <p className="text-center text-sm pt-2">Ideally, we want the "Extra" stuff to be O(1) (Constant).</p>
-                </SketchCard>
-            </div>
-        ),
-        mcqs: [
-            { id: 5, question: "What is Auxiliary Space?", options: ["The input array size", "Extra temporary memory used", "Hard drive space"], correctIndex: 1, explanation: "It's the temporary workspace your algorithm needs to run." },
-            { id: 6, question: "If you create a new array of size 'n' inside your function, what's the space complexity?", options: ["O(1)", "O(n)", "O(n^2)"], correctIndex: 1, explanation: "You allocated memory proportional to the input size." },
-            { id: 301, question: "What is 'In-Place' sorting?", options: ["Sorting using O(1) auxiliary space", "Sorting on a hard drive", "Sorting without changing the array"], correctIndex: 0, explanation: "It means we don't use extra arrays/memory proportional to n." },
-            { id: 302, question: "If function A calls function B, does function B's variables count towards total space?", options: ["Yes", "No", "Only if global"], correctIndex: 0, explanation: "All active memory usage counts towards the total space complexity." },
-            { id: 303, question: "Modifying the input array directly usually helps improve...", options: ["Time Complexity", "Space Complexity", "Code Readability"], correctIndex: 1, explanation: "By reusing the input space, we save on Auxiliary Space." }
-        ]
-    },
-    {
-        id: '4',
-        module: MODULE_NAME,
-        title: 'Input Size (n) – The "Heart" of Complexity',
-        shortTitle: '4. Input Size (n)',
-        type: SectionType.CONCEPT,
-        slug: 'input-size-n',
-        definition: "In algorithmic analysis, 'n' denotes the size of the input data, such as the number of elements in an array or vertices in a graph. Simply put, 'n' is just 'The Size of the Pile' that determines how hard the computer has to work.",
-        why: "We ignore small inputs because everything is fast when n=10. We engineer for when n=1,000,000.",
-        example: "Sorting a playlist: n = number of songs. Searching a dictionary: n = number of words.",
-        story: `When you see **O(n)**, don't get scared of the math.
-        **n** just means **"The Size of the Pile"**.
-
-        *   Sorting a Spotify playlist? **n = number of songs.**
-        *   Searching a Dictionary? **n = number of words.**
-        *   Processing Instagram feed? **n = number of posts.**
-
-        We only care about what happens when 'n' gets **HUGE**.
-        
-        If an algorithm is O(n²), and n=10, it involves 100 steps. Fast.
-        But if n=1,000,000, it involves 1,000,000,000,000 steps. **Timeout Error!**`,
-        revisionHook: "n = The Size of the Pile",
-        animationType: 'none',
-        belAngle: {
-            questionStyle: "In the expression O(n + 100000), what is the complexity?",
-            answer: "O(n)",
-            confusion: "Even though 100,000 is big, it's a constant. 'n' can encompass billions, so it dominates."
-        },
-        content: (
-            <div className="flex justify-around items-end h-40 border-b-2 border-black pb-2 mt-4 max-w-lg mx-auto">
-                <div className="w-12 bg-accent border-2 border-black h-10 flex items-center justify-center text-xs">Small (10)</div>
-                <div className="w-12 bg-accent border-2 border-black h-20 flex items-center justify-center text-xs">Med (100)</div>
-                <div className="w-12 bg-accent border-2 border-black h-32 flex items-center justify-center text-xs">Big (1k)</div>
-                <div className="w-12 bg-red-500 border-2 border-black h-full flex items-center justify-center text-white font-bold text-xs animate-pulse">Huge (1M)</div>
-            </div>
-        ),
-        mcqs: [
-            { id: 7, question: "What does 'n' represent?", options: ["The variable name", "The input size", "The number of loops"], correctIndex: 1, explanation: "n is the magnitude of data we are dealing with." },
-            { id: 1005, question: "We care about complexity when n is?", options: ["Small", "Zero", "Huge"], correctIndex: 2, explanation: "Scale matters most." },
-            { id: 401, question: "For a function processing a string, 'n' is usually...", options: ["26", "The string length", "100"], correctIndex: 1, explanation: "The number of characters in the string dictates the work." }
-        ]
-    },
-    {
-        id: '5',
-        module: MODULE_NAME,
-        title: 'Best, Average & Worst Case',
-        shortTitle: '5. Best/Avg/Worst',
+        title: 'Best Case, Worst Case, Average Case',
+        shortTitle: '3. Best/Avg/Worst',
         type: SectionType.VISUALIZATION,
         slug: 'best-avg-worst-case',
-        definition: "These terms (Ω, Θ, O) describe the lower, tight, and upper bounds of an algorithm's performance curve. Simply put, they tell you the Best, Average, and Worst-case scenarios depending on how 'lucky' or 'unlucky' your input data is.",
-        why: "We always plan for the Worst Case (Big-O) because we can't rely on luck in production systems.",
-        example: "Finding your keys: Best Case = In your pocket (1s). Worst Case = Lost in the attic (Hours).",
-        story: `Let's play "Find the Key". Imagine you lost your house keys in a messy room.
+        definition: "Every algorithm can perform differently depending on the input it receives. Best Case is the fastest possible outcome (you got lucky). Worst Case is the slowest possible outcome (worst luck). Average Case is the typical outcome across all possible inputs. We use three mathematical notations to express these: Big-Omega (best), Big-Theta (average), and Big-O (worst).",
+        why: "In real-world systems, you cannot control what data users send to your app. A search engine might get a query that matches the very first result (best case) or one buried at the very end (worst case). Engineers always plan for the Worst Case because you cannot rely on luck when millions of users depend on your system.",
+        example: "Finding your keys in a messy room. Best Case: they are in your pocket (1 second). Average Case: you check a few spots — the table, the couch, the kitchen (few minutes). Worst Case: they are in the very last place you look (hours).",
+        story: `Let's use a simple, concrete example everyone can relate to.
 
-        **Ω (Omega) - Best Case**
-        You put your hand in your pocket... **FOUND THEM!** (1 second). This is pure luck. We never engineer for this.
+**The "Find the Card" Game**
+I shuffle a deck of 52 cards and place them face down. You need to find the Ace of Spades by flipping cards one by one.
 
-        **Θ (Theta) - Average Case**
-        You look under the couch, on the table... find them after a few minutes. This is realistic.
+**Best Case (Big-Omega / Ω)**
+You flip the FIRST card and it is the Ace of Spades! Done in 1 flip.
+This is the luckiest possible outcome. We write it as **Ω(1)** — constant time.
 
-        **O (Big O) - Worst Case**
-        You search *EVERYWHERE*. They are in the very last place you look.
-        **This is what we engineer for.** Note: When we say 'Complexity', we almost always mean **Big-O** (Worst Case).`,
-        revisionHook: "Big-O = Worst Case = The Guarantee",
+In plain English: "The algorithm will take AT LEAST this many steps, no matter what." It is the floor — things can never be faster than this for this algorithm.
+
+**Average Case (Big-Theta / Θ)**
+On average, you will flip about half the deck — roughly 26 cards — before finding it.
+This is the realistic, everyday scenario. We write it as **Θ(n/2)**, which simplifies to **Θ(n)**.
+
+In plain English: "For most inputs, the algorithm takes roughly this many steps." It is the middle ground between lucky and unlucky.
+
+**Worst Case (Big-O / O)**
+The Ace of Spades is the very LAST card. You flip all 52 cards.
+This is the unluckiest possible outcome. We write it as **O(n)** — linear time.
+
+In plain English: "The algorithm will NEVER take more than this many steps." It is the ceiling — the guarantee.
+
+**Why do we care most about Worst Case?**
+Because in production systems:
+- You cannot predict what data comes in.
+- Users do not care about "on average it works." They care about "it ALWAYS works."
+- If your worst case is too slow, your app crashes for some users, and that is unacceptable.
+
+That is why when someone says "the complexity is O(n)," they almost always mean the **worst case**. It is your safety net.
+
+**Quick Summary:**
+- **Ω (Omega)** = Best Case → "At least this fast"
+- **Θ (Theta)** = Average Case → "Usually around this"
+- **O (Big-O)** = Worst Case → "Never slower than this"`,
+        revisionHook: "Big-O = Worst Case = The guarantee your code will never be slower than this.",
         animationType: 'search_visualizer',
         belAngle: {
-            questionStyle: "Which notation represents the lower bound (Best Case)?",
-            answer: "Big-Ω (Omega)",
-            confusion: "O = Upper Bound (Worst). Ω = Lower Bound (Best). Θ = Tight Bound (Average)."
-        },
-        content: <SearchVisualizer />,
-        mcqs: [
-            { id: 8, question: "Why do programmers care most about Worst Case (Big O)?", options: ["It's unlikely to happen", "It guarantees performance won't get worse than this", "It's the easiest to calculate"], correctIndex: 1, explanation: "If we plan for the worst, our users are never disappointed." },
-            { id: 102, question: "Which notation represents the worst-case scenario?", options: ["Big-Ω", "Big-θ", "Big-O"], correctIndex: 2, explanation: "Big-O is the upper bound." },
-            { id: 501, question: "Which notation represents the 'Best Case'?", options: ["Big-O", "Big-Omega (Ω)", "Big-Theta (Θ)"], correctIndex: 1, explanation: "Omega (Ω) is the lower bound (lucky case)." },
-            { id: 502, question: "Why do we rarely optimize for the best case?", options: ["It happens too often", "We can't rely on luck", "It is impossible to calculate"], correctIndex: 1, explanation: "Engineering is about guarantees. Best case is a bonus, not a plan." },
-            { id: 503, question: "Finding an item at the very first index of an array is...", options: ["O(n)", "O(1) - Best Case", "O(log n)"], correctIndex: 1, explanation: "You touched 1 item. Instant success. But we still say the search is O(n) overall." }
-        ]
-    },
-    {
-        id: '6',
-        module: MODULE_NAME,
-        title: 'Making Sense of the Graphs',
-        shortTitle: '6. Notations',
-        type: SectionType.CONCEPT,
-        slug: 'complexity-graphs',
-        definition: "Asymptotic Analysis evaluates the performance of an algorithm in the limit (as n grows to infinity). Simply put, we use graphs to visualize the 'Speed Limit', ignoring constants to focus on the long-term trend.",
-        why: "It simplifies the math. We don't care if it's 2n or 3n, we care that it's LINEAR.",
-        example: "2n + 5 steps becomes O(n).",
-        story: `Don't be intimidated by the squiggly lines. It's just a way to visualize growth.
-        
-        **The Rule of "Ignoring the Fluff"**
-        If your code takes **2n + 5** steps:
-        1. Ignore the **5** (It's tiny compared to a million).
-        2. Ignore the **2** (Multipliers don't change the curve shape).
-        3. Result: Just **O(n)**.
-
-        We are looking for the "Order of Magnitude".`,
-        revisionHook: "Drop constants. Keep the highest power of n.",
-        animationType: 'complexity_graph',
-        belAngle: {
-            questionStyle: "Simplify O(3n^2 + 100n + 500)",
-            answer: "O(n^2)",
-            confusion: "We only keep the term that grows the fastest (n^2). The rest is noise at scale."
-        },
-        content: <ComplexityGraph types={['O(n)', 'O(1)']} />,
-        mcqs: [
-            { id: 103, question: "A loop runs n/2 times. Complexity?", options: ["O(n/2)", "O(n)", "O(1)"], correctIndex: 1, explanation: "Constants (1/2) are ignored." },
-            { id: 1006, question: "In O(2n + 5), which part do we keep?", options: ["2n", "5", "n"], correctIndex: 2, explanation: "Drop constants and coefficients." },
-            { id: 601, question: "A flat horizontal line on the complexity graph represents...", options: ["O(n)", "O(1)", "O(n^2)"], correctIndex: 1, explanation: "Time does not increase as input grows. Constant." },
-            { id: 602, question: "Which curve shoots up the fastest?", options: ["Linear (Straight line)", "Logarithmic (Flattens out)", "Exponential (Skyrockets)"], correctIndex: 2, explanation: "Exponential/Quadratic curves grow incredibly fast." }
-        ]
-    },
-    {
-        id: '10', // Identifying ID kept
-        module: MODULE_NAME,
-        title: 'The Complexity Ladder',
-        shortTitle: '10. The Ladder',
-        type: SectionType.VISUALIZATION,
-        slug: 'complexity-ladder',
-        definition: "The Complexity Ladder ranks function growth rates to compare algorithm efficiency classes. Simply put, it's a hierarchy of speed where we strive to move UP towards O(1).",
-        why: "Knowing this order separates a junior dev from a senior dev. You need to know if your solution is 'fast enough'.",
-        example: "O(1) > O(log n) > O(n) > O(n log n) > O(n^2)",
-        story: `Here is the hierarchy of speed, from fastest (best) to slowest (worst):
-
-        ⚡ **O(1) - Constant:** Lightning. Instant access. (Hashtables, Arrays by index).
-        
-        ✈️ **O(log n) - Logarithmic:** Jet Plane. Cuts problem in half each time. (Binary Search).
-        
-        🏃 **O(n) - Linear:** Runner. Check every item once. (For-loops).
-        
-        🚂 **O(n log n) - Linearithmic:** Freight Train. Decent for sorting. (Merge Sort).
-        
-        🐌 **O(n²) - Quadratic:** Snail. Painfully slow. (Nested Loops).
-        
-        💀 **O(2^n) - Exponential:** The Heat Death of the Universe. (Brute Force passwords). Avoid at all costs!`,
-        revisionHook: "O(1) is Heaven. O(n^2) is Hell.",
-        animationType: 'complexity_ladder',
-        belAngle: {
-            questionStyle: "Which is faster: O(n) or O(log n)?",
-            answer: "O(log n)",
-            confusion: "Log n grows much slower than n. For n=1,000,000: n is 1 million, log n is just 20."
+            questionStyle: "In linear search, finding the target at index 0 is which case?",
+            answer: "Best Case — Ω(1). You found it on the very first check, pure luck!",
+            confusion: "Best case does NOT mean the algorithm is O(1). The algorithm itself is still O(n) in the worst case. The best case just means you got lucky with THIS particular input."
         },
         content: (
             <div className="space-y-6">
-                <ComplexityGraph types={['O(1)', 'O(log n)', 'O(n)', 'O(n log n)', 'O(n^2)']} />
-                <SketchCard title="The 'Smart' Sort (O n log n)">
-                    <div className="space-y-4">
-                        <p>You'll see <strong>O(n log n)</strong> everywhere in sorting. It's the "Sweet Spot" between fast and slow.</p>
-                        <div className="bg-orange-50 p-2 text-center font-bold border rounded text-orange-800">
-                            n × log n = Efficient Sorting
+                <SketchCard title="The Three Scenarios at a Glance">
+                    <div className="grid grid-cols-3 gap-3 py-4">
+                        <div className="border-2 border-green-500 rounded-lg p-3 bg-green-50 text-center">
+                            <div className="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center font-bold mx-auto mb-2 text-sm">Ω</div>
+                            <p className="font-bold text-sm text-green-800">Best Case</p>
+                            <p className="text-xs text-green-700 mt-1">Luckiest input. Minimum steps possible.</p>
+                            <p className="font-code text-xs mt-2 bg-green-100 rounded px-2 py-1">Floor</p>
+                        </div>
+                        <div className="border-2 border-yellow-500 rounded-lg p-3 bg-yellow-50 text-center">
+                            <div className="w-10 h-10 rounded-full bg-yellow-500 text-white flex items-center justify-center font-bold mx-auto mb-2 text-sm">Θ</div>
+                            <p className="font-bold text-sm text-yellow-800">Average Case</p>
+                            <p className="text-xs text-yellow-700 mt-1">Typical input. Expected steps in real world.</p>
+                            <p className="font-code text-xs mt-2 bg-yellow-100 rounded px-2 py-1">Middle</p>
+                        </div>
+                        <div className="border-2 border-red-500 rounded-lg p-3 bg-red-50 text-center">
+                            <div className="w-10 h-10 rounded-full bg-red-500 text-white flex items-center justify-center font-bold mx-auto mb-2 text-sm">O</div>
+                            <p className="font-bold text-sm text-red-800">Worst Case</p>
+                            <p className="text-xs text-red-700 mt-1">Unluckiest input. Maximum steps — the guarantee.</p>
+                            <p className="font-code text-xs mt-2 bg-red-100 rounded px-2 py-1">Ceiling</p>
+                        </div>
+                    </div>
+                </SketchCard>
+
+                <SketchCard title="Interactive: Watch All 3 Cases Search Simultaneously">
+                    <SearchVisualizer />
+                </SketchCard>
+
+                <CodeSnippet
+                    title="Linear Search — See All Three Cases"
+                    code={`function linearSearch(arr, target) {
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === target) return i;  // found it!
+    }
+    return -1;  // not found
+}
+
+// BEST CASE: target is at index 0
+//   → 1 comparison → Ω(1)
+//
+// AVERAGE CASE: target is somewhere in the middle
+//   → ~n/2 comparisons → Θ(n)
+//
+// WORST CASE: target is at the very end, or not in the array
+//   → n comparisons → O(n)
+//
+// We say: "Linear Search is O(n)" because we plan for the worst.`}
+                />
+                <CodeSnippet
+                    title="Real Example — How Input Affects Performance"
+                    code={`const names = ["Zoe", "Alice", "Bob", "Charlie", "Diana"];
+
+// Searching for "Zoe": BEST CASE — found at index 0!
+linearSearch(names, "Zoe");   // 1 step
+
+// Searching for "Charlie": AVERAGE CASE — found at index 3
+linearSearch(names, "Charlie"); // 4 steps
+
+// Searching for "Eve": WORST CASE — not found, checked all 5
+linearSearch(names, "Eve");   // 5 steps
+
+// Same algorithm, same code, but different inputs
+// give wildly different performance.`}
+                />
+
+                <SketchCard title="Why Engineers Always Plan for the Worst">
+                    <div className="space-y-2 py-3 text-sm">
+                        <p><strong>You can't control your input.</strong> Users send unpredictable data.</p>
+                        <p><strong>Best case is luck,</strong> not engineering. You can't build a system on "hopefully the data is nice."</p>
+                        <p><strong>Worst case is a promise:</strong> "No matter what happens, performance won't be worse than this."</p>
+                        <div className="bg-blue-50 p-3 rounded border mt-3 text-center">
+                            <p className="font-bold text-blue-700">When someone says "complexity," they mean Big-O (worst case) unless stated otherwise.</p>
                         </div>
                     </div>
                 </SketchCard>
             </div>
         ),
         mcqs: [
-            { id: 14, question: "Which is the fastest complexity?", options: ["O(1)", "O(n)", "O(log n)"], correctIndex: 0, explanation: "O(1) is constant means instant." },
-            { id: 15, question: "Which complexity should you generally avoid for large data?", options: ["O(n log n)", "O(n)", "O(n^2)"], correctIndex: 2, explanation: "n-squared grows very fast. If n=10,000, n^2 is 100,000,000!" },
-            { id: 10010, question: "Which is the 'slowest' among these?", options: ["O(1)", "O(n)", "O(log n)"], correctIndex: 1, explanation: "O(n) grows faster than O(log n) and O(1)." },
-            { id: 10011, question: "Sorting algorithms usually fall into which category?", options: ["O(1)", "O(n log n)", "O(n)"], correctIndex: 1, explanation: "Merge Sort, Quick Sort, etc. are typically O(n log n)." },
-            { id: 10012, question: "Is O(2^n) ever acceptable?", options: ["Always", "Only for very small n", "For big data"], correctIndex: 1, explanation: "Exponential time is only feasible when n is tiny (e.g. < 20)." }
+            { id: 201, question: "What does Big-O (O) represent?", options: ["The best possible performance", "The worst-case (upper bound) — it will NEVER be slower than this", "The average performance"], correctIndex: 1, explanation: "Big-O is the ceiling/upper bound. It guarantees the algorithm never takes more steps than this." },
+            { id: 202, question: "What does Big-Omega (Ω) represent?", options: ["The worst-case scenario", "The best-case (lower bound) — it will take AT LEAST this many steps", "The average scenario"], correctIndex: 1, explanation: "Omega is the floor. The algorithm will never be faster than this for any input." },
+            { id: 203, question: "What does Big-Theta (Θ) represent?", options: ["Only the worst case", "The tight/average bound — typical performance for most inputs", "Only the best case"], correctIndex: 1, explanation: "Theta sits between best and worst, representing the realistic average behavior." },
+            { id: 204, question: "In linear search, if the target is the very first element, that is:", options: ["Worst Case", "Average Case", "Best Case"], correctIndex: 2, explanation: "Finding it immediately = best possible outcome = Best Case Ω(1)." },
+            { id: 205, question: "In linear search, if the target is NOT in the array at all, that is:", options: ["Best Case", "Worst Case", "Average Case"], correctIndex: 1, explanation: "You check every single element and still don't find it = maximum work = Worst Case O(n)." },
+            { id: 206, question: "Why do programmers focus on Worst Case (Big-O)?", options: ["Because it is the easiest to calculate", "Because we can't rely on luck in production — we need guarantees", "Because best case never happens"], correctIndex: 1, explanation: "Engineering is about guarantees, not hope. If worst case is acceptable, everything else is a bonus." },
+            { id: 207, question: "If an algorithm has Best Case O(1) and Worst Case O(n), we say its complexity is:", options: ["O(1)", "O(n)", "O(n/2)"], correctIndex: 1, explanation: "Unless stated otherwise, 'complexity' means worst case. So we say O(n)." },
+            { id: 208, question: "Binary Search has Best: O(1), Average: O(log n), Worst: O(log n). We say it is:", options: ["O(1)", "O(n)", "O(log n)"], correctIndex: 2, explanation: "The worst case is O(log n), so we say Binary Search is O(log n). Much faster than linear search!" }
         ]
     },
     {
-        id: '11',
-        module: MODULE_NAME,
-        title: 'O(log n) – The Magic of Halving',
-        shortTitle: '11. O(log n)',
-        type: SectionType.VISUALIZATION,
-        slug: 'log-n-magic',
-        definition: "Logarithmic Time O(log n) describes an algorithm where the number of operations grows slowly as the logarithm of the input size. Simply put, it means the work only increases by 1 step every time the input doubles (Divide and Conquer).",
-        why: "It allows us to search billions of items in milliseconds (like Google logic).",
-        example: "Binary Search: Looking for a word in a dictionary. You don't read every page; you split it in half repeatedly.",
-        story: `**"Divide and Conquer"**
-        
-        Think of the Phonebook Game:
-        I have a number in my head between 1 and 100.
-        
-        1. You guess 50. I say "Lower". (Boom! 50-100 is gone).
-        2. You guess 25. I say "Higher". (Boom! 1-25 is gone).
-        
-        **You eliminate HALF the possibilities with every step.**
-        
-        Even if 'n' is a Billion, log(n) is tiny (~30 steps)! This is why specific databases are so fast.`,
-        revisionHook: "Halving the input? It's O(log n).",
-        animationType: 'none',
-        belAngle: {
-            questionStyle: "How many steps to Binary Search 1000 items?",
-            answer: "~10 steps  (2^10 = 1024)",
-            confusion: "It's not n/2 (500 steps). It's log2(n)."
-        },
-        content: (
-            <div className="space-y-6">
-                <div className="flex flex-col items-center gap-2 mt-4 opacity-80">
-                    <div className="w-full bg-accent h-6 border border-black flex items-center justify-center text-xs">Full Problem</div>
-                    <div className="w-1/2 bg-accent h-6 border border-black flex items-center justify-center text-xs">Half</div>
-                    <div className="w-1/4 bg-accent h-6 border border-black flex items-center justify-center text-xs">Quarter</div>
-                    <div className="w-8 bg-accent h-6 border border-black flex items-center justify-center text-xs">Done</div>
-                </div>
-            </div>
-        ),
-        mcqs: [
-            { id: 16, question: "What happens in O(log n)?", options: ["The work doubles", "The work implies a loop", "The problem size is cut in half repeatedly"], correctIndex: 2, explanation: "Classic 'Divide and Conquer' approach." },
-            { id: 104, question: "Binary Search is efficient because it is:", options: ["O(n)", "O(log n)", "O(n^2)"], correctIndex: 1, explanation: "It halves the search space every step." },
-            { id: 1101, question: "If you double the input size in O(log n), how many extra steps?", options: ["Double the steps", "1 extra step", "Zero extra steps"], correctIndex: 1, explanation: "Log means 'How many times can I divide by 2?'. Doubling input adds just 1 division." },
-            { id: 1102, question: "Which real-world action is O(log n)?", options: ["Reading a book page by page", "Looking up a word in a dictionary", "Shuffling cards"], correctIndex: 1, explanation: "You open the middle, decide left/right, repeat." },
-            { id: 1103, question: "log2(8) = ?", options: ["2", "3", "4"], correctIndex: 1, explanation: "2 * 2 * 2 = 8. Three doublings." }
-        ]
-    },
-    {
-        id: '12',
-        module: MODULE_NAME,
-        title: 'Nested Loops – The O(n²) Trap',
-        shortTitle: '12. Nested Loops',
-        type: SectionType.VISUALIZATION,
-        slug: 'nested-loops',
-        definition: "Quadratic Time O(n²) represents an algorithm whose performance is directly proportional to the square of the size of the input data. Simply put, it happens when you have a 'Loop inside a Loop' processing every item against every other item.",
-        why: "It's a performance killer. It's okay for small scripts, but catastrophic for big data.",
-        example: "Finding duplicate clothes in a pile by checking every shirt against every other shirt.",
-        story: `The **"Loop inside a Loop"**.
-        
-        Imagine a clock.
-        The **Hour Hand** is the Outer Loop (i).
-        The **Minute Hand** is the Inner Loop (j).
-        
-        For every single hour that passes, the minute hand runs 60 times.
-        
-        Mathematically: **n * n = n²**
-        
-        If you see a nested loop iterating over the same collection, your alarm bells should ring: **O(n²)**.`,
-        revisionHook: "Loop inside Loop = O(n^2)",
-        animationType: 'nested_loop_visualizer',
-        belAngle: {
-            questionStyle: "Is a loop with two variable declarations O(n^2)?",
-            answer: "No. Only if one loop is INSIDE the other.",
-            confusion: "for(i..){ for(j..) } is O(n^2).  for(i..){} for(j..){} is O(n)."
-        },
-        content: (
-            <div className="space-y-6">
-                <NestedLoopVisualizer />
-                <CodeSnippet
-                    title="The Slowpoke Code"
-                    code={`
-// Printing a multiplication table
-for (let i = 1; i <= n; i++) {       // Runs n times
-    for (let j = 1; j <= n; j++) {   // Runs n times for EACH i
-        console.log(i * j); 
-    }
-}
-// Total operations = n * n`}
-                />
-            </div>
-        ),
-        mcqs: [
-            { id: 17, question: "How do you identify O(n²) usually?", options: ["A single loop", "Two loops", "Nested loops"], correctIndex: 2, explanation: "A loop inside another loop is the classic sign." },
-            { id: 1016, question: "Does O(n^2) scale well?", options: ["Yes, perfectly", "No, it gets slow very fast", "It is instant"], correctIndex: 1, explanation: "Quadratic growth is bad for large n." },
-            { id: 1201, question: "If Loop A runs 'n' times, and Loop B (INSIDE A) runs 10 times, complexity?", options: ["O(n)", "O(n^2)", "O(10n) -> O(n)"], correctIndex: 2, explanation: "The inner loop is constant size (10). It doesn't grow with n. So it's O(10n) -> O(n)." },
-            { id: 1202, question: "Bubblesort compares every pair. What is its complexity?", options: ["O(n)", "O(n^2)", "O(log n)"], correctIndex: 1, explanation: "Nested loops checking every pair = n * n." },
-            { id: 1203, question: "Can a single loop be O(n^2)?", options: ["No, impossible", "Yes, if the loop contains a heavy operation (like .indexOf)", "Only in C++"], correctIndex: 1, explanation: "Yes! If the body of the loop calls a function that takes O(n) time, total is n * n = O(n^2)." }
-        ]
-    },
-    {
-        id: '13',
-        module: MODULE_NAME,
-        title: 'Recursion - The Hidden Memory Costs',
-        shortTitle: '13. Recursion Space',
-        type: SectionType.VISUALIZATION,
-        slug: 'recursion-space',
-        definition: "Recursive Space Complexity is determined by the maximum depth of the active function calls in the call stack. Simply put, every time a function calls itself, it eats up a slice of memory until the definition is complete.",
-        why: "It's elegant code, but if you go too deep, you crash the browser (Stack Overflow).",
-        example: "Russian Nesting Dolls. You can't close the big doll until all the smaller ones are inside.",
-        story: `Recursion is elegant, but it's not free.
-        
-        **The Stack of Plates Analogy:**
-        Every time a function calls itself, it's like putting a new plate on a stack. You can't finish the bottom plate (function) until you clear the top ones.
-        
-        Each call takes up memory in the **"Call Stack"**.
-        Too many calls? **Stack Overflow!**
-        
-        Common Mistake: Thinking recursion is O(1) space. It's usually O(n) (depth of tree).`,
-        revisionHook: "Recursion Depth = Space Needed",
-        animationType: 'recursion_visualizer',
-        belAngle: {
-            questionStyle: "What error occurs if recursion goes too deep?",
-            answer: "Stack Overflow",
-            confusion: "It's not 'Out of Heap Memory'. It's the 'Call Stack' that fills up."
-        },
-        content: <RecursionVisualizer />,
-        mcqs: [
-            { id: 18, question: "Does recursion use extra space?", options: ["No, it's free", "Yes, O(n) stack space usually", "Only if variables are used"], correctIndex: 1, explanation: "The computer has to remember where to return to for every single call." },
-            { id: 1018, question: "Which data structure tracks recursion?", options: ["Queue", "Stack", "Map"], correctIndex: 1, explanation: "The Call Stack." },
-            { id: 1301, question: "What clears the recursion stack?", options: ["Calling the function again", "Returning from the function", "Adding more memory"], correctIndex: 1, explanation: "When a function returns, its 'plate' is removed from the stack." },
-            { id: 1302, question: "Is recursive space auxiliary?", options: ["Yes", "No", "Depends"], correctIndex: 0, explanation: "Yes, it is extra memory used by the algorithm's execution mechanism." }
-        ]
-    },
-    {
-        id: '15',
+        id: '4',
         module: MODULE_NAME,
         title: 'Summary & Cheat Sheet',
-        shortTitle: '15. Recap',
+        shortTitle: '4. Recap',
         type: SectionType.SUMMARY,
         slug: 'complexity-summary',
-        definition: "A concise synthesis of asymptotic analysis principles and Big-O notation. Simply put, the golden rules you need to memorize to pass your interview.",
-        why: "Memorize these patterns to breeze through technical interviews.",
-        example: "Drop Constants. Worst Case matters. Nested Loops are slow.",
-        story: `**The Golden Rules:**
-        
-        1. **Drop the constants:** 2n becomes n. 500n becomes n.
-        2. **Worst Case is King:** Always assume the input is "unlucky" (Big-O).
-        3. **Nested Loops?** Probably O(n²).
-        4. **Halving the input?** Definitely O(log n).
-        5. **Recursion?** Watch your stack space!`,
-        revisionHook: "Review this before your interview.",
+        definition: "A quick-reference guide covering everything from this module: Time Complexity, Space Complexity, and Best/Average/Worst Case analysis.",
+        why: "Use this as a revision sheet before interviews or exams. All the key ideas in one place.",
+        example: "Time = count steps. Space = count extra memory. Big-O = worst case guarantee.",
+        story: `**Time Complexity — The Key Ideas:**
+- Measures how many OPERATIONS your code does, based on input size n.
+- O(1) = constant (instant), O(n) = linear (grows with input), O(n²) = quadratic (slow!).
+- Count loops: one loop = O(n), nested loops = O(n²), no loops = probably O(1).
+- Drop constants: 3n + 5 → O(n). Keep only the fastest-growing term.
+
+**Space Complexity — The Key Ideas:**
+- Measures how much EXTRA memory your code uses beyond the input.
+- Auxiliary Space = the extra stuff (variables, arrays, call stack).
+- O(1) space = you reuse a few variables. O(n) space = you create a new array of size n.
+- Space-Time Tradeoff: use more memory (like a HashMap) to make algorithms faster.
+
+**Best, Average, Worst Case — The Key Ideas:**
+- Best Case (Ω): luckiest input, minimum steps.
+- Average Case (Θ): typical input, expected steps.
+- Worst Case (O): unluckiest input, maximum steps — THIS is what we engineer for.
+- When someone says "complexity," they mean Big-O (worst case) by default.
+
+**Interview Tip:**
+Always state the Time AND Space complexity of your solution. Show you think about both dimensions.`,
+        revisionHook: "Time = Steps. Space = Extra Memory. Big-O = Worst Case Guarantee.",
         animationType: 'none',
         belAngle: {
-            questionStyle: "What's the one thing to remember?",
-            answer: "Big-O measures Scalability, not Speed.",
-            confusion: "It's about how the runtime grows, not how fast it runs today."
+            questionStyle: "What is the one thing to always remember about complexity?",
+            answer: "Big-O measures SCALABILITY (growth), not speed. It tells you how performance changes as input grows.",
+            confusion: "An O(n) algorithm on a supercomputer is NOT 'better' than O(n) on a laptop. The Big-O is the same — only the constant factor (seconds per step) differs."
         },
         content: (
             <div className="space-y-4">
-                <SketchCard title="Success!" className="bg-yellow-50">
-                    <p className="text-center font-bold text-blue-600 text-xl mt-4">You're ready! 🚀</p>
+                <SketchCard title="Quick Reference Card">
+                    <div className="space-y-4 py-3 text-sm">
+                        <div>
+                            <p className="font-bold text-blue-700 mb-1">Time Complexity</p>
+                            <p>Count operations. Loops = O(n). Nested loops = O(n²). No loops = O(1).</p>
+                            <p>Drop constants: 5n → O(n). Keep biggest term: n² + n → O(n²).</p>
+                        </div>
+                        <div>
+                            <p className="font-bold text-green-700 mb-1">Space Complexity</p>
+                            <p>Count extra memory. Few variables = O(1). New array of size n = O(n).</p>
+                            <p>Recursion uses stack space: n calls deep = O(n) space.</p>
+                        </div>
+                        <div>
+                            <p className="font-bold text-red-700 mb-1">Best / Average / Worst</p>
+                            <p>Ω (Omega) = Best Case. Θ (Theta) = Average. O (Big-O) = Worst Case.</p>
+                            <p>Always plan for worst case. Big-O is the default.</p>
+                        </div>
+                    </div>
+                </SketchCard>
+                <SketchCard title="The Complexity Ladder" className="bg-gray-50">
+                    <div className="text-sm space-y-1 py-2">
+                        <p><strong>O(1)</strong> — Constant — Instant, no matter the input size</p>
+                        <p><strong>O(log n)</strong> — Logarithmic — Cuts problem in half each step</p>
+                        <p><strong>O(n)</strong> — Linear — Visits every item once</p>
+                        <p><strong>O(n log n)</strong> — Linearithmic — Efficient sorting</p>
+                        <p><strong>O(n²)</strong> — Quadratic — Nested loops, avoid for big data</p>
+                        <p><strong>O(2^n)</strong> — Exponential — Only for tiny inputs, extremely slow</p>
+                    </div>
                 </SketchCard>
             </div>
         ),
         mcqs: []
     }
 ];
+
+// Merge Romanized Telugu translations
+module1Data.forEach(section => {
+    if (module1Telugu[section.id]) {
+        (section as any).telugu = module1Telugu[section.id];
+    }
+});
