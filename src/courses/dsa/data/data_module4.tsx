@@ -55,40 +55,40 @@ You gain: easy insert/delete at head (O(1)). You lose: random access. To reach n
             confusion: "Don't confuse 'dynamic size' with 'random access'. Linked lists grow easily but you cannot jump to index i — you must traverse. Also, don't confuse the pointer (address) with the data (value). The pointer tells you WHERE the next node is, not WHAT it contains."
         },
         content: (
-            <div className="space-y-6">
-                <p className="text-xl">
+            <div className="space-y-4 md:space-y-6">
+                <p className="text-base md:text-xl">
                     Imagine a <Highlight>Scavenger Hunt</Highlight>.
                 </p>
                 <SketchCard title="The Clues">
-                    <p className="text-center italic mb-4">"Go to the big oak tree." &rarr; "Look under the rock." &rarr; "Check the mailbox." &rarr; ❌ (End)</p>
-                    <div className="flex items-center justify-center gap-2 text-2xl font-hand">
+                    <p className="text-center italic mb-3 md:mb-4 text-sm md:text-base">"Go to the big oak tree." &rarr; "Look under the rock." &rarr; "Check the mailbox." &rarr; ❌ (End)</p>
+                    <div className="flex items-center justify-center gap-1 md:gap-2 text-lg md:text-2xl font-hand">
                         📦 ➡ 📦 ➡ 📦 ➡ ❌
                     </div>
-                    <p className="text-center mt-2 text-sm text-gray-600">
+                    <p className="text-center mt-2 text-xs md:text-sm text-gray-600">
                         You don't know where the 3rd item is until you find the 2nd one!
                     </p>
                 </SketchCard>
                 <div className="space-y-2">
-                    <h3 className="font-bold text-xl">Core Concept:</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-lg">
+                    <h3 className="font-bold text-base md:text-xl">Core Concept:</h3>
+                    <ul className="list-disc pl-4 md:pl-6 space-y-1.5 md:space-y-2 text-sm md:text-lg">
                         <li>It is a collection of <strong>Nodes</strong> (Clues).</li>
                         <li>Each Node has:
-                            <ul className="list-disc pl-6 mt-1 text-base">
+                            <ul className="list-disc pl-4 md:pl-6 mt-1 text-xs md:text-base">
                                 <li><span className="text-blue-600 font-bold">Data</span> (The Treasure)</li>
                                 <li><span className="text-red-600 font-bold">Next</span> (Address of the next clue)</li>
                             </ul>
                         </li>
                     </ul>
                 </div>
-                <div className="border-t-2 border-gray-300 pt-6 mt-6">
-                    <p className="text-lg mb-4">Think of a Node like a <Highlight>Backpack</Highlight>.</p>
-                    <div className="flex justify-center gap-8">
-                        <div className="bg-white border-2 border-black p-4 rounded shadow-lg w-64">
-                            <div className="bg-blue-100 p-2 border border-blue-300 mb-2 text-center rounded">
+                <div className="border-t-2 border-gray-300 pt-4 md:pt-6 mt-4 md:mt-6">
+                    <p className="text-sm md:text-lg mb-3 md:mb-4">Think of a Node like a <Highlight>Backpack</Highlight>.</p>
+                    <div className="flex justify-center gap-4 md:gap-8">
+                        <div className="bg-white border-2 border-black p-3 md:p-4 rounded shadow-lg w-full max-w-[240px] md:w-64">
+                            <div className="bg-blue-100 p-1.5 md:p-2 border border-blue-300 mb-2 text-center rounded text-xs md:text-sm">
                                 <strong>Pocket 1: Data</strong><br />
                                 (The Stuff)
                             </div>
-                            <div className="bg-red-100 p-2 border border-red-300 text-center rounded">
+                            <div className="bg-red-100 p-1.5 md:p-2 border border-red-300 text-center rounded text-xs md:text-sm">
                                 <strong>Pocket 2: Pointer</strong><br />
                                 (Map to next friend)
                             </div>
@@ -145,15 +145,15 @@ The only way to get from Island A to Island B is the pointer. Lose the pointer? 
             confusion: "Don't think 'scattered = inefficient'. Scattered allows using small memory gaps that arrays waste. The trade-off is slower cache performance, not memory waste."
         },
         content: (
-            <div className="space-y-6">
-                <p className="text-lg">Arrays are like houses on a street (Neighbors). <br />Linked Lists are like <Highlight>Islands</Highlight> in an ocean.</p>
+            <div className="space-y-4 md:space-y-6">
+                <p className="text-sm md:text-lg">Arrays are like houses on a street (Neighbors). <br />Linked Lists are like <Highlight>Islands</Highlight> in an ocean.</p>
                 <ScatteredMemory />
-                <p className="text-center text-sm mt-2">
+                <p className="text-center text-xs md:text-sm mt-2 px-2">
                     You can't walk from Island 1 to Island 2. You need a <strong>Pointer (Boat)</strong> to get there.
                 </p>
-                <div className="bg-blue-50 p-4 border-l-4 border-blue-500 text-sm">
+                <div className="bg-blue-50 p-3 md:p-4 border-l-4 border-blue-500 text-xs md:text-sm">
                     <strong>Why is this good?</strong>
-                    <p>We don't need a huge empty block of land. We can build an island anywhere there is a tiny spot of free space!</p>
+                    <p className="mt-1">We don't need a huge empty block of land. We can build an island anywhere there is a tiny spot of free space!</p>
                 </div>
             </div>
         ),
@@ -201,20 +201,20 @@ The last node's \`next\` points back to the head (or first node). No NULL at the
             confusion: "Don't use doubly 'just because'. The extra pointer costs memory. Only use it when you actually need backward navigation or O(1) deletion without traversal."
         },
         content: (
-            <div className="space-y-8">
+            <div className="space-y-6 md:space-y-8">
                 <div>
-                    <h4 className="font-bold text-xl mb-2 text-blue-600">1. Singly Linked List (One-Way Street)</h4>
-                    <p className="mb-2 text-sm">You can go forward, but you can't look back.</p>
+                    <h4 className="font-bold text-base md:text-xl mb-2 text-blue-600">1. Singly Linked List (One-Way Street)</h4>
+                    <p className="mb-2 text-xs md:text-sm">You can go forward, but you can't look back.</p>
                     <LLTypes type="SINGLY" />
                 </div>
-                <div className="border-t-2 border-dashed border-gray-300 pt-4">
-                    <h4 className="font-bold text-xl mb-2 text-purple-600">2. Doubly Linked List (Two-Way Street)</h4>
-                    <p className="mb-2 text-sm">Each node has a "Back" button (Prev Pointer).</p>
+                <div className="border-t-2 border-dashed border-gray-300 pt-3 md:pt-4">
+                    <h4 className="font-bold text-base md:text-xl mb-2 text-purple-600">2. Doubly Linked List (Two-Way Street)</h4>
+                    <p className="mb-2 text-xs md:text-sm">Each node has a "Back" button (Prev Pointer).</p>
                     <LLTypes type="DOUBLY" />
                 </div>
-                <div className="border-t-2 border-dashed border-gray-300 pt-4">
-                    <h4 className="font-bold text-xl mb-2 text-green-600">3. Circular Linked List (The Loop)</h4>
-                    <p className="mb-2 text-sm">The end connects back to the start. Infinite Mario Kart track!</p>
+                <div className="border-t-2 border-dashed border-gray-300 pt-3 md:pt-4">
+                    <h4 className="font-bold text-base md:text-xl mb-2 text-green-600">3. Circular Linked List (The Loop)</h4>
+                    <p className="mb-2 text-xs md:text-sm">The end connects back to the start. Infinite Mario Kart track!</p>
                     <LLTypes type="CIRCULAR" />
                 </div>
             </div>
@@ -265,9 +265,9 @@ To delete a node, you must update the previous node's \`next\` pointer to skip t
             confusion: "Don't confuse 'insert at beginning' with 'insert at position i'. Beginning is O(1), but inserting at position i requires traversing i nodes first, making it O(i) or O(n) worst case."
         },
         content: (
-            <div className="space-y-6">
-                <p className="text-lg">Watch how links break and reform.</p>
-                <div className="bg-yellow-100 p-2 text-center rounded border border-yellow-300 mb-2">
+            <div className="space-y-4 md:space-y-6">
+                <p className="text-sm md:text-lg">Watch how links break and reform.</p>
+                <div className="bg-yellow-100 p-2 md:p-3 text-center rounded border border-yellow-300 mb-2 text-xs md:text-sm">
                     <strong>Try "Insert at Head"</strong>. It is super fast!
                 </div>
                 <LinkedListPlayground />
@@ -354,65 +354,65 @@ You pay extra memory for the flexibility of dynamic size and easy insertion/dele
             confusion: "Don't confuse 'delete last node' with 'delete first node'. First is O(1), last is O(n). Also, don't forget the pointer overhead! Space is O(n) but the constant factor is higher than arrays due to pointer storage."
         },
         content: (
-            <div className="space-y-6">
-                <div className="overflow-x-auto">
-                    <table className="w-full border-2 border-black text-center bg-white shadow-sketch rounded-lg overflow-hidden">
+            <div className="space-y-4 md:space-y-6">
+                <div className="overflow-x-auto -mx-2 md:mx-0">
+                    <table className="w-full border-2 border-black text-center bg-white shadow-sketch rounded-lg overflow-hidden min-w-[500px] md:min-w-0">
                         <thead>
                             <tr className="bg-black text-white">
-                                <th className="p-3">Action</th>
-                                <th className="p-3">Speed</th>
-                                <th className="p-3">Analogy</th>
+                                <th className="p-2 md:p-3 text-xs md:text-sm">Action</th>
+                                <th className="p-2 md:p-3 text-xs md:text-sm">Speed</th>
+                                <th className="p-2 md:p-3 text-xs md:text-sm">Analogy</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr className="border-b border-gray-300">
-                                <td className="p-3 font-bold">Access / Search</td>
-                                <td className="p-3 text-red-600 font-bold">O(n)</td>
-                                <td className="p-3 text-sm">Asking everyone "Are you Bob?" until you find him.</td>
+                                <td className="p-2 md:p-3 font-bold text-xs md:text-sm">Access / Search</td>
+                                <td className="p-2 md:p-3 text-red-600 font-bold text-xs md:text-sm">O(n)</td>
+                                <td className="p-2 md:p-3 text-[10px] md:text-sm">Asking everyone "Are you Bob?" until you find him.</td>
                             </tr>
                             <tr className="border-b border-gray-300">
-                                <td className="p-3 font-bold">Insert (Head)</td>
-                                <td className="p-3 text-green-600 font-black text-lg">O(1)</td>
-                                <td className="p-3 text-sm">Cutting in line at the very front.</td>
+                                <td className="p-2 md:p-3 font-bold text-xs md:text-sm">Insert (Head)</td>
+                                <td className="p-2 md:p-3 text-green-600 font-black text-sm md:text-lg">O(1)</td>
+                                <td className="p-2 md:p-3 text-[10px] md:text-sm">Cutting in line at the very front.</td>
                             </tr>
                             <tr className="border-b border-gray-300">
-                                <td className="p-3 font-bold">Insert (Tail)</td>
-                                <td className="p-3 text-red-600 font-bold">O(n)</td>
-                                <td className="p-3 text-sm">Walking to the back of the line to join.</td>
+                                <td className="p-2 md:p-3 font-bold text-xs md:text-sm">Insert (Tail)</td>
+                                <td className="p-2 md:p-3 text-red-600 font-bold text-xs md:text-sm">O(n)</td>
+                                <td className="p-2 md:p-3 text-[10px] md:text-sm">Walking to the back of the line to join.</td>
                             </tr>
                             <tr className="border-b border-gray-300">
-                                <td className="p-3 font-bold">Insert (Position i)</td>
-                                <td className="p-3 text-red-600 font-bold">O(i) or O(n)</td>
-                                <td className="p-3 text-sm">Walking to position i, then inserting.</td>
+                                <td className="p-2 md:p-3 font-bold text-xs md:text-sm">Insert (Position i)</td>
+                                <td className="p-2 md:p-3 text-red-600 font-bold text-xs md:text-sm">O(i) or O(n)</td>
+                                <td className="p-2 md:p-3 text-[10px] md:text-sm">Walking to position i, then inserting.</td>
                             </tr>
                             <tr className="border-b border-gray-300">
-                                <td className="p-3 font-bold">Delete (Head)</td>
-                                <td className="p-3 text-green-600 font-black text-lg">O(1)</td>
-                                <td className="p-3 text-sm">Removing the first person in line — instant!</td>
+                                <td className="p-2 md:p-3 font-bold text-xs md:text-sm">Delete (Head)</td>
+                                <td className="p-2 md:p-3 text-green-600 font-black text-sm md:text-lg">O(1)</td>
+                                <td className="p-2 md:p-3 text-[10px] md:text-sm">Removing the first person in line — instant!</td>
                             </tr>
                             <tr className="border-b border-gray-300">
-                                <td className="p-3 font-bold">Delete (Tail)</td>
-                                <td className="p-3 text-red-600 font-bold">O(n)</td>
-                                <td className="p-3 text-sm">Finding the second-to-last person to update their pointer.</td>
+                                <td className="p-2 md:p-3 font-bold text-xs md:text-sm">Delete (Tail)</td>
+                                <td className="p-2 md:p-3 text-red-600 font-bold text-xs md:text-sm">O(n)</td>
+                                <td className="p-2 md:p-3 text-[10px] md:text-sm">Finding the second-to-last person to update their pointer.</td>
                             </tr>
                             <tr className="border-b border-gray-300">
-                                <td className="p-3 font-bold">Delete (Position i)</td>
-                                <td className="p-3 text-red-600 font-bold">O(i) or O(n)</td>
-                                <td className="p-3 text-sm">Walking to position i, then updating previous node's pointer.</td>
+                                <td className="p-2 md:p-3 font-bold text-xs md:text-sm">Delete (Position i)</td>
+                                <td className="p-2 md:p-3 text-red-600 font-bold text-xs md:text-sm">O(i) or O(n)</td>
+                                <td className="p-2 md:p-3 text-[10px] md:text-sm">Walking to position i, then updating previous node's pointer.</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <div className="bg-red-50 p-4 border-2 border-red-200 rounded shadow-sm mt-6">
-                    <p className="font-bold text-red-800 text-lg">Space Complexity: The Hidden Tax</p>
-                    <p>Space Complexity is <Highlight>O(n)</Highlight>. But there is a catch!</p>
-                    <p className="mt-2">Every node needs extra memory for the <span className="font-mono">next</span> pointer.</p>
-                    <div className="flex justify-center mt-4 gap-2 text-sm">
-                        <div className="bg-white border-2 border-black p-2 rounded">Data (4 bytes)</div>
-                        <div className="bg-blue-200 border-2 border-black p-2 rounded">Pointer (8 bytes)</div>
+                <div className="bg-red-50 p-3 md:p-4 border-2 border-red-200 rounded shadow-sm mt-4 md:mt-6">
+                    <p className="font-bold text-red-800 text-sm md:text-lg">Space Complexity: The Hidden Tax</p>
+                    <p className="text-xs md:text-base">Space Complexity is <Highlight>O(n)</Highlight>. But there is a catch!</p>
+                    <p className="mt-2 text-xs md:text-sm">Every node needs extra memory for the <span className="font-mono">next</span> pointer.</p>
+                    <div className="flex justify-center mt-3 md:mt-4 gap-1.5 md:gap-2 flex-wrap">
+                        <div className="bg-white border-2 border-black p-1.5 md:p-2 rounded text-[10px] md:text-sm">Data (4 bytes)</div>
+                        <div className="bg-blue-200 border-2 border-black p-1.5 md:p-2 rounded text-[10px] md:text-sm">Pointer (8 bytes)</div>
                     </div>
-                    <p className="mt-2 text-xs text-center text-gray-600">You pay for the map to the next treasure!</p>
-                    <p className="mt-3 text-sm">For 100 integers: Array = 400 bytes. Linked List = 1200 bytes (3x more!)</p>
+                    <p className="mt-2 text-[10px] md:text-xs text-center text-gray-600">You pay for the map to the next treasure!</p>
+                    <p className="mt-2 md:mt-3 text-xs md:text-sm">For 100 integers: Array = 400 bytes. Linked List = 1200 bytes (3x more!)</p>
                 </div>
             </div>
         ),
@@ -496,30 +496,30 @@ Pointer manipulation is error-prone. One wrong assignment breaks the chain.
             confusion: "Don't choose linked lists 'just because'. If you need random access or cache performance, arrays are better. Linked lists excel at head operations and dynamic growth, but sacrifice access speed and memory efficiency."
         },
         content: (
-            <div className="space-y-6">
-                <p>Which one should you choose?</p>
-                <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-white p-3 border-2 border-black rounded shadow-sm">
-                        <h4 className="font-bold text-center mb-2">Array (The Train)</h4>
-                        <p className="text-sm">Cars are hooked together rigidly.</p>
-                        <ul className="text-xs list-disc pl-4 mt-2">
+            <div className="space-y-4 md:space-y-6">
+                <p className="text-sm md:text-base">Which one should you choose?</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                    <div className="bg-white p-2.5 md:p-3 border-2 border-black rounded shadow-sm">
+                        <h4 className="font-bold text-center mb-1.5 md:mb-2 text-xs md:text-sm">Array (The Train)</h4>
+                        <p className="text-xs md:text-sm">Cars are hooked together rigidly.</p>
+                        <ul className="text-[10px] md:text-xs list-disc pl-3 md:pl-4 mt-1.5 md:mt-2 space-y-0.5">
                             <li>Walk to car 10? Fast (O(1)).</li>
                             <li>Add car in middle? Impossible/Slow.</li>
                         </ul>
                     </div>
-                    <div className="bg-highlight p-3 border-2 border-black rounded shadow-sm">
-                        <h4 className="font-bold text-center mb-2">Linked List (Tactical Convoy)</h4>
-                        <p className="text-sm">Vehicles following each other.</p>
-                        <ul className="text-xs list-disc pl-4 mt-2">
+                    <div className="bg-highlight p-2.5 md:p-3 border-2 border-black rounded shadow-sm">
+                        <h4 className="font-bold text-center mb-1.5 md:mb-2 text-xs md:text-sm">Linked List (Tactical Convoy)</h4>
+                        <p className="text-xs md:text-sm">Vehicles following each other.</p>
+                        <ul className="text-[10px] md:text-xs list-disc pl-3 md:pl-4 mt-1.5 md:mt-2 space-y-0.5">
                             <li>Find vehicle 10? Radio everyone (O(n)).</li>
                             <li>Add vehicle in middle? Easy! Just tell the guy behind to follow the new guy.</li>
                         </ul>
                     </div>
                 </div>
                 <LLvsArray />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mt-4 md:mt-6">
                     <SketchCard title="Pros ✅" className="bg-green-50">
-                        <ul className="space-y-2">
+                        <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm">
                             <li>📈 <strong>Dynamic Size:</strong> Grow as needed. No full booking required.</li>
                             <li>✂️ <strong>Easy Insert/Delete:</strong> No shifting! Just pointer updates.</li>
                             <li>⚡ <strong>O(1) Head Operations:</strong> Insert/delete at head is instant.</li>
@@ -527,7 +527,7 @@ Pointer manipulation is error-prone. One wrong assignment breaks the chain.
                         </ul>
                     </SketchCard>
                     <SketchCard title="Cons ❌" className="bg-red-50">
-                        <ul className="space-y-2">
+                        <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm">
                             <li>🐌 <strong>Slow Access:</strong> No Random Access. Must traverse.</li>
                             <li>⚖️ <strong>Memory Tax:</strong> Pointers take space (2-3x overhead for small data).</li>
                             <li>❄️ <strong>Cache Misses:</strong> Scattered memory = slower CPU access.</li>
@@ -637,31 +637,31 @@ if (head != NULL) {
             confusion: "NULL doesn't mean 'empty data' — it means 'no node exists'. You cannot access data of a non-existent node. Also, don't confuse 'finding length' with 'accessing by index'. Both require traversal and are O(n). Arrays store length separately, linked lists don't."
         },
         content: (
-            <div className="space-y-6">
-                <h3 className="text-xl font-bold text-red-600 mb-4">Don't Get Lost! Common Traps</h3>
-                <div className="bg-red-50 border-2 border-red-300 p-4 rounded transform rotate-1">
-                    <span className="text-2xl mr-2">❌</span>
-                    <span className="font-bold">Trap:</span> Thinking Access is O(1).
-                    <br /><span className="text-green-700 font-bold ml-8">✔ Truth:</span> You cannot jump to node 5. You must go 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 5.
+            <div className="space-y-4 md:space-y-6">
+                <h3 className="text-base md:text-xl font-bold text-red-600 mb-3 md:mb-4">Don't Get Lost! Common Traps</h3>
+                <div className="bg-red-50 border-2 border-red-300 p-3 md:p-4 rounded transform rotate-1">
+                    <span className="text-xl md:text-2xl mr-2">❌</span>
+                    <span className="font-bold text-xs md:text-sm">Trap:</span> Thinking Access is O(1).
+                    <br className="hidden sm:block" /><span className="text-green-700 font-bold ml-4 md:ml-8 text-xs md:text-sm block sm:inline">✔ Truth:</span> You cannot jump to node 5. You must go 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 5.
                 </div>
-                <div className="bg-red-50 border-2 border-red-300 p-4 rounded transform -rotate-1">
-                    <span className="text-2xl mr-2">❌</span>
-                    <span className="font-bold">Trap:</span> The Null Pointer Crash.
-                    <br /><span className="text-green-700 font-bold ml-8">✔ Truth:</span> Always check if <span className="font-mono">curr == NULL</span>. Accessing data of NULL is a crash!
+                <div className="bg-red-50 border-2 border-red-300 p-3 md:p-4 rounded transform -rotate-1">
+                    <span className="text-xl md:text-2xl mr-2">❌</span>
+                    <span className="font-bold text-xs md:text-sm">Trap:</span> The Null Pointer Crash.
+                    <br className="hidden sm:block" /><span className="text-green-700 font-bold ml-4 md:ml-8 text-xs md:text-sm block sm:inline">✔ Truth:</span> Always check if <span className="font-mono">curr == NULL</span>. Accessing data of NULL is a crash!
                 </div>
-                <div className="bg-red-50 border-2 border-red-300 p-4 rounded transform rotate-1 mt-4">
-                    <span className="text-2xl mr-2">❌</span>
-                    <span className="font-bold">Trap:</span> Memory Leaks.
-                    <br /><span className="text-green-700 font-bold ml-8">✔ Truth:</span> Every <code className="bg-red-100 px-1 rounded font-mono text-sm">malloc</code> needs a <code className="bg-red-100 px-1 rounded font-mono text-sm">free</code>. Forgetting to free deleted nodes causes memory leaks.
+                <div className="bg-red-50 border-2 border-red-300 p-3 md:p-4 rounded transform rotate-1 mt-3 md:mt-4">
+                    <span className="text-xl md:text-2xl mr-2">❌</span>
+                    <span className="font-bold text-xs md:text-sm">Trap:</span> Memory Leaks.
+                    <br className="hidden sm:block" /><span className="text-green-700 font-bold ml-4 md:ml-8 text-xs md:text-sm block sm:inline">✔ Truth:</span> Every <code className="bg-red-100 px-1 rounded font-mono text-[10px] md:text-sm">malloc</code> needs a <code className="bg-red-100 px-1 rounded font-mono text-[10px] md:text-sm">free</code>. Forgetting to free deleted nodes causes memory leaks.
                 </div>
-                <div className="border-t-4 border-gray-300 pt-6 mt-6">
+                <div className="border-t-4 border-gray-300 pt-4 md:pt-6 mt-4 md:mt-6">
                     <SketchCard title="The Linked List Quick Reference" className="bg-yellow-50">
-                        <ul className="space-y-2 font-bold text-lg">
-                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> No contiguous memory (Islands).</li>
-                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> Access = O(n) (Scavenger Hunt).</li>
-                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> Insert/Delete at Head = O(1).</li>
-                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> Space = O(n) + Pointers.</li>
-                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> Last node points to NULL (except circular).</li>
+                        <ul className="space-y-1.5 md:space-y-2 font-bold text-sm md:text-lg">
+                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 shrink-0" size={16} /> <span className="text-xs md:text-base">No contiguous memory (Islands).</span></li>
+                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 shrink-0" size={16} /> <span className="text-xs md:text-base">Access = O(n) (Scavenger Hunt).</span></li>
+                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 shrink-0" size={16} /> <span className="text-xs md:text-base">Insert/Delete at Head = O(1).</span></li>
+                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 shrink-0" size={16} /> <span className="text-xs md:text-base">Space = O(n) + Pointers.</span></li>
+                            <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 shrink-0" size={16} /> <span className="text-xs md:text-base">Last node points to NULL (except circular).</span></li>
                         </ul>
                     </SketchCard>
                 </div>

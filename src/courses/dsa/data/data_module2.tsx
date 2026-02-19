@@ -53,7 +53,7 @@ That's why accessing \`arr[1000]\` takes the same time as \`arr[0]\` — it's ju
             confusion: "Access by INDEX is O(1). But SEARCHING for a value (e.g., 'find where 42 is') is O(n) because you might have to check every element."
         },
         content: (
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-6">
                 <SketchCard title="Visual: How Arrays Live in Memory">
                     <ArrayMemoryView />
                 </SketchCard>
@@ -62,7 +62,7 @@ That's why accessing \`arr[1000]\` takes the same time as \`arr[0]\` — it's ju
                 </SketchCard>
                 <SketchCard title="Indexing — The Apartment Building">
                     <motion.div
-                        className="flex justify-center items-center gap-2 p-4 bg-gray-50 rounded-lg flex-wrap"
+                        className="flex justify-center items-center gap-1.5 md:gap-2 p-3 md:p-4 bg-gray-50 rounded-lg flex-wrap"
                         variants={stagger}
                         initial="hidden"
                         animate="visible"
@@ -75,14 +75,14 @@ That's why accessing \`arr[1000]\` takes the same time as \`arr[0]\` — it's ju
                                 whileHover={{ scale: 1.06, y: -2 }}
                                 className="flex flex-col items-center cursor-default"
                             >
-                                <div className="w-12 h-12 border-2 border-black flex items-center justify-center font-bold bg-white shadow-md">
+                                <div className="w-10 h-10 md:w-12 md:h-12 border-2 border-black flex items-center justify-center font-bold bg-white shadow-md text-sm md:text-base">
                                     {v}
                                 </div>
-                                <div className="text-red-500 font-bold font-code mt-1 text-xs">index {i}</div>
+                                <div className="text-red-500 font-bold font-code mt-0.5 md:mt-1 text-[10px] md:text-xs">index {i}</div>
                             </motion.div>
                         ))}
                     </motion.div>
-                    <p className="text-center text-sm mt-2">To get the 1st item → arr[0]. To get the 4th item → arr[3]. Zero-based!</p>
+                    <p className="text-center text-xs md:text-sm mt-2 px-2">To get the 1st item → arr[0]. To get the 4th item → arr[3]. Zero-based!</p>
                 </SketchCard>
                 <CodeSnippet
                     title="Array Declaration & Access"
@@ -141,10 +141,10 @@ Same story. Remove index 2? Everything after it must shift left to fill the gap.
             confusion: "Insert at beginning = shift all n elements = O(n). Insert at end = no shift = O(1). Big difference!"
         },
         content: (
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-6">
                 <SketchCard title="Try It: Insert & Delete">
                     <ArrayOperationsVisualizer />
-                    <p className="text-sm text-center mt-4 text-gray-600">Click Insert at index 1 or 2 and watch the elements shift.</p>
+                    <p className="text-xs md:text-sm text-center mt-3 md:mt-4 text-gray-600 px-2">Click Insert at index 1 or 2 and watch the elements shift.</p>
                 </SketchCard>
                 <CodeSnippet
                     title="Insert at Position — The Scoot Logic"
@@ -157,20 +157,20 @@ arr[pos] = x;  // finally place x
 // Time: O(n) — up to n elements shift`}
                 />
                 <SketchCard title="Time Complexity Report Card">
-                    <div className="overflow-x-auto">
-                        <table className="w-full border-2 border-black text-center bg-white rounded-lg text-sm">
+                    <div className="overflow-x-auto -mx-2 md:mx-0">
+                        <table className="w-full border-2 border-black text-center bg-white rounded-lg text-xs md:text-sm">
                             <thead>
                                 <tr className="bg-black text-white">
-                                    <th className="p-2">Action</th>
-                                    <th className="p-2">Speed</th>
-                                    <th className="p-2">Analogy</th>
+                                    <th className="p-1.5 md:p-2 text-[10px] md:text-sm">Action</th>
+                                    <th className="p-1.5 md:p-2 text-[10px] md:text-sm">Speed</th>
+                                    <th className="p-1.5 md:p-2 text-[10px] md:text-sm">Analogy</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr className="border-b"><td className="p-2 font-bold">Access</td><td className="text-green-600 font-bold">O(1)</td><td className="p-2 text-xs">Teleport to address</td></tr>
-                                <tr className="border-b"><td className="p-2 font-bold">Search</td><td className="text-yellow-600 font-bold">O(n)</td><td className="p-2 text-xs">Knock every door</td></tr>
-                                <tr className="border-b"><td className="p-2 font-bold">Insert (middle)</td><td className="text-red-600 font-bold">O(n)</td><td className="p-2 text-xs">Cinema seat scoot</td></tr>
-                                <tr><td className="p-2 font-bold">Delete (middle)</td><td className="text-red-600 font-bold">O(n)</td><td className="p-2 text-xs">Fill the gap</td></tr>
+                                <tr className="border-b"><td className="p-1.5 md:p-2 font-bold text-xs md:text-sm">Access</td><td className="text-green-600 font-bold text-xs md:text-sm">O(1)</td><td className="p-1.5 md:p-2 text-[9px] md:text-xs">Teleport to address</td></tr>
+                                <tr className="border-b"><td className="p-1.5 md:p-2 font-bold text-xs md:text-sm">Search</td><td className="text-yellow-600 font-bold text-xs md:text-sm">O(n)</td><td className="p-1.5 md:p-2 text-[9px] md:text-xs">Knock every door</td></tr>
+                                <tr className="border-b"><td className="p-1.5 md:p-2 font-bold text-xs md:text-sm">Insert (middle)</td><td className="text-red-600 font-bold text-xs md:text-sm">O(n)</td><td className="p-1.5 md:p-2 text-[9px] md:text-xs">Cinema seat scoot</td></tr>
+                                <tr><td className="p-1.5 md:p-2 font-bold text-xs md:text-sm">Delete (middle)</td><td className="text-red-600 font-bold text-xs md:text-sm">O(n)</td><td className="p-1.5 md:p-2 text-[9px] md:text-xs">Fill the gap</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -215,10 +215,10 @@ In many languages, a 2D array is literally an array where each element is anothe
             confusion: "1D is a line. 2D is a grid. A table or spreadsheet has both dimensions."
         },
         content: (
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-6">
                 <SketchCard title="1D Array — The Line">
                     <motion.div
-                        className="flex justify-center gap-1 p-4"
+                        className="flex justify-center gap-0.5 md:gap-1 p-3 md:p-4 flex-wrap"
                         variants={stagger}
                         initial="hidden"
                         animate="visible"
@@ -229,17 +229,17 @@ In many languages, a 2D array is literally an array where each element is anothe
                                 variants={itemAnim}
                                 transition={{ type: "spring", stiffness: 400, damping: 24 }}
                                 whileHover={{ scale: 1.08, backgroundColor: '#93c5fd' }}
-                                className="w-10 h-10 border-2 border-black flex items-center justify-center bg-blue-100 font-bold cursor-default"
+                                className="w-9 h-9 md:w-10 md:h-10 border-2 border-black flex items-center justify-center bg-blue-100 font-bold cursor-default text-sm md:text-base"
                             >
                                 {x}
                             </motion.div>
                         ))}
                     </motion.div>
-                    <p className="text-center text-sm">One index: arr[i]</p>
+                    <p className="text-center text-xs md:text-sm px-2">One index: arr[i]</p>
                 </SketchCard>
                 <SketchCard title="2D Array — The Grid">
                     <MatrixVisualizer />
-                    <p className="text-center text-sm mt-2">Two indices: arr[row][col] — like Excel!</p>
+                    <p className="text-center text-xs md:text-sm mt-2 px-2">Two indices: arr[row][col] — like Excel!</p>
                 </SketchCard>
                 <CodeSnippet
                     title="2D Array Access"
@@ -297,22 +297,22 @@ So a single append is usually O(1), but occasionally O(n) when a resize happens.
             confusion: "It does NOT stretch the same memory. It creates new memory and copies. That's why resize is O(n)."
         },
         content: (
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-6">
                 <SketchCard title="Static vs Dynamic">
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="border-2 border-red-300 p-4 rounded text-center bg-red-50">
-                            <h4 className="font-bold text-red-700">Static (C/C++)</h4>
-                            <p className="text-sm mt-2">Fixed size. Fast. Rigid. "Sorry, we're full."</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                        <div className="border-2 border-red-300 p-3 md:p-4 rounded text-center bg-red-50">
+                            <h4 className="font-bold text-red-700 text-sm md:text-base">Static (C/C++)</h4>
+                            <p className="text-xs md:text-sm mt-1.5 md:mt-2">Fixed size. Fast. Rigid. "Sorry, we're full."</p>
                         </div>
-                        <div className="border-2 border-green-300 p-4 rounded text-center bg-green-50">
-                            <h4 className="font-bold text-green-700">Dynamic (List, ArrayList)</h4>
-                            <p className="text-sm mt-2">Auto-resizes when full. "Hold on, getting a bigger box."</p>
+                        <div className="border-2 border-green-300 p-3 md:p-4 rounded text-center bg-green-50">
+                            <h4 className="font-bold text-green-700 text-sm md:text-base">Dynamic (List, ArrayList)</h4>
+                            <p className="text-xs md:text-sm mt-1.5 md:mt-2">Auto-resizes when full. "Hold on, getting a bigger box."</p>
                         </div>
                     </div>
                 </SketchCard>
                 <SketchCard title="Watch Dynamic Resize">
                     <StaticVsDynamic />
-                    <p className="text-sm mt-2 text-center text-gray-600">Fill the array — when it hits the limit, it copies and grows.</p>
+                    <p className="text-xs md:text-sm mt-2 text-center text-gray-600 px-2">Fill the array — when it hits the limit, it copies and grows.</p>
                 </SketchCard>
                 <CodeSnippet
                     title="Dynamic Array in Action"
@@ -375,29 +375,29 @@ my_list.append(2)  # O(1)
             confusion: "Array wins for access and when you know the index. Linked list wins for dynamic insert/delete."
         },
         content: (
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-6">
                 <SketchCard title="The 3 Things to Remember" className="bg-yellow-50">
-                    <ul className="space-y-3 font-bold text-lg">
+                    <ul className="space-y-2 md:space-y-3 font-bold text-base md:text-lg px-2">
                         <li>Access by index is O(1) — instant.</li>
                         <li>Insert/delete in middle is O(n) — shifting.</li>
                         <li>Indexing starts at 0.</li>
                     </ul>
                 </SketchCard>
                 <SketchCard title="Pros & Cons">
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-green-50 p-4 rounded border border-green-200">
-                            <div className="flex items-center gap-2 mb-2">
-                                <CheckCircle2 size={16} className="text-green-600 shrink-0" />
-                                <p className="font-bold text-green-800">Pros</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                        <div className="bg-green-50 p-3 md:p-4 rounded border border-green-200">
+                            <div className="flex items-center gap-2 mb-1.5 md:mb-2">
+                                <CheckCircle2 size={14} className="md:w-4 md:h-4 text-green-600 shrink-0" />
+                                <p className="font-bold text-green-800 text-sm md:text-base">Pros</p>
                             </div>
-                            <p className="text-sm">O(1) access, cache-friendly, simple</p>
+                            <p className="text-xs md:text-sm">O(1) access, cache-friendly, simple</p>
                         </div>
-                        <div className="bg-red-50 p-4 rounded border border-red-200">
-                            <div className="flex items-center gap-2 mb-2">
-                                <XCircle size={16} className="text-red-600 shrink-0" />
-                                <p className="font-bold text-red-800">Cons</p>
+                        <div className="bg-red-50 p-3 md:p-4 rounded border border-red-200">
+                            <div className="flex items-center gap-2 mb-1.5 md:mb-2">
+                                <XCircle size={14} className="md:w-4 md:h-4 text-red-600 shrink-0" />
+                                <p className="font-bold text-red-800 text-sm md:text-base">Cons</p>
                             </div>
-                            <p className="text-sm">Fixed/resize cost, slow middle insert/delete</p>
+                            <p className="text-xs md:text-sm">Fixed/resize cost, slow middle insert/delete</p>
                         </div>
                     </div>
                 </SketchCard>

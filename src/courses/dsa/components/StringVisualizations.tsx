@@ -10,13 +10,13 @@ const MemoryBox: React.FC<{ char: string, index: number, isNull: boolean, isHigh
         transition={{ type: "spring", stiffness: 400, damping: 17 }}
     >
         <motion.span 
-            className="text-xs text-gray-400 font-mono mb-1"
+            className="text-[10px] sm:text-xs text-gray-400 font-mono mb-0.5 sm:mb-1"
             animate={{ opacity: isHighlighted ? 1 : 0.6 }}
         >
             {1000 + index}
         </motion.span>
         <motion.div 
-            className={`w-12 h-12 border-2 border-black flex items-center justify-center font-bold text-xl shadow-sketch rounded-sm
+            className={`w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 border-2 border-black flex items-center justify-center font-bold text-sm sm:text-lg md:text-xl shadow-sketch rounded-sm
                 ${isNull ? 'bg-red-100 text-red-600 border-dashed' : 'bg-white'}
             `}
             animate={{
@@ -30,14 +30,14 @@ const MemoryBox: React.FC<{ char: string, index: number, isNull: boolean, isHigh
             {char}
             {isNull && (
                 <motion.span
-                    className="absolute -top-2 -right-2 w-3 h-3 bg-red-500 rounded-full"
+                    className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full"
                     animate={{ scale: [1, 1.3, 1] }}
                     transition={{ duration: 1.5, repeat: Infinity }}
                 />
             )}
         </motion.div>
         <motion.span 
-            className="text-xs font-bold font-mono mt-1 text-blue-600"
+            className="text-[10px] sm:text-xs font-bold font-mono mt-0.5 sm:mt-1 text-blue-600"
             animate={{ opacity: isHighlighted ? 1 : 0.7 }}
         >
             {index}
@@ -52,8 +52,8 @@ export const StringMemoryView: React.FC = () => {
     const [clickedIndex, setClickedIndex] = useState<number | null>(null);
 
     return (
-        <div className="flex flex-col items-center gap-6">
-            <div className="flex items-end gap-1 overflow-x-auto p-4 max-w-full relative">
+        <div className="flex flex-col items-center gap-4 sm:gap-6 w-full px-2 sm:px-0">
+            <div className="flex items-end gap-0.5 sm:gap-1 overflow-x-auto p-2 sm:p-4 max-w-full relative w-full justify-center">
                 {str.split('').map((char, i) => (
                     <div 
                         key={i} 
@@ -74,10 +74,10 @@ export const StringMemoryView: React.FC = () => {
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: -8, scale: 0.8 }}
                                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                                className="absolute -top-10 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-3 py-1.5 rounded shadow-lg whitespace-nowrap z-10 pointer-events-none"
+                                className="absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 bg-black text-white text-[10px] sm:text-xs px-2 sm:px-3 py-1 sm:py-1.5 rounded shadow-lg whitespace-nowrap z-10 pointer-events-none"
                             >
                                 <div className="font-bold">Index: {i}</div>
-                                <div className="text-[10px] opacity-80">Address: {1000 + i}</div>
+                                <div className="text-[9px] sm:text-[10px] opacity-80">Address: {1000 + i}</div>
                             </motion.div>
                         )}
                     </div>
@@ -101,16 +101,16 @@ export const StringMemoryView: React.FC = () => {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -8, scale: 0.8 }}
                             transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                            className="absolute -top-10 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs px-3 py-1.5 rounded shadow-lg whitespace-nowrap z-10 pointer-events-none"
+                            className="absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 bg-red-600 text-white text-[10px] sm:text-xs px-2 sm:px-3 py-1 sm:py-1.5 rounded shadow-lg whitespace-nowrap z-10 pointer-events-none"
                         >
                             <div className="font-bold">End Marker (\0)</div>
-                            <div className="text-[10px] opacity-80">Stops reading here!</div>
+                            <div className="text-[9px] sm:text-[10px] opacity-80">Stops reading here!</div>
                         </motion.div>
                     )}
                 </div>
             </div>
             <motion.p 
-                className="text-sm bg-yellow-50 p-2 border border-black transform rotate-1 rounded font-hand shadow-sm"
+                className="text-xs sm:text-sm bg-yellow-50 p-2 sm:p-3 border border-black transform rotate-1 rounded font-hand shadow-sm mx-2 sm:mx-0 text-center"
                 animate={{ rotate: [1, -1, 1] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             >
@@ -138,20 +138,20 @@ export const StringVsCharArray: React.FC = () => {
     };
     
     return (
-        <div className="flex flex-col items-center gap-6 w-full">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+        <div className="flex flex-col items-center gap-4 sm:gap-6 w-full px-2 sm:px-0">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 w-full">
                 <motion.div 
                     className="flex flex-col items-center"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
                 >
-                    <h4 className="font-bold mb-2 font-hand">Character Array</h4>
-                    <div className="flex gap-1">
+                    <h4 className="font-bold mb-2 sm:mb-3 font-hand text-sm sm:text-base">Character Array</h4>
+                    <div className="flex gap-0.5 sm:gap-1 justify-center">
                         {['A', 'B', 'C'].map((char, i) => (
                             <motion.div 
                                 key={i}
-                                className="w-10 h-10 border-2 border-black flex items-center justify-center bg-gray-50"
+                                className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center bg-gray-50 text-sm sm:text-base"
                                 whileHover={{ scale: 1.1, y: -2 }}
                                 transition={{ type: "spring", stiffness: 400, damping: 17 }}
                             >
@@ -176,7 +176,7 @@ export const StringVsCharArray: React.FC = () => {
                                         stiffness: 300,
                                         damping: 20
                                     }}
-                                    className="w-10 h-10 border-2 border-red-500 flex items-center justify-center bg-red-100 text-red-600 font-bold"
+                                    className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-red-500 flex items-center justify-center bg-red-100 text-red-600 font-bold text-sm sm:text-base"
                                 >
                                     {garbage}
                                 </motion.div>
@@ -184,7 +184,7 @@ export const StringVsCharArray: React.FC = () => {
                         </AnimatePresence>
                     </div>
                     <motion.p 
-                        className="text-xs text-red-500 mt-2 font-bold font-hand"
+                        className="text-[10px] sm:text-xs text-red-500 mt-2 font-bold font-hand text-center px-2"
                         animate={{ opacity: showGarbage ? [1, 0.7, 1] : 1 }}
                         transition={{ duration: 1.5, repeat: showGarbage ? Infinity : 0 }}
                     >
@@ -198,12 +198,12 @@ export const StringVsCharArray: React.FC = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
                 >
-                    <h4 className="font-bold mb-2 font-hand">String</h4>
-                    <div className="flex gap-1">
+                    <h4 className="font-bold mb-2 sm:mb-3 font-hand text-sm sm:text-base">String</h4>
+                    <div className="flex gap-0.5 sm:gap-1 justify-center">
                         {['A', 'B', 'C'].map((char, i) => (
                             <motion.div 
                                 key={i}
-                                className="w-10 h-10 border-2 border-black flex items-center justify-center bg-white"
+                                className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center bg-white text-sm sm:text-base"
                                 whileHover={{ scale: 1.1, y: -2 }}
                                 transition={{ type: "spring", stiffness: 400, damping: 17 }}
                             >
@@ -211,7 +211,7 @@ export const StringVsCharArray: React.FC = () => {
                             </motion.div>
                         ))}
                         <motion.div 
-                            className="w-10 h-10 border-2 border-black bg-red-100 text-red-600 flex items-center justify-center font-mono font-bold"
+                            className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black bg-red-100 text-red-600 flex items-center justify-center font-mono font-bold text-xs sm:text-sm"
                             animate={{ 
                                 scale: [1, 1.1, 1],
                                 boxShadow: ['0 0 0 rgba(239,68,68,0)', '0 0 10px rgba(239,68,68,0.5)', '0 0 0 rgba(239,68,68,0)']
@@ -222,7 +222,7 @@ export const StringVsCharArray: React.FC = () => {
                             \0
                         </motion.div>
                     </div>
-                    <p className="text-xs text-green-600 mt-2 font-bold font-hand">Stops exactly here (\0).</p>
+                    <p className="text-[10px] sm:text-xs text-green-600 mt-2 font-bold font-hand text-center px-2">Stops exactly here (\0).</p>
                 </motion.div>
             </div>
             <SketchButton onClick={toggleGarbage}>
@@ -232,17 +232,17 @@ export const StringVsCharArray: React.FC = () => {
                 <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="flex flex-col items-center gap-2"
+                    className="flex flex-col items-center gap-2 w-full px-2"
                 >
                     <motion.p 
-                        className="text-xs text-red-600 font-hand text-center max-w-md font-bold"
+                        className="text-[10px] sm:text-xs text-red-600 font-hand text-center max-w-md font-bold px-2"
                         animate={{ scale: [1, 1.02, 1] }}
                         transition={{ duration: 2, repeat: Infinity }}
                     >
                         ⚠️ Without \0, printing continues past the data and shows garbage memory!
                     </motion.p>
                     <motion.div
-                        className="w-full h-1 bg-red-200 rounded-full overflow-hidden"
+                        className="w-full max-w-md h-1 bg-red-200 rounded-full overflow-hidden"
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
                         transition={{ duration: 0.5 }}
@@ -416,8 +416,8 @@ export const StringOperations: React.FC = () => {
     const { text1, text2: displayText2 } = getDisplayText();
 
     return (
-        <div className="flex flex-col items-center gap-6 w-full">
-            <div className="flex flex-wrap gap-2 mb-4 justify-center">
+        <div className="flex flex-col items-center gap-4 sm:gap-6 w-full px-2 sm:px-0">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 sm:mb-4 justify-center px-2">
                 <SketchButton onClick={() => { setMode('LENGTH'); setText("HELLO"); }} variant={mode === 'LENGTH' ? 'primary' : 'neutral'}>Length</SketchButton>
                 <SketchButton onClick={() => { setMode('PALINDROME'); setText("RACECAR"); }} variant={mode === 'PALINDROME' ? 'primary' : 'neutral'}>Palindrome</SketchButton>
                 <SketchButton onClick={() => { setMode('CONCATENATE'); setText("HELLO"); setText2("WORLD"); }} variant={mode === 'CONCATENATE' ? 'primary' : 'neutral'}>Concat</SketchButton>
@@ -425,9 +425,9 @@ export const StringOperations: React.FC = () => {
                 <SketchButton onClick={() => { setMode('COPY'); setText("HELLO"); }} variant={mode === 'COPY' ? 'primary' : 'neutral'}>Copy</SketchButton>
             </div>
 
-            <div className="flex flex-col items-center gap-4 w-full">
+            <div className="flex flex-col items-center gap-3 sm:gap-4 w-full">
                 {/* First string */}
-                <div className="text-xl font-bold font-mono tracking-widest bg-white px-8 py-4 border-2 border-black rounded shadow-sketch flex gap-2 relative">
+                <div className="text-base sm:text-lg md:text-xl font-bold font-mono tracking-wider sm:tracking-widest bg-white px-3 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 border-2 border-black rounded shadow-sketch flex gap-1 sm:gap-2 relative overflow-x-auto w-full max-w-full justify-center">
                     {text1.split('').map((char, i) => (
                         <motion.div 
                             key={i} 
@@ -442,7 +442,7 @@ export const StringOperations: React.FC = () => {
                                     zIndex: (i === activeIndex || i === secondIndex) ? 10 : 1
                                 }}
                                 transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                                className="w-10 h-10 flex items-center justify-center border-2 border-gray-400 rounded font-bold"
+                                className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 flex items-center justify-center border-2 border-gray-400 rounded font-bold text-sm sm:text-base"
                             >
                                 {char}
                             </motion.div>
@@ -452,17 +452,17 @@ export const StringOperations: React.FC = () => {
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -10 }}
-                                    className="absolute -top-10 left-1/2 -translate-x-1/2 text-blue-500 font-bold z-20"
+                                    className="absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 text-blue-500 font-bold z-20"
                                     transition={{ type: "spring", stiffness: 400, damping: 25 }}
                                 >
-                                    <ArrowDown size={28} />
-                                    <span className="text-xs block text-center mt-1 bg-blue-500 text-white px-1 rounded">i</span>
+                                    <ArrowDown size={20} className="sm:w-7 sm:h-7" />
+                                    <span className="text-[10px] sm:text-xs block text-center mt-0.5 sm:mt-1 bg-blue-500 text-white px-1 rounded">i</span>
                                 </motion.div>
                             )}
                         </motion.div>
                     ))}
                     <motion.div 
-                        className="w-10 h-10 flex items-center justify-center border-2 border-dashed border-red-400 text-red-400 rounded font-bold"
+                        className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 flex items-center justify-center border-2 border-dashed border-red-400 text-red-400 rounded font-bold text-xs sm:text-sm"
                         animate={{ 
                             scale: activeIndex === text1.length ? 1.2 : 1,
                             backgroundColor: activeIndex === text1.length ? '#fee2e2' : 'transparent',
@@ -477,7 +477,7 @@ export const StringOperations: React.FC = () => {
                 {/* Second string (for compare/concat) */}
                 {displayText2 && (
                     <motion.div 
-                        className="text-xl font-bold font-mono tracking-widest bg-white px-8 py-4 border-2 border-black rounded shadow-sketch flex gap-2 relative"
+                        className="text-base sm:text-lg md:text-xl font-bold font-mono tracking-wider sm:tracking-widest bg-white px-3 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 border-2 border-black rounded shadow-sketch flex gap-1 sm:gap-2 relative overflow-x-auto w-full max-w-full justify-center"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4 }}
@@ -496,7 +496,7 @@ export const StringOperations: React.FC = () => {
                                         zIndex: i === secondIndex ? 10 : 1
                                     }}
                                     transition={{ type: "spring", stiffness: 400, damping: 22 }}
-                                    className="w-10 h-10 flex items-center justify-center border-2 border-gray-400 rounded font-bold"
+                                    className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 flex items-center justify-center border-2 border-gray-400 rounded font-bold text-sm sm:text-base"
                                 >
                                     {char}
                                 </motion.div>
@@ -506,16 +506,16 @@ export const StringOperations: React.FC = () => {
                                         initial={{ opacity: 0, y: -10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, y: -10 }}
-                                        className="absolute -top-10 left-1/2 -translate-x-1/2 text-green-500 font-bold z-20"
+                                        className="absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 text-green-500 font-bold z-20"
                                         transition={{ type: "spring", stiffness: 400, damping: 25 }}
                                     >
-                                        <ArrowDown size={28} />
-                                        <span className="text-xs block text-center mt-1 bg-green-500 text-white px-1 rounded">j</span>
+                                        <ArrowDown size={20} className="sm:w-7 sm:h-7" />
+                                        <span className="text-[10px] sm:text-xs block text-center mt-0.5 sm:mt-1 bg-green-500 text-white px-1 rounded">j</span>
                                     </motion.div>
                                 )}
                             </motion.div>
                         ))}
-                        <div className="w-10 h-10 flex items-center justify-center border-2 border-dashed border-red-400 text-red-400 rounded font-bold">
+                        <div className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 flex items-center justify-center border-2 border-dashed border-red-400 text-red-400 rounded font-bold text-xs sm:text-sm">
                             \0
                         </div>
                     </motion.div>
@@ -527,10 +527,10 @@ export const StringOperations: React.FC = () => {
                         initial={{ opacity: 0, y: 20, scale: 0.9 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                        className="text-xl font-bold font-mono tracking-widest bg-green-50 px-8 py-4 border-2 border-green-500 rounded shadow-sketch flex gap-2 relative"
+                        className="text-base sm:text-lg md:text-xl font-bold font-mono tracking-wider sm:tracking-widest bg-green-50 px-3 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 border-2 border-green-500 rounded shadow-sketch flex gap-1 sm:gap-2 relative overflow-x-auto w-full max-w-full justify-center"
                     >
                         <motion.div
-                            className="absolute -top-3 left-4 bg-green-500 text-white text-xs px-2 py-0.5 rounded font-bold"
+                            className="absolute -top-2 sm:-top-3 left-2 sm:left-4 bg-green-500 text-white text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded font-bold"
                             initial={{ opacity: 0, scale: 0 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ delay: 0.2 }}
@@ -540,7 +540,7 @@ export const StringOperations: React.FC = () => {
                         {result.split('').map((char, i) => (
                             <motion.div 
                                 key={i} 
-                                className="w-10 h-10 flex items-center justify-center border-2 border-gray-400 rounded bg-white font-bold"
+                                className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 flex items-center justify-center border-2 border-gray-400 rounded bg-white font-bold text-sm sm:text-base"
                                 initial={{ opacity: 0, scale: 0, y: -10 }}
                                 animate={{ opacity: 1, scale: 1, y: 0 }}
                                 transition={{ 
@@ -558,7 +558,7 @@ export const StringOperations: React.FC = () => {
             </div>
 
             <motion.p 
-                className="h-8 font-bold text-blue-600 font-hand text-lg text-center min-h-[2rem]"
+                className="h-6 sm:h-8 font-bold text-blue-600 font-hand text-sm sm:text-base md:text-lg text-center min-h-[1.5rem] sm:min-h-[2rem] px-2"
                 key={message}
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -634,8 +634,8 @@ export const StringReverse: React.FC = () => {
     };
 
     return (
-        <div className="flex flex-col items-center gap-6 w-full">
-            <div className="text-xl font-bold font-mono tracking-widest bg-white px-8 py-4 border-2 border-black rounded shadow-sketch flex gap-2 relative">
+        <div className="flex flex-col items-center gap-4 sm:gap-6 w-full px-2 sm:px-0">
+            <div className="text-base sm:text-lg md:text-xl font-bold font-mono tracking-wider sm:tracking-widest bg-white px-3 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 border-2 border-black rounded shadow-sketch flex gap-1 sm:gap-2 relative overflow-x-auto w-full max-w-full justify-center">
                 {(chars.length > 0 ? chars : text.split('')).map((char, i) => {
                     const isLeft = i === left;
                     const isRight = i === right;
@@ -662,7 +662,7 @@ export const StringReverse: React.FC = () => {
                                     scale: { type: "spring", stiffness: 400, damping: 20 },
                                     y: { type: "spring", stiffness: 300, damping: 20 }
                                 }}
-                                className="w-10 h-10 flex items-center justify-center border-2 border-gray-400 rounded font-bold"
+                                className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 flex items-center justify-center border-2 border-gray-400 rounded font-bold text-sm sm:text-base"
                             >
                                 {char}
                             </motion.div>
@@ -672,11 +672,11 @@ export const StringReverse: React.FC = () => {
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -10 }}
-                                    className="absolute -top-10 left-1/2 -translate-x-1/2 text-blue-500 font-bold z-20"
+                                    className="absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 text-blue-500 font-bold z-20"
                                     transition={{ type: "spring", stiffness: 400, damping: 25 }}
                                 >
-                                    <ArrowDown size={28} />
-                                    <span className="text-xs block text-center mt-1 bg-blue-500 text-white px-1 rounded">L</span>
+                                    <ArrowDown size={20} className="sm:w-7 sm:h-7" />
+                                    <span className="text-[10px] sm:text-xs block text-center mt-0.5 sm:mt-1 bg-blue-500 text-white px-1 rounded">L</span>
                                 </motion.div>
                             )}
                             {isRight && (
@@ -685,11 +685,11 @@ export const StringReverse: React.FC = () => {
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -10 }}
-                                    className="absolute -top-10 left-1/2 -translate-x-1/2 text-green-500 font-bold z-20"
+                                    className="absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 text-green-500 font-bold z-20"
                                     transition={{ type: "spring", stiffness: 400, damping: 25 }}
                                 >
-                                    <ArrowDown size={28} />
-                                    <span className="text-xs block text-center mt-1 bg-green-500 text-white px-1 rounded">R</span>
+                                    <ArrowDown size={20} className="sm:w-7 sm:h-7" />
+                                    <span className="text-[10px] sm:text-xs block text-center mt-0.5 sm:mt-1 bg-green-500 text-white px-1 rounded">R</span>
                                 </motion.div>
                             )}
                             {/* Connection line between swapping elements */}
@@ -720,7 +720,7 @@ export const StringReverse: React.FC = () => {
             </div>
 
             <motion.p 
-                className="h-8 font-bold text-blue-600 font-hand text-lg text-center min-h-[2rem]"
+                className="h-6 sm:h-8 font-bold text-blue-600 font-hand text-sm sm:text-base md:text-lg text-center min-h-[1.5rem] sm:min-h-[2rem] px-2"
                 key={message}
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -813,15 +813,15 @@ export const AnagramChecker: React.FC = () => {
     };
 
     return (
-        <div className="flex flex-col items-center gap-6 w-full">
-            <div className="flex flex-col md:flex-row gap-4 w-full">
+        <div className="flex flex-col items-center gap-4 sm:gap-6 w-full px-2 sm:px-0">
+            <div className="flex flex-col md:flex-row gap-3 sm:gap-4 w-full">
                 <div className="flex-1">
-                    <p className="text-sm font-bold mb-2 text-center">String 1: "{str1}"</p>
-                    <div className="flex flex-wrap gap-2 justify-center">
+                    <p className="text-xs sm:text-sm font-bold mb-2 text-center">String 1: "{str1}"</p>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center">
                         {str1.split('').map((char, i) => (
                             <motion.div 
                                 key={i} 
-                                className="w-10 h-10 border-2 border-black flex items-center justify-center bg-white font-bold"
+                                className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 border-2 border-black flex items-center justify-center bg-white font-bold text-sm sm:text-base"
                                 animate={{
                                     scale: activeChar1 === i ? 1.3 : 1,
                                     backgroundColor: activeChar1 === i ? '#fef08a' : '#fff',
@@ -836,12 +836,12 @@ export const AnagramChecker: React.FC = () => {
                     </div>
                 </div>
                 <div className="flex-1">
-                    <p className="text-sm font-bold mb-2 text-center">String 2: "{str2}"</p>
-                    <div className="flex flex-wrap gap-2 justify-center">
+                    <p className="text-xs sm:text-sm font-bold mb-2 text-center">String 2: "{str2}"</p>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center">
                         {str2.split('').map((char, i) => (
                             <motion.div 
                                 key={i} 
-                                className="w-10 h-10 border-2 border-black flex items-center justify-center bg-white font-bold"
+                                className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 border-2 border-black flex items-center justify-center bg-white font-bold text-sm sm:text-base"
                                 animate={{
                                     scale: activeChar2 === i ? 1.3 : 1,
                                     backgroundColor: activeChar2 === i ? '#93c5fd' : '#fff',
@@ -859,14 +859,14 @@ export const AnagramChecker: React.FC = () => {
 
             {(Object.keys(freq1).length > 0 || Object.keys(freq2).length > 0) && (
                 <motion.div 
-                    className="flex flex-col md:flex-row gap-4 w-full"
+                    className="flex flex-col md:flex-row gap-3 sm:gap-4 w-full"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                 >
                     <div className="flex-1">
-                        <p className="text-xs font-bold mb-2 text-center">Frequencies 1:</p>
-                        <div className="flex flex-wrap gap-2 justify-center">
+                        <p className="text-[10px] sm:text-xs font-bold mb-2 text-center">Frequencies 1:</p>
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center">
                             {getFrequencyDisplay(freq1).map(([char, count]) => {
                                 const isMatch = freq2[char] === count;
                                 const isComparing = comparingChar === char;
@@ -884,7 +884,7 @@ export const AnagramChecker: React.FC = () => {
                                             scale: { type: "spring", stiffness: 400, damping: 20 },
                                             rotate: { duration: 0.5 }
                                         }}
-                                        className={`px-3 py-1 border-2 rounded font-bold ${
+                                        className={`px-2 sm:px-3 py-0.5 sm:py-1 border-2 rounded font-bold text-xs sm:text-sm ${
                                             isMatch ? 'bg-green-100' : 'bg-white'
                                         }`}
                                     >
@@ -895,8 +895,8 @@ export const AnagramChecker: React.FC = () => {
                         </div>
                     </div>
                     <div className="flex-1">
-                        <p className="text-xs font-bold mb-2 text-center">Frequencies 2:</p>
-                        <div className="flex flex-wrap gap-2 justify-center">
+                        <p className="text-[10px] sm:text-xs font-bold mb-2 text-center">Frequencies 2:</p>
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center">
                             {getFrequencyDisplay(freq2).map(([char, count]) => {
                                 const isMatch = freq1[char] === count;
                                 const isComparing = comparingChar === char;
@@ -914,7 +914,7 @@ export const AnagramChecker: React.FC = () => {
                                             scale: { type: "spring", stiffness: 400, damping: 20 },
                                             rotate: { duration: 0.5 }
                                         }}
-                                        className={`px-3 py-1 border-2 rounded font-bold ${
+                                        className={`px-2 sm:px-3 py-0.5 sm:py-1 border-2 rounded font-bold text-xs sm:text-sm ${
                                             isMatch ? 'bg-green-100' : 'bg-white'
                                         }`}
                                     >
@@ -939,7 +939,7 @@ export const AnagramChecker: React.FC = () => {
                         scale: { duration: 0.6, times: [0, 0.5, 1] },
                         rotate: { duration: 0.4 }
                     }}
-                    className={`px-6 py-3 border-2 border-black rounded font-bold text-lg shadow-lg ${
+                    className={`px-4 sm:px-6 py-2 sm:py-3 border-2 border-black rounded font-bold text-sm sm:text-base md:text-lg shadow-lg ${
                         isAnagram ? 'bg-green-100 border-green-500' : 'bg-red-100 border-red-500'
                     }`}
                 >
@@ -948,7 +948,7 @@ export const AnagramChecker: React.FC = () => {
             )}
 
             <motion.p 
-                className="h-8 font-bold text-blue-600 font-hand text-lg text-center min-h-[2rem]"
+                className="h-6 sm:h-8 font-bold text-blue-600 font-hand text-sm sm:text-base md:text-lg text-center min-h-[1.5rem] sm:min-h-[2rem] px-2"
                 key={message}
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -995,11 +995,11 @@ export const MutableVsImmutable: React.FC = () => {
     };
 
     return (
-        <div className="flex flex-col items-center gap-6 w-full border-2 border-black p-4 bg-gray-50 rounded shadow-sm">
-            <div className="flex gap-4">
+        <div className="flex flex-col items-center gap-4 sm:gap-6 w-full border-2 border-black p-3 sm:p-4 bg-gray-50 rounded shadow-sm mx-2 sm:mx-0">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 w-full justify-center">
                 <motion.button 
                     onClick={() => { setIsMutable(true); reset(); }}
-                    className={`flex items-center gap-2 px-3 py-1 rounded border-2 border-black shadow-sm ${isMutable ? 'bg-green-200' : 'bg-white'}`}
+                    className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 rounded border-2 border-black shadow-sm text-xs sm:text-sm ${isMutable ? 'bg-green-200' : 'bg-white'}`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     animate={{ 
@@ -1007,11 +1007,11 @@ export const MutableVsImmutable: React.FC = () => {
                         borderColor: isMutable ? '#16a34a' : '#000'
                     }}
                 >
-                    <Unlock size={16}/> Mutable (C/C++)
+                    <Unlock size={14} className="sm:w-4 sm:h-4"/> <span className="whitespace-nowrap">Mutable (C/C++)</span>
                 </motion.button>
                 <motion.button 
                     onClick={() => { setIsMutable(false); reset(); }}
-                    className={`flex items-center gap-2 px-3 py-1 rounded border-2 border-black shadow-sm ${!isMutable ? 'bg-blue-200' : 'bg-white'}`}
+                    className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 rounded border-2 border-black shadow-sm text-xs sm:text-sm ${!isMutable ? 'bg-blue-200' : 'bg-white'}`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     animate={{ 
@@ -1019,15 +1019,15 @@ export const MutableVsImmutable: React.FC = () => {
                         borderColor: !isMutable ? '#2563eb' : '#000'
                     }}
                 >
-                    <Lock size={16}/> Immutable (Java)
+                    <Lock size={14} className="sm:w-4 sm:h-4"/> <span className="whitespace-nowrap">Immutable (Java)</span>
                 </motion.button>
             </div>
 
-            <div className="flex items-center gap-8 mt-4">
+            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 md:gap-8 mt-2 sm:mt-4 w-full">
                 <div className="flex flex-col items-center">
-                    <span className="font-bold mb-2 font-hand">Variable 's'</span>
+                    <span className="font-bold mb-2 font-hand text-sm sm:text-base">Variable 's'</span>
                     <motion.div 
-                        className="w-16 h-12 border-2 border-black bg-white flex items-center justify-center relative shadow-sm font-mono"
+                        className="w-12 sm:w-14 md:w-16 h-10 sm:h-11 md:h-12 border-2 border-black bg-white flex items-center justify-center relative shadow-sm font-mono text-xs sm:text-sm"
                         animate={{ 
                             scale: isChanging ? 1.1 : 1,
                             borderColor: isChanging ? '#f59e0b' : '#000'
@@ -1039,13 +1039,13 @@ export const MutableVsImmutable: React.FC = () => {
                             animate={{ x: isChanging ? [0, 5, 0] : 0 }}
                             transition={{ duration: 0.3, repeat: isChanging ? Infinity : 0 }}
                         >
-                            <ArrowRight className="absolute -right-8 top-1/2 -translate-y-1/2 text-black" size={24}/>
+                            <ArrowRight className="absolute -right-6 sm:-right-8 top-1/2 -translate-y-1/2 text-black" size={18} className="sm:w-6 sm:h-6"/>
                         </motion.div>
                     </motion.div>
                 </div>
 
-                <div className="relative w-64 h-32 border-2 border-dashed border-gray-400 bg-white rounded p-4 overflow-hidden">
-                    <span className="absolute top-1 left-2 text-xs text-gray-400 font-hand">Memory Heap</span>
+                <div className="relative w-full max-w-xs sm:w-64 sm:max-w-none h-24 sm:h-28 md:h-32 border-2 border-dashed border-gray-400 bg-white rounded p-2 sm:p-4 overflow-hidden">
+                    <span className="absolute top-1 left-2 text-[10px] sm:text-xs text-gray-400 font-hand">Memory Heap</span>
                     
                     <AnimatePresence mode="wait">
                         <motion.div 
@@ -1083,7 +1083,7 @@ export const MutableVsImmutable: React.FC = () => {
                                 {strValue.split('').map((c, i) => (
                                     <motion.div 
                                         key={`${c}-${i}-${address}`}
-                                        className="w-8 h-8 border border-black bg-yellow-100 flex items-center justify-center font-bold shadow-sm"
+                                        className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 border border-black bg-yellow-100 flex items-center justify-center font-bold shadow-sm text-xs sm:text-sm"
                                         initial={{ rotate: 0 }}
                                         animate={{ 
                                             rotate: isChanging && i === 0 ? [0, 360] : 0,
@@ -1094,10 +1094,10 @@ export const MutableVsImmutable: React.FC = () => {
                                         {c}
                                     </motion.div>
                                 ))}
-                                <div className="w-8 h-8 border border-black bg-red-100 flex items-center justify-center text-xs shadow-sm">\0</div>
+                                <div className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 border border-black bg-red-100 flex items-center justify-center text-[10px] sm:text-xs shadow-sm">\0</div>
                             </motion.div>
                             <motion.span 
-                                className="text-xs text-gray-500 font-mono"
+                                className="text-[10px] sm:text-xs text-gray-500 font-mono"
                                 animate={{ opacity: isChanging ? [1, 0.5, 1] : 1 }}
                                 transition={{ duration: 0.5 }}
                             >
@@ -1116,11 +1116,11 @@ export const MutableVsImmutable: React.FC = () => {
                             >
                                 <div className="flex">
                                     {"Cat".split('').map((c, i) => (
-                                        <div key={i} className="w-8 h-8 border border-black bg-yellow-100 flex items-center justify-center font-bold">{c}</div>
+                                        <div key={i} className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 border border-black bg-yellow-100 flex items-center justify-center font-bold text-xs sm:text-sm">{c}</div>
                                     ))}
-                                    <div className="w-8 h-8 border border-black bg-red-100 flex items-center justify-center text-xs">\0</div>
+                                    <div className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 border border-black bg-red-100 flex items-center justify-center text-[10px] sm:text-xs">\0</div>
                                 </div>
-                                <span className="text-xs text-gray-500 font-mono">addr: 1000</span>
+                                <span className="text-[10px] sm:text-xs text-gray-500 font-mono">addr: 1000</span>
                             </motion.div>
                         )}
                     </AnimatePresence>
@@ -1131,7 +1131,7 @@ export const MutableVsImmutable: React.FC = () => {
                 {isChanging ? 'Changing...' : "Change 'C' to 'B'"}
             </SketchButton>
             <motion.p 
-                className="text-sm text-center max-w-sm font-hand"
+                className="text-xs sm:text-sm text-center max-w-sm font-hand px-2"
                 key={isMutable ? 'mutable' : 'immutable'}
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}

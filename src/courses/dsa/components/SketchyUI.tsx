@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 
 // A container that looks like a card with hand-drawn borders
 export const SketchCard: React.FC<{ children: React.ReactNode; className?: string; title?: string }> = ({ children, className = "", title }) => (
-    <div className={`bg-white border-2 border-ink rounded-lg shadow-sketch p-6 relative ${className}`}>
+    <div className={`bg-white border-2 border-ink rounded-lg shadow-sketch p-3 sm:p-4 md:p-6 ${className}`}>
         {title && (
-            <div className="absolute -top-4 left-4 bg-highlight px-3 py-1 border-2 border-ink transform -rotate-2 font-bold text-xl z-10">
+            <h3 className="text-sm sm:text-base md:text-lg font-bold text-slate-800 mb-2 sm:mb-3 md:mb-4 border-b-2 border-slate-200 pb-1.5 sm:pb-2">
                 {title}
-            </div>
+            </h3>
         )}
         {children}
     </div>

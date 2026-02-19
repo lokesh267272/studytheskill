@@ -51,22 +51,22 @@ export const NodeAnatomy: React.FC = () => {
     const replay = () => setKey(k => k + 1);
 
     return (
-        <div className="flex flex-col items-center gap-6 p-4">
-            <div className="flex items-center gap-4" key={key}>
+        <div className="flex flex-col items-center gap-4 md:gap-6 p-2 md:p-4">
+            <div className="flex items-center gap-2 md:gap-4 flex-wrap justify-center" key={key}>
                 {/* Node assembles from parts */}
-                <div className="flex border-4 border-black bg-white shadow-sketch rounded-lg overflow-hidden">
+                <div className="flex border-2 md:border-4 border-black bg-white shadow-sketch rounded-lg overflow-hidden">
                     {/* Data slides in from left */}
                     <motion.div
                         initial={{ x: -80, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ ...springBouncy, delay: 0.2 }}
-                        className="p-4 bg-yellow-100 border-r-4 border-black w-28 text-center flex flex-col items-center justify-center relative"
+                        className="p-2 md:p-4 bg-yellow-100 border-r-2 md:border-r-4 border-black w-20 md:w-28 text-center flex flex-col items-center justify-center relative"
                     >
                         <motion.span
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ ...springBouncy, delay: 0.5 }}
-                            className="font-bold text-2xl"
+                            className="font-bold text-lg md:text-2xl"
                         >
                             10
                         </motion.span>
@@ -74,7 +74,7 @@ export const NodeAnatomy: React.FC = () => {
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.7, duration: 0.4 }}
-                            className="text-[10px] uppercase font-bold tracking-widest text-gray-500 mt-1"
+                            className="text-[8px] md:text-[10px] uppercase font-bold tracking-widest text-gray-500 mt-0.5 md:mt-1"
                         >
                             Data
                         </motion.span>
@@ -92,19 +92,19 @@ export const NodeAnatomy: React.FC = () => {
                         initial={{ x: 80, opacity: 0 }}
                         animate={{ x: 0, opacity: 1 }}
                         transition={{ ...springBouncy, delay: 0.4 }}
-                        className="p-4 bg-blue-100 w-28 text-center flex flex-col items-center justify-center relative group"
+                        className="p-2 md:p-4 bg-blue-100 w-20 md:w-28 text-center flex flex-col items-center justify-center relative group"
                     >
                         <motion.div
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ ...springBouncy, delay: 0.8 }}
-                            className="w-4 h-4 bg-black rounded-full mb-1 group-hover:bg-blue-600 transition-colors"
+                            className="w-3 h-3 md:w-4 md:h-4 bg-black rounded-full mb-0.5 md:mb-1 group-hover:bg-blue-600 transition-colors"
                         />
                         <motion.span
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.9, duration: 0.4 }}
-                            className="text-[10px] uppercase font-bold tracking-widest text-gray-500"
+                            className="text-[8px] md:text-[10px] uppercase font-bold tracking-widest text-gray-500"
                         >
                             Next
                         </motion.span>
@@ -118,7 +118,7 @@ export const NodeAnatomy: React.FC = () => {
                         />
 
                         {/* Hover Tooltip */}
-                        <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs bg-black text-white px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                        <div className="absolute -bottom-6 md:-bottom-8 left-1/2 -translate-x-1/2 text-[10px] md:text-xs bg-black text-white px-1.5 md:px-2 py-0.5 md:py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                             Address: 0x4F2A
                         </div>
                     </motion.div>
@@ -135,13 +135,13 @@ export const NodeAnatomy: React.FC = () => {
                         animate={{ x: [0, 6, 0] }}
                         transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
                     >
-                        <ArrowRight size={48} strokeWidth={2.5} className="text-gray-700" />
+                        <ArrowRight size={32} strokeWidth={2.5} className="text-gray-700" />
                     </motion.div>
                     <motion.span
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 1.2, duration: 0.5 }}
-                        className="text-xs font-mono text-gray-500"
+                        className="text-[10px] md:text-xs font-mono text-gray-500"
                     >
                         Points to
                     </motion.span>
@@ -152,7 +152,7 @@ export const NodeAnatomy: React.FC = () => {
                     initial={{ opacity: 0, scale: 0 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ ...springBouncy, delay: 1.3 }}
-                    className="w-16 h-16 border-4 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-400 font-bold text-2xl"
+                    className="w-12 h-12 md:w-16 md:h-16 border-2 md:border-4 border-dashed border-gray-300 rounded-lg flex items-center justify-center text-gray-400 font-bold text-lg md:text-2xl"
                 >
                     <motion.span
                         animate={{ opacity: [0.3, 1, 0.3] }}
@@ -164,12 +164,12 @@ export const NodeAnatomy: React.FC = () => {
             </div>
 
             {/* Tip + Replay */}
-            <div className="flex items-center gap-3 flex-wrap justify-center">
+            <div className="flex items-center gap-2 md:gap-3 flex-wrap justify-center px-2">
                 <motion.p
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 1.5, duration: 0.5 }}
-                    className="text-sm bg-gray-50 p-2 border border-black rounded shadow-sm"
+                    className="text-xs md:text-sm bg-gray-50 p-2 border border-black rounded shadow-sm"
                 >
                     <strong>Tip:</strong> A node has two distinct parts. The <span className="text-yellow-600 font-bold">Data</span> holds the value, and the <span className="text-blue-600 font-bold">Next Pointer</span> holds the address of the neighbor.
                 </motion.p>
@@ -178,9 +178,9 @@ export const NodeAnatomy: React.FC = () => {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.6 }}
                     onClick={replay}
-                    className="flex items-center gap-1 px-3 py-1.5 bg-gray-100 border-2 border-black rounded-md text-xs font-bold hover:bg-gray-200 active:scale-95 transition-all shadow-sm"
+                    className="flex items-center gap-1 px-2 md:px-3 py-1 md:py-1.5 bg-gray-100 border-2 border-black rounded-md text-[10px] md:text-xs font-bold hover:bg-gray-200 active:scale-95 transition-all shadow-sm"
                 >
-                    <RotateCcw size={14} /> Replay
+                    <RotateCcw size={12} className="md:w-3.5 md:h-3.5" /> Replay
                 </motion.button>
             </div>
         </div>
@@ -201,13 +201,13 @@ export const ScatteredMemory: React.FC = () => {
 
     return (
         <div className="relative" key={key}>
-            <div className="relative w-full h-72 border-2 border-black bg-gradient-to-br from-blue-50 via-white to-blue-50 rounded-lg overflow-hidden p-4 shadow-inner">
+            <div className="relative w-full h-48 md:h-72 border-2 border-black bg-gradient-to-br from-blue-50 via-white to-blue-50 rounded-lg overflow-hidden p-2 md:p-4 shadow-inner">
                 {/* RAM Label */}
                 <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="absolute top-2 left-2 bg-yellow-100 px-2 py-1 border border-black text-xs font-bold z-10 shadow-sm rounded"
+                    className="absolute top-1 md:top-2 left-1 md:left-2 bg-yellow-100 px-1.5 md:px-2 py-0.5 md:py-1 border border-black text-[10px] md:text-xs font-bold z-10 shadow-sm rounded"
                 >
                     RAM (Heap Memory)
                 </motion.div>
@@ -278,17 +278,20 @@ export const ScatteredMemory: React.FC = () => {
                             y: { duration: 3 + index * 0.5, repeat: Infinity, ease: "easeInOut", delay: 1 + index * 0.3 },
                         }}
                         className="absolute z-10 cursor-pointer group"
-                        style={{ left: node.x, top: node.y }}
+                        style={{
+                            left: `clamp(10px, ${(node.x / 300) * 100}%, calc(100% - 120px))`,
+                            top: `clamp(10px, ${(node.y / 200) * 100}%, calc(100% - 60px))`,
+                        }}
                     >
                         {/* The node */}
-                        <div className="flex w-28 h-12 border-2 border-black bg-white shadow-sketch rounded-sm overflow-hidden group-hover:shadow-lg group-hover:scale-110 transition-all duration-200">
-                            <div className="w-2/3 border-r-2 border-black flex items-center justify-center font-bold bg-yellow-50 text-lg">{node.val}</div>
+                        <div className="flex w-20 h-8 md:w-28 md:h-12 border-2 border-black bg-white shadow-sketch rounded-sm overflow-hidden group-hover:shadow-lg group-hover:scale-110 transition-all duration-200">
+                            <div className="w-2/3 border-r-2 border-black flex items-center justify-center font-bold bg-yellow-50 text-sm md:text-lg">{node.val}</div>
                             <div className="w-1/3 flex items-center justify-center bg-blue-100">
                                 <motion.span
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 0.5 + index * 0.5, duration: 0.4 }}
-                                    className="text-[8px] font-mono font-bold text-blue-700 leading-tight text-center"
+                                    className="text-[6px] md:text-[8px] font-mono font-bold text-blue-700 leading-tight text-center"
                                 >
                                     {node.nextId ? `0x${(1000 + node.nextId * 920).toString(16).toUpperCase()}` : <span className="text-red-500">NULL</span>}
                                 </motion.span>
@@ -300,7 +303,7 @@ export const ScatteredMemory: React.FC = () => {
                             initial={{ opacity: 0, y: -5 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.3 + index * 0.5, duration: 0.4 }}
-                            className="absolute -top-5 left-0 text-[10px] bg-gray-800 text-white px-1.5 py-0.5 rounded font-mono shadow-sm"
+                            className="absolute -top-4 md:-top-5 left-0 text-[8px] md:text-[10px] bg-gray-800 text-white px-1 md:px-1.5 py-0.5 rounded font-mono shadow-sm"
                         >
                             0x{(1000 + node.id * 920).toString(16).toUpperCase()}
                         </motion.div>
@@ -310,7 +313,7 @@ export const ScatteredMemory: React.FC = () => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.8 + index * 0.5, duration: 0.4 }}
-                            className="absolute -bottom-5 right-0 text-[10px] text-blue-600 font-mono font-bold"
+                            className="absolute -bottom-4 md:-bottom-5 right-0 text-[8px] md:text-[10px] text-blue-600 font-mono font-bold"
                         >
                             {node.nextId ? `→ 0x${(1000 + node.nextId * 920).toString(16).toUpperCase()}` : <span className="text-red-500">NULL</span>}
                         </motion.div>
@@ -322,9 +325,9 @@ export const ScatteredMemory: React.FC = () => {
             <div className="flex justify-end mt-2">
                 <button
                     onClick={() => setKey(k => k + 1)}
-                    className="flex items-center gap-1 px-2 py-1 bg-gray-100 border border-gray-300 rounded text-xs font-bold hover:bg-gray-200 active:scale-95 transition-all"
+                    className="flex items-center gap-1 px-2 py-1 bg-gray-100 border border-gray-300 rounded text-[10px] md:text-xs font-bold hover:bg-gray-200 active:scale-95 transition-all"
                 >
-                    <RotateCcw size={12} /> Replay
+                    <RotateCcw size={10} className="md:w-3 md:h-3" /> Replay
                 </button>
             </div>
         </div>
@@ -344,7 +347,7 @@ export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ 
 
     return (
         <div className="relative" key={`${type}-${key}`}>
-            <div className="flex items-center justify-center gap-0 overflow-x-auto py-10 px-4 min-h-[100px]">
+            <div className="flex items-center justify-center gap-0 overflow-x-auto py-6 md:py-10 px-2 md:px-4 min-h-[80px] md:min-h-[100px]">
                 <AnimatePresence mode="wait">
                     {values.map((val, i) => (
                         <React.Fragment key={`${type}-node-${i}`}>
@@ -354,11 +357,11 @@ export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ 
                                     initial={{ opacity: 0, scaleX: 0 }}
                                     animate={{ opacity: 1, scaleX: 1 }}
                                     transition={{ delay: 0.5 + i * 0.3, duration: 0.4 }}
-                                    className="flex flex-col items-center -mr-1 z-0 relative top-4"
+                                    className="flex flex-col items-center -mr-0.5 md:-mr-1 z-0 relative top-3 md:top-4"
                                     style={{ originX: 1 }}
                                 >
-                                    <div className="w-8 h-[2px] bg-green-600" />
-                                    <div className="absolute left-0 -top-[3px] border-t-[4px] border-t-transparent border-r-[6px] border-r-green-600 border-b-[4px] border-b-transparent" />
+                                    <div className="w-6 md:w-8 h-[2px] bg-green-600" />
+                                    <div className="absolute left-0 -top-[3px] border-t-[3px] md:border-t-[4px] border-t-transparent border-r-[4px] md:border-r-[6px] border-r-green-600 border-b-[3px] md:border-b-[4px] border-b-transparent" />
                                 </motion.div>
                             )}
 
@@ -367,21 +370,21 @@ export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ 
                                 initial={{ opacity: 0, y: -30, scale: 0.5 }}
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 transition={{ ...springBouncy, delay: i * 0.25 }}
-                                className="flex flex-col items-center group z-10"
+                                className="flex flex-col items-center group z-10 shrink-0"
                             >
                                 <div className="flex border-2 border-black bg-white shadow-sketch rounded-sm overflow-hidden hover:shadow-lg transition-shadow">
                                     {type === 'DOUBLY' && (
                                         <motion.div
                                             initial={{ width: 0, opacity: 0 }}
-                                            animate={{ width: 24, opacity: 1 }}
+                                            animate={{ width: 20, opacity: 1 }}
                                             transition={{ delay: 0.3 + i * 0.25, duration: 0.3 }}
-                                            className="border-r-2 border-black bg-green-100 flex items-center justify-center text-[7px] font-bold overflow-hidden"
+                                            className="border-r-2 border-black bg-green-100 flex items-center justify-center text-[6px] md:text-[7px] font-bold overflow-hidden md:w-6"
                                         >
                                             PREV
                                         </motion.div>
                                     )}
                                     <motion.div
-                                        className="w-10 h-10 flex items-center justify-center font-bold text-lg"
+                                        className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center font-bold text-sm md:text-lg"
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: 0.15 + i * 0.25 }}
@@ -392,10 +395,10 @@ export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ 
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: 0.2 + i * 0.25 }}
-                                        className="w-10 border-l-2 border-black bg-blue-100 flex flex-col items-center justify-center text-[7px] font-bold"
+                                        className="w-8 md:w-10 border-l-2 border-black bg-blue-100 flex flex-col items-center justify-center text-[6px] md:text-[7px] font-bold"
                                     >
-                                        <span className="text-[6px] text-gray-500 uppercase">Next</span>
-                                        <span className="text-[7px] text-blue-700 font-mono">
+                                        <span className="text-[5px] md:text-[6px] text-gray-500 uppercase">Next</span>
+                                        <span className="text-[6px] md:text-[7px] text-blue-700 font-mono">
                                             {i < values.length - 1 ? `0x${(100 + (i + 1) * 10).toString(16).toUpperCase()}` : (type === 'CIRCULAR' ? '0x6E' : <span className="text-red-500">NULL</span>)}
                                         </span>
                                     </motion.div>
@@ -404,7 +407,7 @@ export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ 
                                     initial={{ opacity: 0, y: 5 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.4 + i * 0.25, duration: 0.3 }}
-                                    className="text-[9px] text-gray-400 font-mono mt-1"
+                                    className="text-[8px] md:text-[9px] text-gray-400 font-mono mt-0.5 md:mt-1"
                                 >
                                     0x{(100 + i * 10).toString(16).toUpperCase()}
                                 </motion.span>
@@ -416,10 +419,10 @@ export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ 
                                     initial={{ opacity: 0, scaleX: 0 }}
                                     animate={{ opacity: 1, scaleX: 1 }}
                                     transition={{ delay: 0.4 + i * 0.3, duration: 0.4 }}
-                                    className="flex flex-col items-center z-0 relative -top-3"
+                                    className="flex flex-col items-center z-0 relative -top-2 md:-top-3"
                                     style={{ originX: 0 }}
                                 >
-                                    <ArrowRight size={28} strokeWidth={2} className="text-gray-700" />
+                                    <ArrowRight size={20} strokeWidth={2} className="text-gray-700" />
                                 </motion.div>
                             )}
                         </React.Fragment>
@@ -431,12 +434,12 @@ export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ 
                             initial={{ opacity: 0, scale: 0 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ ...springBouncy, delay: 1.0 }}
-                            className="relative ml-2"
+                            className="relative ml-1 md:ml-2"
                         >
                             <motion.div
                                 animate={{ rotate: [0, 360] }}
                                 transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                                className="w-12 h-12 flex items-center justify-center text-[9px] font-bold border-2 border-dashed border-green-600 rounded-full bg-green-50"
+                                className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-[8px] md:text-[9px] font-bold border-2 border-dashed border-green-600 rounded-full bg-green-50"
                             >
                                 HEAD
                             </motion.div>
@@ -444,13 +447,13 @@ export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ 
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 0.4 }}
                                 transition={{ delay: 1.2, duration: 0.6 }}
-                                className="absolute top-1/2 left-1/2 w-52 h-20 border-b-2 border-l-2 border-r-2 border-black rounded-b-full border-dashed -translate-x-[85%] pointer-events-none"
+                                className="absolute top-1/2 left-1/2 w-40 md:w-52 h-16 md:h-20 border-b-2 border-l-2 border-r-2 border-black rounded-b-full border-dashed -translate-x-[85%] pointer-events-none hidden md:block"
                             />
                             <motion.span
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 1.4 }}
-                                className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] text-green-700 font-bold whitespace-nowrap"
+                                className="absolute -bottom-5 md:-bottom-6 left-1/2 -translate-x-1/2 text-[8px] md:text-[9px] text-green-700 font-bold whitespace-nowrap"
                             >
                                 ↩ loops back
                             </motion.span>
@@ -460,13 +463,13 @@ export const LLTypes: React.FC<{ type: 'SINGLY' | 'DOUBLY' | 'CIRCULAR' }> = ({ 
                             initial={{ opacity: 0, x: -10 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.9, duration: 0.4 }}
-                            className="flex flex-col items-center mx-2"
+                            className="flex flex-col items-center mx-1 md:mx-2"
                         >
-                            <ArrowRight size={24} className="text-gray-400" />
+                            <ArrowRight size={18} className="text-gray-400" />
                             <motion.span
                                 animate={{ opacity: [0.5, 1, 0.5] }}
                                 transition={{ duration: 2, repeat: Infinity }}
-                                className="text-red-600 font-bold text-xs border border-red-200 bg-red-50 px-1.5 py-0.5 rounded"
+                                className="text-red-600 font-bold text-[10px] md:text-xs border border-red-200 bg-red-50 px-1 md:px-1.5 py-0.5 rounded"
                             >
                                 NULL
                             </motion.span>
@@ -631,28 +634,28 @@ export const LinkedListPlayground: React.FC = () => {
     };
 
     return (
-        <div className="flex flex-col md:flex-row items-start gap-6 w-full bg-white p-4 border-2 border-black rounded-lg shadow-sketch">
+        <div className="flex flex-col md:flex-row items-start gap-4 md:gap-6 w-full bg-white p-2 md:p-4 border-2 border-black rounded-lg shadow-sketch">
             {/* Left: Visualization */}
-            <div className="flex-1 flex flex-col items-center w-full">
+            <div className="flex-1 flex flex-col items-center w-full min-w-0">
                 {/* Control Panel */}
-                <div className="flex gap-3 items-center flex-wrap justify-center bg-gray-50 p-3 rounded-lg border border-gray-200 mb-4">
-                    <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold">Value:</span>
+                <div className="flex gap-2 md:gap-3 items-center flex-wrap justify-center bg-gray-50 p-2 md:p-3 rounded-lg border border-gray-200 mb-3 md:mb-4 w-full">
+                    <div className="flex items-center gap-1.5 md:gap-2">
+                        <span className="text-xs md:text-sm font-bold">Value:</span>
                         <input
                             type="number"
                             value={inputValue}
                             onChange={e => setInputValue(Number(e.target.value))}
-                            className="w-16 p-2 border-2 border-black rounded font-bold shadow-sm focus:shadow-sketch outline-none transition-shadow"
+                            className="w-14 md:w-16 p-1.5 md:p-2 border-2 border-black rounded font-bold shadow-sm focus:shadow-sketch outline-none transition-shadow text-xs md:text-sm"
                         />
                     </div>
                     <SketchButton onClick={insertHead} disabled={isAnimating}>
-                        <Plus size={16} className="inline mr-1" /> Head
+                        <Plus size={14} className="inline mr-1 md:w-4 md:h-4" /> <span className="text-xs md:text-sm">Head</span>
                     </SketchButton>
                     <SketchButton onClick={insertTail} disabled={isAnimating} variant="neutral">
-                        <Plus size={16} className="inline mr-1" /> Tail
+                        <Plus size={14} className="inline mr-1 md:w-4 md:h-4" /> <span className="text-xs md:text-sm">Tail</span>
                     </SketchButton>
                     <SketchButton onClick={deleteHead} disabled={isAnimating} variant="danger">
-                        <Trash2 size={16} className="inline mr-1" /> Head
+                        <Trash2 size={14} className="inline mr-1 md:w-4 md:h-4" /> <span className="text-xs md:text-sm">Head</span>
                     </SketchButton>
                 </div>
 
@@ -661,18 +664,18 @@ export const LinkedListPlayground: React.FC = () => {
                     key={message}
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="h-10 font-bold text-blue-700 text-base mb-2 text-center px-4"
+                    className="h-8 md:h-10 font-bold text-blue-700 text-xs md:text-base mb-2 text-center px-2 md:px-4"
                 >
                     {message}
                 </motion.div>
 
                 {/* Visualization Area */}
-                <div className="flex items-center gap-0 overflow-x-auto w-full p-4 min-h-[200px] pt-14 scrollbar-thin border-2 border-dashed border-gray-200 rounded-lg relative bg-gradient-to-b from-gray-50 to-white">
+                <div className="flex items-center gap-0 overflow-x-auto w-full p-2 md:p-4 min-h-[150px] md:min-h-[200px] pt-10 md:pt-14 scrollbar-thin border-2 border-dashed border-gray-200 rounded-lg relative bg-gradient-to-b from-gray-50 to-white">
                     {/* Head Label */}
-                    <div className="flex flex-col items-center mr-3 relative z-10 shrink-0">
+                    <div className="flex flex-col items-center mr-2 md:mr-3 relative z-10 shrink-0">
                         <motion.div
                             layout
-                            className="text-xs font-bold bg-black text-white px-2 py-1 rounded-md mb-1 shadow-md"
+                            className="text-[10px] md:text-xs font-bold bg-black text-white px-1.5 md:px-2 py-0.5 md:py-1 rounded-md mb-0.5 md:mb-1 shadow-md"
                         >
                             HEAD
                         </motion.div>
@@ -680,7 +683,7 @@ export const LinkedListPlayground: React.FC = () => {
                             animate={{ x: [0, 4, 0] }}
                             transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
                         >
-                            <ArrowRight size={20} className="text-black" />
+                            <ArrowRight size={16} className="text-black md:w-5 md:h-5" />
                         </motion.div>
                     </div>
 
@@ -716,23 +719,23 @@ export const LinkedListPlayground: React.FC = () => {
                                     {isCurrent && (
                                         <motion.div
                                             layoutId="curr-pointer"
-                                            className="absolute -top-14 left-1/2 -translate-x-1/2 flex flex-col items-center z-20"
+                                            className="absolute -top-10 md:-top-14 left-1/2 -translate-x-1/2 flex flex-col items-center z-20"
                                             transition={{ ...springGentle }}
                                         >
-                                            <span className="text-xs bg-purple-500 text-white px-2 py-0.5 rounded-md shadow-md font-bold">
+                                            <span className="text-[10px] md:text-xs bg-purple-500 text-white px-1.5 md:px-2 py-0.5 rounded-md shadow-md font-bold">
                                                 curr
                                             </span>
                                             <motion.div
                                                 animate={{ y: [0, 3, 0] }}
                                                 transition={{ duration: 0.6, repeat: Infinity }}
                                             >
-                                                <ArrowUp className="rotate-180 text-purple-500" size={20} />
+                                                <ArrowUp className="rotate-180 text-purple-500" size={16} />
                                             </motion.div>
                                         </motion.div>
                                     )}
 
                                     {/* The Node Block */}
-                                    <div className="flex flex-col items-center relative z-10 mx-1">
+                                    <div className="flex flex-col items-center relative z-10 mx-0.5 md:mx-1">
                                         <motion.div
                                             className={`flex border-2 rounded-md overflow-hidden transition-all duration-300 ${isBeingDeleted
                                                 ? 'border-red-500 bg-red-50 shadow-[0_0_15px_rgba(239,68,68,0.4)]'
@@ -748,7 +751,7 @@ export const LinkedListPlayground: React.FC = () => {
                                             transition={{ duration: 1, repeat: Infinity }}
                                         >
                                             {/* Data */}
-                                            <div className={`w-14 h-14 flex items-center justify-center font-bold text-lg border-r-2 border-black transition-colors duration-300 ${isBeingDeleted ? 'bg-red-100 text-red-600 line-through' :
+                                            <div className={`w-10 h-10 md:w-14 md:h-14 flex items-center justify-center font-bold text-sm md:text-lg border-r-2 border-black transition-colors duration-300 ${isBeingDeleted ? 'bg-red-100 text-red-600 line-through' :
                                                 isHighlighted ? 'bg-blue-100 text-blue-800' :
                                                     isScanned ? 'bg-purple-50' :
                                                         'bg-yellow-50'
@@ -756,22 +759,22 @@ export const LinkedListPlayground: React.FC = () => {
                                                 {val}
                                             </div>
                                             {/* Pointer */}
-                                            <div className={`w-12 h-14 flex flex-col items-center justify-center transition-colors duration-300 ${isBeingDeleted ? 'bg-red-50' :
+                                            <div className={`w-9 md:w-12 h-10 md:h-14 flex flex-col items-center justify-center transition-colors duration-300 ${isBeingDeleted ? 'bg-red-50' :
                                                 isHighlighted ? 'bg-blue-50' :
                                                     isScanned ? 'bg-purple-50' :
                                                         'bg-gray-100'
                                                 }`}>
-                                                <span className="text-[6px] text-gray-400 uppercase font-bold">Next</span>
+                                                <span className="text-[5px] md:text-[6px] text-gray-400 uppercase font-bold">Next</span>
                                                 <motion.span
                                                     animate={isScanned ? { scale: [1, 1.2, 1] } : {}}
                                                     transition={{ duration: 0.5 }}
-                                                    className={`text-[7px] font-mono font-bold ${isBeingDeleted ? 'text-red-400' : 'text-blue-700'}`}
+                                                    className={`text-[6px] md:text-[7px] font-mono font-bold ${isBeingDeleted ? 'text-red-400' : 'text-blue-700'}`}
                                                 >
                                                     {i < list.length - 1 ? `0x${(1000 + (i + 1) * 4).toString(16)}` : <span className="text-red-500">NULL</span>}
                                                 </motion.span>
                                             </div>
                                         </motion.div>
-                                        <span className="text-[9px] text-gray-400 font-mono mt-1">
+                                        <span className="text-[8px] md:text-[9px] text-gray-400 font-mono mt-0.5 md:mt-1">
                                             0x{(1000 + i * 4).toString(16)}
                                         </span>
                                     </div>
@@ -782,21 +785,21 @@ export const LinkedListPlayground: React.FC = () => {
                                             initial={{ opacity: 0, scaleX: 0 }}
                                             animate={{ opacity: 1, scaleX: 1 }}
                                             transition={{ delay: 0.2 }}
-                                            className="text-black mx-1"
+                                            className="text-black mx-0.5 md:mx-1"
                                             style={{ originX: 0 }}
                                         >
-                                            <ArrowRight size={24} strokeWidth={2} />
+                                            <ArrowRight size={18} strokeWidth={2} />
                                         </motion.div>
                                     ) : (
                                         <motion.div
                                             layout
-                                            className="flex flex-col items-center mx-2 opacity-60"
+                                            className="flex flex-col items-center mx-1 md:mx-2 opacity-60"
                                         >
-                                            <ArrowRight size={22} className="text-gray-400" />
+                                            <ArrowRight size={16} className="text-gray-400" />
                                             <motion.span
                                                 animate={{ opacity: [0.5, 1, 0.5] }}
                                                 transition={{ duration: 2, repeat: Infinity }}
-                                                className="text-red-500 font-bold text-[10px]"
+                                                className="text-red-500 font-bold text-[9px] md:text-[10px]"
                                             >
                                                 NULL
                                             </motion.span>
@@ -811,10 +814,10 @@ export const LinkedListPlayground: React.FC = () => {
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 0.6 }}
-                            className="flex flex-col items-center mx-2"
+                            className="flex flex-col items-center mx-1 md:mx-2"
                         >
-                            <span className="text-red-500 font-bold text-sm">NULL</span>
-                            <span className="text-xs text-gray-400 mt-1">Empty list</span>
+                            <span className="text-red-500 font-bold text-xs md:text-sm">NULL</span>
+                            <span className="text-[10px] md:text-xs text-gray-400 mt-0.5 md:mt-1">Empty list</span>
                         </motion.div>
                     )}
                 </div>
@@ -826,7 +829,7 @@ export const LinkedListPlayground: React.FC = () => {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.4 }}
-                    className="w-full md:w-64 shrink-0"
+                    className="w-full md:w-64 shrink-0 mt-4 md:mt-0"
                 >
                     <AlgorithmStepWalker
                         title={algoTitle}
@@ -846,33 +849,33 @@ export const LLvsArray: React.FC = () => {
     const [key, setKey] = useState(0);
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full" key={key}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 w-full" key={key}>
             {/* Array */}
             <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5 }}
-                className="border-2 border-black p-4 bg-gray-50 rounded-lg shadow-sm group"
+                className="border-2 border-black p-3 md:p-4 bg-gray-50 rounded-lg shadow-sm group"
             >
-                <h4 className="font-bold text-center mb-4 text-red-600 bg-red-50 p-2 border border-red-200 rounded">
+                <h4 className="font-bold text-center mb-3 md:mb-4 text-red-600 bg-red-50 p-1.5 md:p-2 border border-red-200 rounded text-xs md:text-sm">
                     Array (Contiguous)
                 </h4>
-                <div className="flex justify-center my-6">
+                <div className="flex justify-center my-4 md:my-6 overflow-x-auto pb-2">
                     {[1, 2, 3, 4].map((x, i) => (
                         <motion.div
                             key={x}
                             initial={{ opacity: 0, scaleY: 0 }}
                             animate={{ opacity: 1, scaleY: 1 }}
                             transition={{ delay: 0.3 + i * 0.15, ...springBouncy }}
-                            className="w-12 h-12 border-2 border-black bg-white flex flex-col items-center justify-center -mr-[2px] font-bold relative z-0 hover:z-10 hover:scale-110 hover:bg-green-50 transition-all cursor-pointer"
+                            className="w-10 h-10 md:w-12 md:h-12 border-2 border-black bg-white flex flex-col items-center justify-center -mr-[2px] font-bold relative z-0 hover:z-10 hover:scale-110 hover:bg-green-50 transition-all cursor-pointer shrink-0"
                             style={{ originY: 1 }}
                         >
-                            {x}
+                            <span className="text-sm md:text-base">{x}</span>
                             <motion.span
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.5 + i * 0.15 }}
-                                className="text-[8px] absolute -bottom-4 text-gray-500 font-mono"
+                                className="text-[7px] md:text-[8px] absolute -bottom-3 md:-bottom-4 text-gray-500 font-mono"
                             >
                                 {1000 + (x - 1) * 4}
                             </motion.span>
@@ -885,12 +888,12 @@ export const LLvsArray: React.FC = () => {
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ delay: 1.0, duration: 0.6, ease: "easeOut" }}
-                    className="h-1 bg-green-400 rounded-full mx-4 mt-6 mb-2"
+                    className="h-1 bg-green-400 rounded-full mx-2 md:mx-4 mt-4 md:mt-6 mb-2"
                     style={{ originX: 0 }}
                 />
-                <p className="text-center text-[10px] text-green-600 font-bold">▲ All neighbors — contiguous memory</p>
+                <p className="text-center text-[9px] md:text-[10px] text-green-600 font-bold px-2">▲ All neighbors — contiguous memory</p>
 
-                <ul className="mt-4 text-sm space-y-2 list-disc pl-4 text-gray-700">
+                <ul className="mt-3 md:mt-4 text-xs md:text-sm space-y-1.5 md:space-y-2 list-disc pl-3 md:pl-4 text-gray-700">
                     {[
                         { text: 'Fixed Size', color: 'red', note: '(Hard to grow)' },
                         { text: 'Fast Access O(1)', color: 'green', note: '(Math works)' },
@@ -913,12 +916,12 @@ export const LLvsArray: React.FC = () => {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="border-2 border-black p-4 bg-white rounded-lg shadow-sketch group"
+                className="border-2 border-black p-3 md:p-4 bg-white rounded-lg shadow-sketch group"
             >
-                <h4 className="font-bold text-center mb-4 text-green-600 bg-green-50 p-2 border border-green-200 rounded">
+                <h4 className="font-bold text-center mb-3 md:mb-4 text-green-600 bg-green-50 p-1.5 md:p-2 border border-green-200 rounded text-xs md:text-sm">
                     Linked List (Scattered)
                 </h4>
-                <div className="flex justify-center items-center gap-2 my-6">
+                <div className="flex justify-center items-center gap-1.5 md:gap-2 my-4 md:my-6 overflow-x-auto pb-2">
                     {[1, 2, 3].map((x, i) => (
                         <React.Fragment key={x}>
                             <motion.div
@@ -933,14 +936,14 @@ export const LLvsArray: React.FC = () => {
                                     scale: { ...springBouncy, delay: 0.5 + i * 0.25 },
                                     y: { duration: 2 + i * 0.5, repeat: Infinity, ease: "easeInOut", delay: 1.5 },
                                 }}
-                                className="w-12 h-12 border-2 border-black bg-white flex items-center justify-center text-sm font-bold rounded-full relative hover:scale-110 hover:bg-blue-50 transition-all cursor-pointer shadow-sm"
+                                className="w-10 h-10 md:w-12 md:h-12 border-2 border-black bg-white flex items-center justify-center text-xs md:text-sm font-bold rounded-full relative hover:scale-110 hover:bg-blue-50 transition-all cursor-pointer shadow-sm shrink-0"
                             >
                                 {x}
                                 <motion.span
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 0.8 + i * 0.25 }}
-                                    className="absolute -top-4 text-[8px] text-gray-400 font-mono"
+                                    className="absolute -top-3 md:-top-4 text-[7px] md:text-[8px] text-gray-400 font-mono"
                                 >
                                     0x{(2000 + i * 120).toString(16)}
                                 </motion.span>
@@ -951,8 +954,9 @@ export const LLvsArray: React.FC = () => {
                                     animate={{ opacity: 1, scaleX: 1 }}
                                     transition={{ delay: 0.8 + i * 0.3, duration: 0.4 }}
                                     style={{ originX: 0 }}
+                                    className="shrink-0"
                                 >
-                                    <ArrowRight size={16} className="text-gray-400" />
+                                    <ArrowRight size={12} className="text-gray-400 md:w-4 md:h-4" />
                                 </motion.div>
                             )}
                         </React.Fragment>
@@ -960,20 +964,20 @@ export const LLvsArray: React.FC = () => {
                 </div>
 
                 {/* Scattered indicator */}
-                <div className="flex justify-center gap-3 mt-6 mb-2">
+                <div className="flex justify-center gap-2 md:gap-3 mt-4 md:mt-6 mb-2">
                     {[0, 1, 2].map(i => (
                         <motion.div
                             key={i}
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 0.5 }}
                             transition={{ delay: 1.0 + i * 0.1 }}
-                            className="w-2 h-2 bg-blue-400 rounded-full"
+                            className="w-1.5 h-1.5 md:w-2 md:h-2 bg-blue-400 rounded-full"
                         />
                     ))}
                 </div>
-                <p className="text-center text-[10px] text-blue-600 font-bold">▲ Scattered — connected by pointers</p>
+                <p className="text-center text-[9px] md:text-[10px] text-blue-600 font-bold px-2">▲ Scattered — connected by pointers</p>
 
-                <ul className="mt-4 text-sm space-y-2 list-disc pl-4 text-gray-700">
+                <ul className="mt-3 md:mt-4 text-xs md:text-sm space-y-1.5 md:space-y-2 list-disc pl-3 md:pl-4 text-gray-700">
                     {[
                         { text: 'Dynamic Size', color: 'green', note: '(Grow freely)' },
                         { text: 'Slow Access O(n)', color: 'red', note: '(Must walk)' },

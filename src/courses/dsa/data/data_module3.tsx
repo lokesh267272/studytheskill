@@ -59,30 +59,30 @@ The length is 5 (characters before \\0), but it takes 6 bytes in memory (includi
             confusion: "Don't confuse string length (5 for 'HELLO') with memory size (6 including \\0). Also, strings are NOT just text — they're arrays under the hood!"
         },
         content: (
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
                 <SketchCard title="Visual: How Strings Live in Memory">
                     <StringMemoryView />
                 </SketchCard>
 
                 <SketchCard title="Memory Layout — The Apartment Building">
-                    <div className="flex justify-center flex-wrap gap-1 bg-gray-100 p-6 rounded-lg">
+                    <div className="flex justify-center flex-wrap gap-0.5 sm:gap-1 bg-gray-100 p-3 sm:p-4 md:p-6 rounded-lg">
                         {['H', 'E', 'L', 'L', 'O', '\0'].map((c, i) => (
                             <div key={i} className="flex flex-col items-center group">
-                                <div className={`w-12 h-12 border-2 border-black flex items-center justify-center font-bold shadow-sm relative
+                                <div className={`w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 border-2 border-black flex items-center justify-center font-bold shadow-sm relative text-sm sm:text-base md:text-lg
                                     ${c === '\0' ? 'bg-red-100 text-red-600 border-dashed' : 'bg-white'}
                                     group-hover:-translate-y-2 transition-transform
                                 `}>
                                     {c}
-                                    {c === '\0' && <span className="absolute -top-2 -right-2 w-3 h-3 bg-red-500 rounded-full animate-ping"></span>}
+                                    {c === '\0' && <span className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full animate-ping"></span>}
                                 </div>
-                                <span className="text-xs text-gray-500 font-mono mt-1">{1000 + i}</span>
-                                <span className="text-xs font-bold text-blue-600">{i}</span>
+                                <span className="text-[10px] sm:text-xs text-gray-500 font-mono mt-0.5 sm:mt-1">{1000 + i}</span>
+                                <span className="text-[10px] sm:text-xs font-bold text-blue-600">{i}</span>
                             </div>
                         ))}
                     </div>
-                    <div className="text-center text-sm bg-yellow-50 p-2 border border-yellow-200 rounded mt-2">
+                    <div className="text-center text-xs sm:text-sm bg-yellow-50 p-2 sm:p-3 border border-yellow-200 rounded mt-2 px-2">
                         <p>Base Address (1000) + Offset = Character Address</p>
-                        <p className="text-xs mt-1">Length = 5, Memory Size = 6 (includes \\0)</p>
+                        <p className="text-[10px] sm:text-xs mt-1">Length = 5, Memory Size = 6 (includes \\0)</p>
                     </div>
                 </SketchCard>
 
@@ -159,7 +159,7 @@ When you print a string with \\0:
             confusion: "Don't think strings are a completely different data type — they ARE character arrays, just with a special ending marker. The \\0 is what makes them safe to use."
         },
         content: (
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
                 <SketchCard title="Visual: The Stop Sign Difference">
                     <StringVsCharArray />
                 </SketchCard>
@@ -182,19 +182,19 @@ printf("%s", str);  // Prints: "HELLO" (stops at \\0)
                 />
 
                 <SketchCard title="Quick Comparison: Strings vs Integer Arrays">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="border-2 border-black p-4 bg-white rounded">
-                            <h4 className="font-bold border-b-2 border-gray-200 mb-2">Integer Array</h4>
-                            <ul className="text-sm list-disc pl-4 space-y-1">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                        <div className="border-2 border-black p-3 sm:p-4 bg-white rounded">
+                            <h4 className="font-bold border-b-2 border-gray-200 mb-2 text-sm sm:text-base">Integer Array</h4>
+                            <ul className="text-xs sm:text-sm list-disc pl-3 sm:pl-4 space-y-1">
                                 <li>No terminator needed</li>
                                 <li>Length is fixed/known</li>
                                 <li>Example: [1, 2, 3]</li>
                                 <li>Size stored separately</li>
                             </ul>
                         </div>
-                        <div className="border-2 border-black p-4 bg-highlight transform rotate-1 rounded">
-                            <h4 className="font-bold border-b-2 border-black mb-2">String</h4>
-                            <ul className="text-sm list-disc pl-4 space-y-1">
+                        <div className="border-2 border-black p-3 sm:p-4 bg-highlight transform rotate-1 rounded">
+                            <h4 className="font-bold border-b-2 border-black mb-2 text-sm sm:text-base">String</h4>
+                            <ul className="text-xs sm:text-sm list-disc pl-3 sm:pl-4 space-y-1">
                                 <li>Needs <strong>\\0</strong> to end</li>
                                 <li>Length calculated by counting</li>
                                 <li>Example: ['A', 'B', '\\0']</li>
@@ -267,19 +267,19 @@ Notice something? Almost all string operations are O(n). Why? Because strings do
             confusion: "Don't assume length is O(1) — strings don't store their length! Some languages (like Java's String class) do cache the length, but in C/C++, strlen() is always O(n)."
         },
         content: (
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
                 <SketchCard title="Interactive: String Operations Lab">
                     <StringOperations />
                 </SketchCard>
 
                 <SketchCard title="How Length Works — The Counting Walk">
-                    <div className="bg-yellow-50 p-4 border-2 border-black rounded relative overflow-hidden">
-                        <p className="font-mono text-xl z-10 relative">"HI\\0"</p>
-                        <div className="absolute top-0 left-0 w-full h-full opacity-10 flex items-center justify-center text-4xl font-bold">1... 2... STOP</div>
+                    <div className="bg-yellow-50 p-3 sm:p-4 border-2 border-black rounded relative overflow-hidden">
+                        <p className="font-mono text-base sm:text-lg md:text-xl z-10 relative">"HI\\0"</p>
+                        <div className="absolute top-0 left-0 w-full h-full opacity-10 flex items-center justify-center text-2xl sm:text-3xl md:text-4xl font-bold">1... 2... STOP</div>
                     </div>
-                    <div className="bg-blue-50 p-4 border-l-4 border-blue-500 mt-4">
-                        <p><strong>The Rule:</strong> Count characters <span className="text-red-600 font-bold">BEFORE</span> the null terminator.</p>
-                        <ul className="list-disc pl-6 mt-2 space-y-1">
+                    <div className="bg-blue-50 p-3 sm:p-4 border-l-4 border-blue-500 mt-3 sm:mt-4">
+                        <p className="text-xs sm:text-sm"><strong>The Rule:</strong> Count characters <span className="text-red-600 font-bold">BEFORE</span> the null terminator.</p>
+                        <ul className="list-disc pl-4 sm:pl-6 mt-2 space-y-1 text-xs sm:text-sm">
                             <li>Length = 2 ('H', 'I')</li>
                             <li>Size in Memory = 3 (includes \\0)</li>
                             <li>Time Complexity = O(n) — must check each character</li>
@@ -360,67 +360,67 @@ Space complexity is straightforward:
             confusion: "Don't confuse this with array access (O(1)). String operations like length, compare, and concatenate are O(n) because they must process each character."
         },
         content: (
-            <div className="space-y-6">
-                <div className="overflow-x-auto">
-                    <table className="w-full border-2 border-black text-center bg-white shadow-sketch rounded-lg overflow-hidden">
+            <div className="space-y-4 sm:space-y-6">
+                <div className="overflow-x-auto -mx-2 sm:mx-0">
+                    <table className="w-full border-2 border-black text-center bg-white shadow-sketch rounded-lg overflow-hidden min-w-[400px]">
                         <thead>
                             <tr className="bg-black text-white">
-                                <th className="p-2">Operation</th>
-                                <th className="p-2">Time</th>
-                                <th className="p-2">Space</th>
-                                <th className="p-2">Why?</th>
+                                <th className="p-1.5 sm:p-2 text-xs sm:text-sm">Operation</th>
+                                <th className="p-1.5 sm:p-2 text-xs sm:text-sm">Time</th>
+                                <th className="p-1.5 sm:p-2 text-xs sm:text-sm">Space</th>
+                                <th className="p-1.5 sm:p-2 text-xs sm:text-sm">Why?</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr className="border-b border-gray-200">
-                                <td className="p-2 font-bold">Length</td>
-                                <td className="p-2 text-red-600 font-bold">O(n)</td>
-                                <td className="p-2 text-green-600 font-bold">O(1)</td>
-                                <td className="p-2 text-sm">Walk until \\0</td>
+                                <td className="p-1.5 sm:p-2 font-bold text-xs sm:text-sm">Length</td>
+                                <td className="p-1.5 sm:p-2 text-red-600 font-bold text-xs sm:text-sm">O(n)</td>
+                                <td className="p-1.5 sm:p-2 text-green-600 font-bold text-xs sm:text-sm">O(1)</td>
+                                <td className="p-1.5 sm:p-2 text-[10px] sm:text-xs">Walk until \\0</td>
                             </tr>
                             <tr className="border-b border-gray-200">
-                                <td className="p-2 font-bold">Compare</td>
-                                <td className="p-2 text-red-600 font-bold">O(n)</td>
-                                <td className="p-2 text-green-600 font-bold">O(1)</td>
-                                <td className="p-2 text-sm">Check every letter</td>
+                                <td className="p-1.5 sm:p-2 font-bold text-xs sm:text-sm">Compare</td>
+                                <td className="p-1.5 sm:p-2 text-red-600 font-bold text-xs sm:text-sm">O(n)</td>
+                                <td className="p-1.5 sm:p-2 text-green-600 font-bold text-xs sm:text-sm">O(1)</td>
+                                <td className="p-1.5 sm:p-2 text-[10px] sm:text-xs">Check every letter</td>
                             </tr>
                             <tr className="border-b border-gray-200">
-                                <td className="p-2 font-bold">Concatenate</td>
-                                <td className="p-2 text-red-600 font-bold">O(n)</td>
-                                <td className="p-2 text-red-600 font-bold">O(n)</td>
-                                <td className="p-2 text-sm">Find end → Copy</td>
+                                <td className="p-1.5 sm:p-2 font-bold text-xs sm:text-sm">Concatenate</td>
+                                <td className="p-1.5 sm:p-2 text-red-600 font-bold text-xs sm:text-sm">O(n)</td>
+                                <td className="p-1.5 sm:p-2 text-red-600 font-bold text-xs sm:text-sm">O(n)</td>
+                                <td className="p-1.5 sm:p-2 text-[10px] sm:text-xs">Find end → Copy</td>
                             </tr>
                             <tr className="border-b border-gray-200">
-                                <td className="p-2 font-bold">Copy</td>
-                                <td className="p-2 text-red-600 font-bold">O(n)</td>
-                                <td className="p-2 text-red-600 font-bold">O(n)</td>
-                                <td className="p-2 text-sm">Copy each char</td>
+                                <td className="p-1.5 sm:p-2 font-bold text-xs sm:text-sm">Copy</td>
+                                <td className="p-1.5 sm:p-2 text-red-600 font-bold text-xs sm:text-sm">O(n)</td>
+                                <td className="p-1.5 sm:p-2 text-red-600 font-bold text-xs sm:text-sm">O(n)</td>
+                                <td className="p-1.5 sm:p-2 text-[10px] sm:text-xs">Copy each char</td>
                             </tr>
                             <tr>
-                                <td className="p-2 font-bold">Storage</td>
-                                <td className="p-2 text-green-600 font-bold">-</td>
-                                <td className="p-2 text-red-600 font-bold">O(n)</td>
-                                <td className="p-2 text-sm">n chars + \\0</td>
+                                <td className="p-1.5 sm:p-2 font-bold text-xs sm:text-sm">Storage</td>
+                                <td className="p-1.5 sm:p-2 text-green-600 font-bold text-xs sm:text-sm">-</td>
+                                <td className="p-1.5 sm:p-2 text-red-600 font-bold text-xs sm:text-sm">O(n)</td>
+                                <td className="p-1.5 sm:p-2 text-[10px] sm:text-xs">n chars + \\0</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <SketchCard title="Memory Growth Visualization">
-                    <div className="flex flex-col items-center border-2 border-black p-4 bg-white rounded shadow-sm">
-                        <p className="mb-2 font-bold">Storing "ABC":</p>
-                        <div className="flex gap-1">
-                            <div className="w-10 h-10 border border-black bg-gray-200 flex items-center justify-center">A</div>
-                            <div className="w-10 h-10 border border-black bg-gray-200 flex items-center justify-center">B</div>
-                            <div className="w-10 h-10 border border-black bg-gray-200 flex items-center justify-center">C</div>
-                            <div className="w-10 h-10 border-2 border-red-500 bg-red-100 flex items-center justify-center opacity-70">\0</div>
+                    <div className="flex flex-col items-center border-2 border-black p-3 sm:p-4 bg-white rounded shadow-sm">
+                        <p className="mb-2 font-bold text-sm sm:text-base">Storing "ABC":</p>
+                        <div className="flex gap-0.5 sm:gap-1">
+                            <div className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 border border-black bg-gray-200 flex items-center justify-center text-sm sm:text-base">A</div>
+                            <div className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 border border-black bg-gray-200 flex items-center justify-center text-sm sm:text-base">B</div>
+                            <div className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 border border-black bg-gray-200 flex items-center justify-center text-sm sm:text-base">C</div>
+                            <div className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 border-2 border-red-500 bg-red-100 flex items-center justify-center opacity-70 text-xs sm:text-sm">\0</div>
                         </div>
-                        <p className="mt-2 text-sm text-gray-500">Takes 4 bytes: 3 characters + 1 terminator</p>
-                        <p className="text-xs text-gray-400 mt-1">Space Complexity: O(n) where n = number of characters</p>
+                        <p className="mt-2 text-xs sm:text-sm text-gray-500 text-center px-2">Takes 4 bytes: 3 characters + 1 terminator</p>
+                        <p className="text-[10px] sm:text-xs text-gray-400 mt-1 text-center px-2">Space Complexity: O(n) where n = number of characters</p>
                     </div>
                 </SketchCard>
 
-                <div className="bg-yellow-100 p-3 text-center text-sm border border-yellow-300 rounded">
+                <div className="bg-yellow-100 p-2 sm:p-3 text-center text-xs sm:text-sm border border-yellow-300 rounded px-2">
                     <strong>Key Insight:</strong> O(n) here means "n is the length of the string". Longer strings = more time and space needed.
                 </div>
             </div>
@@ -481,25 +481,25 @@ Immutable: Each modification creates a new string at a new address`,
             confusion: "Don't think immutable means you can't change the variable — you CAN reassign it. What you can't do is modify the string object itself in place."
         },
         content: (
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
                 <SketchCard title="Interactive: Mutable vs Immutable">
                     <MutableVsImmutable />
                 </SketchCard>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-center text-sm">
-                    <div className="p-4 border-2 border-green-600 bg-green-50 rounded">
-                        <h4 className="font-bold text-lg mb-1">Mutable (Whiteboard)</h4>
-                        <p className="font-mono text-xs mb-2">C, C++, Ruby</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 text-center text-xs sm:text-sm">
+                    <div className="p-3 sm:p-4 border-2 border-green-600 bg-green-50 rounded">
+                        <h4 className="font-bold text-base sm:text-lg mb-1">Mutable (Whiteboard)</h4>
+                        <p className="font-mono text-[10px] sm:text-xs mb-2">C, C++, Ruby</p>
                         <hr className="my-2 border-green-200" />
-                        <p className="text-xs">You can erase 'H' and write 'J' instantly.</p>
-                        <p className="text-xs mt-2 text-gray-600">Same memory address, modified in place</p>
+                        <p className="text-[10px] sm:text-xs">You can erase 'H' and write 'J' instantly.</p>
+                        <p className="text-[10px] sm:text-xs mt-2 text-gray-600">Same memory address, modified in place</p>
                     </div>
-                    <div className="p-4 border-2 border-blue-600 bg-blue-50 rounded">
-                        <h4 className="font-bold text-lg mb-1">Immutable (Stone)</h4>
-                        <p className="font-mono text-xs mb-2">Java, Python, JS</p>
+                    <div className="p-3 sm:p-4 border-2 border-blue-600 bg-blue-50 rounded">
+                        <h4 className="font-bold text-base sm:text-lg mb-1">Immutable (Stone)</h4>
+                        <p className="font-mono text-[10px] sm:text-xs mb-2">Java, Python, JS</p>
                         <hr className="my-2 border-blue-200" />
-                        <p className="text-xs">You can't change it. You must carve a <strong>whole new tablet</strong>.</p>
-                        <p className="text-xs mt-2 text-gray-600">New memory address, old string preserved</p>
+                        <p className="text-[10px] sm:text-xs">You can't change it. You must carve a <strong>whole new tablet</strong>.</p>
+                        <p className="text-[10px] sm:text-xs mt-2 text-gray-600">New memory address, old string preserved</p>
                     </div>
                 </div>
 
@@ -586,30 +586,30 @@ Two strings have same letters, different order:
             confusion: "Don't create a reversed copy to compare — that uses extra space. Use two pointers for O(1) space solution."
         },
         content: (
-            <div className="space-y-6">
-                <div className="space-y-4">
-                    <div className="flex items-center gap-4 p-4 border-l-4 border-purple-500 bg-purple-50 shadow-sm rounded">
-                        <div className="text-3xl">🏎️</div>
+            <div className="space-y-4 sm:space-y-6">
+                <div className="space-y-3 sm:space-y-4">
+                    <div className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 border-l-4 border-purple-500 bg-purple-50 shadow-sm rounded">
+                        <div className="text-2xl sm:text-3xl">🏎️</div>
                         <div className="flex-1">
-                            <strong className="text-lg">Palindrome Check</strong>
-                            <p className="text-sm text-gray-600 mt-1">"RACECAR" forwards is "RACECAR" backwards.</p>
-                            <p className="text-xs text-gray-500 mt-1">Use two pointers moving inward, comparing characters.</p>
+                            <strong className="text-sm sm:text-base md:text-lg">Palindrome Check</strong>
+                            <p className="text-xs sm:text-sm text-gray-600 mt-1">"RACECAR" forwards is "RACECAR" backwards.</p>
+                            <p className="text-[10px] sm:text-xs text-gray-500 mt-1">Use two pointers moving inward, comparing characters.</p>
                         </div>
                     </div>
-                    <div className="flex items-center gap-4 p-4 border-l-4 border-orange-500 bg-orange-50 shadow-sm rounded">
-                        <div className="text-3xl">🔄</div>
+                    <div className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 border-l-4 border-orange-500 bg-orange-50 shadow-sm rounded">
+                        <div className="text-2xl sm:text-3xl">🔄</div>
                         <div className="flex-1">
-                            <strong className="text-lg">Reverse String</strong>
-                            <p className="text-sm text-gray-600 mt-1">"HELLO" → "OLLEH". Usually done with Two Pointers.</p>
-                            <p className="text-xs text-gray-500 mt-1">Swap characters from both ends moving inward.</p>
+                            <strong className="text-sm sm:text-base md:text-lg">Reverse String</strong>
+                            <p className="text-xs sm:text-sm text-gray-600 mt-1">"HELLO" → "OLLEH". Usually done with Two Pointers.</p>
+                            <p className="text-[10px] sm:text-xs text-gray-500 mt-1">Swap characters from both ends moving inward.</p>
                         </div>
                     </div>
-                    <div className="flex items-center gap-4 p-4 border-l-4 border-teal-500 bg-teal-50 shadow-sm rounded">
-                        <div className="text-3xl">🔠</div>
+                    <div className="flex items-center gap-2 sm:gap-4 p-3 sm:p-4 border-l-4 border-teal-500 bg-teal-50 shadow-sm rounded">
+                        <div className="text-2xl sm:text-3xl">🔠</div>
                         <div className="flex-1">
-                            <strong className="text-lg">Anagrams</strong>
-                            <p className="text-sm text-gray-600 mt-1">"LISTEN" and "SILENT". Same letters, different order.</p>
-                            <p className="text-xs text-gray-500 mt-1">Count character frequencies and compare.</p>
+                            <strong className="text-sm sm:text-base md:text-lg">Anagrams</strong>
+                            <p className="text-xs sm:text-sm text-gray-600 mt-1">"LISTEN" and "SILENT". Same letters, different order.</p>
+                            <p className="text-[10px] sm:text-xs text-gray-500 mt-1">Count character frequencies and compare.</p>
                         </div>
                     </div>
                 </div>
@@ -726,28 +726,28 @@ Creating a character array without \\0:
             confusion: "Don't assume strings store their length — they don't! Don't use == for string comparison in Java/JS — use .equals() or ===. Always remember the \\0 takes one extra byte."
         },
         content: (
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
                 <SketchCard title="The Cheat Sheet" className="bg-yellow-50">
-                    <ul className="space-y-2 font-bold text-lg">
-                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> String = Char Array + \\0</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> All Ops (Len, Cmp, Cat) = O(n)</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> Java Strings = Immutable (Stone)</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> C/C++ Strings = Mutable (Whiteboard)</li>
-                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600" /> Space Complexity = O(n)</li>
+                    <ul className="space-y-2 font-bold text-sm sm:text-base md:text-lg">
+                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" /> String = Char Array + \\0</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" /> All Ops (Len, Cmp, Cat) = O(n)</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" /> Java Strings = Immutable (Stone)</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" /> C/C++ Strings = Mutable (Whiteboard)</li>
+                        <li className="flex items-center"><CheckCircle className="mr-2 text-green-600 w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" /> Space Complexity = O(n)</li>
                     </ul>
                 </SketchCard>
 
-                <h3 className="text-xl font-bold text-red-600 mb-4">Don't Get Bitten! Common Traps</h3>
+                <h3 className="text-base sm:text-lg md:text-xl font-bold text-red-600 mb-3 sm:mb-4">Don't Get Bitten! Common Traps</h3>
 
-                <div className="bg-red-50 border-2 border-red-300 p-4 rounded transform rotate-1 shadow-sm">
-                    <span className="text-lg font-bold">Trap #1: The Phantom Byte</span>
-                    <p className="mt-1">Assuming "ABC" takes 3 bytes. Nope! It takes 4. <br />(A, B, C, \\0).</p>
-                    <p className="text-xs mt-2 text-gray-600">Always remember: Length + 1 = Memory Size</p>
+                <div className="bg-red-50 border-2 border-red-300 p-3 sm:p-4 rounded transform rotate-1 shadow-sm">
+                    <span className="text-sm sm:text-base md:text-lg font-bold">Trap #1: The Phantom Byte</span>
+                    <p className="mt-1 text-xs sm:text-sm">Assuming "ABC" takes 3 bytes. Nope! It takes 4. <br />(A, B, C, \\0).</p>
+                    <p className="text-[10px] sm:text-xs mt-2 text-gray-600">Always remember: Length + 1 = Memory Size</p>
                 </div>
 
-                <div className="bg-red-50 border-2 border-red-300 p-4 rounded transform -rotate-1 shadow-sm mt-2">
-                    <span className="text-lg font-bold">Trap #2: "==" vs "equals()"</span>
-                    <p className="mt-1">In Java/JS, <span className="font-mono">==</span> checks if they are the <em>same object</em> in memory. Use <span className="font-mono">.equals()</span> or <span className="font-mono">===</span> to check the text!</p>
+                <div className="bg-red-50 border-2 border-red-300 p-3 sm:p-4 rounded transform -rotate-1 shadow-sm mt-2">
+                    <span className="text-sm sm:text-base md:text-lg font-bold">Trap #2: "==" vs "equals()"</span>
+                    <p className="mt-1 text-xs sm:text-sm">In Java/JS, <span className="font-mono">==</span> checks if they are the <em>same object</em> in memory. Use <span className="font-mono">.equals()</span> or <span className="font-mono">===</span> to check the text!</p>
                     <CodeSnippet
                         title="Wrong vs Right"
                         code={`// WRONG (Java)
@@ -761,9 +761,9 @@ if (str1 === str2) { ... }  // Compares content`}
                     />
                 </div>
 
-                <div className="bg-red-50 border-2 border-red-300 p-4 rounded transform rotate-1 shadow-sm mt-2">
-                    <span className="text-lg font-bold">Trap #3: Missing Null Terminator</span>
-                    <p className="mt-1">Creating a character array without \\0 causes functions to read past your data, showing garbage memory or crashing.</p>
+                <div className="bg-red-50 border-2 border-red-300 p-3 sm:p-4 rounded transform rotate-1 shadow-sm mt-2">
+                    <span className="text-sm sm:text-base md:text-lg font-bold">Trap #3: Missing Null Terminator</span>
+                    <p className="mt-1 text-xs sm:text-sm">Creating a character array without \\0 causes functions to read past your data, showing garbage memory or crashing.</p>
                     <CodeSnippet
                         title="Dangerous Code"
                         code={`// DANGEROUS
@@ -775,37 +775,37 @@ char str[] = "HELLO";  // Includes \\0 automatically`}
                     />
                 </div>
 
-                <div className="bg-blue-50 border-2 border-blue-300 p-4 rounded shadow-sm mt-4">
-                    <h4 className="font-bold text-lg mb-2">Quick Reference Table</h4>
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-sm border border-black">
+                <div className="bg-blue-50 border-2 border-blue-300 p-3 sm:p-4 rounded shadow-sm mt-3 sm:mt-4">
+                    <h4 className="font-bold text-sm sm:text-base md:text-lg mb-2">Quick Reference Table</h4>
+                    <div className="overflow-x-auto -mx-2 sm:mx-0">
+                        <table className="w-full text-xs sm:text-sm border border-black min-w-[300px]">
                             <thead className="bg-black text-white">
                                 <tr>
-                                    <th className="p-2 border border-white">Operation</th>
-                                    <th className="p-2 border border-white">Time</th>
-                                    <th className="p-2 border border-white">Space</th>
+                                    <th className="p-1.5 sm:p-2 border border-white">Operation</th>
+                                    <th className="p-1.5 sm:p-2 border border-white">Time</th>
+                                    <th className="p-1.5 sm:p-2 border border-white">Space</th>
                                 </tr>
                             </thead>
                             <tbody className="bg-white">
                                 <tr>
-                                    <td className="p-2 border border-black">Length</td>
-                                    <td className="p-2 border border-black text-red-600 font-bold">O(n)</td>
-                                    <td className="p-2 border border-black text-green-600 font-bold">O(1)</td>
+                                    <td className="p-1.5 sm:p-2 border border-black">Length</td>
+                                    <td className="p-1.5 sm:p-2 border border-black text-red-600 font-bold">O(n)</td>
+                                    <td className="p-1.5 sm:p-2 border border-black text-green-600 font-bold">O(1)</td>
                                 </tr>
                                 <tr>
-                                    <td className="p-2 border border-black">Compare</td>
-                                    <td className="p-2 border border-black text-red-600 font-bold">O(n)</td>
-                                    <td className="p-2 border border-black text-green-600 font-bold">O(1)</td>
+                                    <td className="p-1.5 sm:p-2 border border-black">Compare</td>
+                                    <td className="p-1.5 sm:p-2 border border-black text-red-600 font-bold">O(n)</td>
+                                    <td className="p-1.5 sm:p-2 border border-black text-green-600 font-bold">O(1)</td>
                                 </tr>
                                 <tr>
-                                    <td className="p-2 border border-black">Concatenate</td>
-                                    <td className="p-2 border border-black text-red-600 font-bold">O(n)</td>
-                                    <td className="p-2 border border-black text-red-600 font-bold">O(n)</td>
+                                    <td className="p-1.5 sm:p-2 border border-black">Concatenate</td>
+                                    <td className="p-1.5 sm:p-2 border border-black text-red-600 font-bold">O(n)</td>
+                                    <td className="p-1.5 sm:p-2 border border-black text-red-600 font-bold">O(n)</td>
                                 </tr>
                                 <tr>
-                                    <td className="p-2 border border-black">Storage</td>
-                                    <td className="p-2 border border-black">-</td>
-                                    <td className="p-2 border border-black text-red-600 font-bold">O(n)</td>
+                                    <td className="p-1.5 sm:p-2 border border-black">Storage</td>
+                                    <td className="p-1.5 sm:p-2 border border-black">-</td>
+                                    <td className="p-1.5 sm:p-2 border border-black text-red-600 font-bold">O(n)</td>
                                 </tr>
                             </tbody>
                         </table>

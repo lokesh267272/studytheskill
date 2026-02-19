@@ -93,25 +93,25 @@ export const SpeedComparison: React.FC = () => {
     ];
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-3 md:space-y-4 px-1">
             {/* Slider */}
-            <div className="flex items-center gap-4 justify-center flex-wrap">
-                <label className="font-bold text-sm">Input size (n):</label>
+            <div className="flex items-center gap-2 md:gap-4 justify-center flex-wrap">
+                <label className="font-bold text-xs md:text-sm">Input size (n):</label>
                 <input
                     type="range" min={2} max={10} value={n}
                     onChange={(e) => { setN(parseInt(e.target.value)); reset(); }}
-                    className="w-40 accent-black cursor-pointer"
+                    className="w-32 md:w-40 accent-black cursor-pointer"
                 />
-                <span className="font-code font-bold text-lg bg-gray-100 px-3 py-1 rounded border-2 border-black min-w-[48px] text-center">{n}</span>
+                <span className="font-code font-bold text-base md:text-lg bg-gray-100 px-2 md:px-3 py-1 rounded border-2 border-black min-w-[40px] md:min-w-[48px] text-center">{n}</span>
             </div>
 
             {/* Explainer */}
-            <p className="text-center text-xs text-gray-500 italic">
+            <p className="text-center text-[10px] md:text-xs text-gray-500 italic px-2">
                 Each algorithm counts its operations one by one. The one that finishes first is the fastest!
             </p>
 
             {/* Algorithm cards */}
-            <div className="space-y-3">
+            <div className="space-y-2 md:space-y-3">
                 {algorithms.map((alg) => {
                     const count = counts[alg.key];
                     const isDone = done[alg.key];
@@ -120,39 +120,39 @@ export const SpeedComparison: React.FC = () => {
                     return (
                         <div
                             key={alg.key}
-                            className="rounded-xl border-2 p-3 transition-all duration-300"
+                            className="rounded-xl border-2 p-2 md:p-3 transition-all duration-300"
                             style={{
                                 borderColor: isDone ? alg.border : '#d1d5db',
                                 backgroundColor: isDone ? alg.bg : '#f9fafb',
                             }}
                         >
                             {/* Header row */}
-                            <div className="flex items-center justify-between mb-2">
-                                <div className="flex items-center gap-2">
-                                    <span className="font-code font-bold text-base" style={{ color: alg.color }}>{alg.label}</span>
-                                    <span className="text-xs text-gray-500">— {alg.name}</span>
+                            <div className="flex items-center justify-between mb-1.5 md:mb-2 flex-wrap gap-1">
+                                <div className="flex items-center gap-1.5 md:gap-2 flex-wrap">
+                                    <span className="font-code font-bold text-sm md:text-base" style={{ color: alg.color }}>{alg.label}</span>
+                                    <span className="text-[10px] md:text-xs text-gray-500">— {alg.name}</span>
                                 </div>
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1 md:gap-2">
                                     {isDone ? (
                                         <motion.div
                                             initial={{ scale: 0, rotate: -20 }}
                                             animate={{ scale: 1, rotate: 0 }}
                                             transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                                            className="flex items-center gap-1 px-2 py-0.5 rounded-full text-white text-xs font-bold"
+                                            className="flex items-center gap-0.5 md:gap-1 px-1.5 md:px-2 py-0.5 rounded-full text-white text-[10px] md:text-xs font-bold"
                                             style={{ backgroundColor: alg.color }}
                                         >
-                                            {alg.medal} Done in {alg.total} step{alg.total !== 1 ? 's' : ''}!
+                                            {alg.medal} <span className="hidden sm:inline">Done in {alg.total} step{alg.total !== 1 ? 's' : ''}!</span><span className="sm:hidden">{alg.total}</span>
                                         </motion.div>
                                     ) : (
-                                        <span className="text-xs text-gray-400 font-code">
-                                            {running ? `${count} / ${alg.total} ops` : `needs ${alg.total} op${alg.total !== 1 ? 's' : ''}`}
+                                        <span className="text-[10px] md:text-xs text-gray-400 font-code">
+                                            {running ? `${count}/${alg.total}` : `${alg.total}`}
                                         </span>
                                     )}
                                 </div>
                             </div>
 
                             {/* Progress bar */}
-                            <div className="h-5 rounded-full border-2 border-black overflow-hidden bg-white relative">
+                            <div className="h-4 md:h-5 rounded-full border-2 border-black overflow-hidden bg-white relative">
                                 <motion.div
                                     className="h-full rounded-full"
                                     style={{ backgroundColor: alg.color }}
@@ -161,13 +161,13 @@ export const SpeedComparison: React.FC = () => {
                                     transition={{ duration: 0.06, ease: 'linear' }}
                                 />
                                 {pct > 20 && (
-                                    <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-[10px] drop-shadow">
+                                    <span className="absolute inset-0 flex items-center justify-center text-white font-bold text-[9px] md:text-[10px] drop-shadow">
                                         {count} / {alg.total}
                                     </span>
                                 )}
                             </div>
 
-                            <p className="text-xs mt-1.5 font-medium" style={{ color: alg.color }}>
+                            <p className="text-[10px] md:text-xs mt-1 md:mt-1.5 font-medium" style={{ color: alg.color }}>
                                 {alg.desc}
                             </p>
                         </div>
@@ -176,28 +176,31 @@ export const SpeedComparison: React.FC = () => {
             </div>
 
             {/* Key insight */}
-            <div className="bg-gray-900 text-white rounded-xl p-3 text-center text-sm">
-                <span className="font-bold text-emerald-400">O(1)</span> = <span className="font-bold">1 step</span> always &nbsp;·&nbsp;
-                <span className="font-bold text-amber-400">O(n)</span> = <span className="font-bold">{n} steps</span> &nbsp;·&nbsp;
-                <span className="font-bold text-red-400">O(n²)</span> = <span className="font-bold">{n * n} steps</span>
-                <br />
-                <span className="text-gray-400 text-xs">Fewer operations = finishes sooner = faster algorithm</span>
+            <div className="bg-gray-900 text-white rounded-xl p-2 md:p-3 text-center text-xs md:text-sm">
+                <div className="flex flex-wrap justify-center items-center gap-1 md:gap-2">
+                    <span className="font-bold text-emerald-400">O(1)</span> = <span className="font-bold">1 step</span>
+                    <span className="hidden sm:inline">&nbsp;·&nbsp;</span>
+                    <span className="font-bold text-amber-400">O(n)</span> = <span className="font-bold">{n} steps</span>
+                    <span className="hidden sm:inline">&nbsp;·&nbsp;</span>
+                    <span className="font-bold text-red-400">O(n²)</span> = <span className="font-bold">{n * n} steps</span>
+                </div>
+                <div className="text-[10px] md:text-xs text-gray-400 mt-1">Fewer operations = finishes sooner = faster algorithm</div>
             </div>
 
             {/* Buttons */}
-            <div className="flex justify-center gap-3">
+            <div className="flex justify-center gap-2 md:gap-3 flex-wrap">
                 <button
                     onClick={startRace}
                     disabled={running}
-                    className="flex items-center gap-2 bg-black text-white px-5 py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100"
+                    className="flex items-center gap-1.5 md:gap-2 bg-black text-white px-4 md:px-5 py-2 md:py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100 text-sm md:text-base"
                 >
-                    <Play size={16} /> {running ? 'Counting...' : 'Start'}
+                    <Play size={14} className="md:w-4 md:h-4" /> <span>{running ? 'Counting...' : 'Start'}</span>
                 </button>
                 <button
                     onClick={reset}
-                    className="flex items-center gap-2 bg-white border-2 border-black px-5 py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform"
+                    className="flex items-center gap-1.5 md:gap-2 bg-white border-2 border-black px-4 md:px-5 py-2 md:py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform text-sm md:text-base"
                 >
-                    <RotateCcw size={16} /> Reset
+                    <RotateCcw size={14} className="md:w-4 md:h-4" /> <span>Reset</span>
                 </button>
             </div>
         </div>
@@ -331,12 +334,12 @@ export const SearchVisualizer: React.FC = () => {
     ];
 
     return (
-        <div className="space-y-5">
-            <div className="text-center text-sm text-gray-600 font-bold">
-                Array: [{items.join(', ')}]
+        <div className="space-y-3 md:space-y-5 px-1">
+            <div className="text-center text-xs md:text-sm text-gray-600 font-bold px-2">
+                Array: <span className="font-mono text-[10px] md:text-xs">{items.join(', ')}</span>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3 md:space-y-4">
                 {lanes.map((lane) => {
                     const pos = positions[lane.key];
                     const isFound = found[lane.key];
@@ -345,30 +348,30 @@ export const SearchVisualizer: React.FC = () => {
                         : Math.max(0, pos + 1);
 
                     return (
-                        <div key={lane.key} className="space-y-1.5">
-                            <div className="flex items-center justify-between px-1">
-                                <div className="flex items-center gap-2">
-                                    <div className="w-3 h-3 rounded-full border-2" style={{ backgroundColor: lane.color, borderColor: lane.borderColor }} />
-                                    <span className="font-bold text-sm">{lane.label}</span>
-                                    <span className="text-xs text-gray-500">({lane.sublabel})</span>
+                        <div key={lane.key} className="space-y-1 md:space-y-1.5">
+                            <div className="flex items-center justify-between px-1 flex-wrap gap-1">
+                                <div className="flex items-center gap-1.5 md:gap-2 flex-wrap">
+                                    <div className="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full border-2 shrink-0" style={{ backgroundColor: lane.color, borderColor: lane.borderColor }} />
+                                    <span className="font-bold text-xs md:text-sm">{lane.label}</span>
+                                    <span className="text-[10px] md:text-xs text-gray-500 hidden sm:inline">({lane.sublabel})</span>
                                 </div>
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1.5 md:gap-2">
                                     {isFound && (
                                         <motion.span
                                             initial={{ scale: 0 }}
                                             animate={{ scale: 1 }}
-                                            className="font-code text-xs font-bold px-2 py-0.5 rounded-full text-white"
+                                            className="font-code text-[10px] md:text-xs font-bold px-1.5 md:px-2 py-0.5 rounded-full text-white"
                                             style={{ backgroundColor: lane.color }}
                                         >
                                             {lane.notation}
                                         </motion.span>
                                     )}
-                                    <span className="font-code text-xs text-gray-600">
+                                    <span className="font-code text-[10px] md:text-xs text-gray-600">
                                         {checks > 0 ? `${checks} check${checks > 1 ? 's' : ''}` : '—'}
                                     </span>
                                 </div>
                             </div>
-                            <div className="flex gap-1 p-2 bg-gray-50 border-2 border-black rounded-lg">
+                            <div className="flex gap-0.5 md:gap-1 p-1 md:p-2 bg-gray-50 border-2 border-black rounded-lg overflow-x-auto">
                                 {items.map((val, idx) => {
                                     let cellBg = 'bg-white';
                                     let cellBorder = 'border-gray-300';
@@ -398,23 +401,23 @@ export const SearchVisualizer: React.FC = () => {
                                     return (
                                         <div
                                             key={idx}
-                                            className={`relative flex-1 h-10 border-2 ${cellBorder} flex items-center justify-center font-bold text-sm rounded ${cellBg} ${textColor} transition-all duration-200`}
+                                            className={`relative flex-1 min-w-[35px] md:min-w-0 h-8 md:h-10 border-2 ${cellBorder} flex items-center justify-center font-bold text-xs md:text-sm rounded ${cellBg} ${textColor} transition-all duration-200`}
                                             style={isFoundCell ? { backgroundColor: lane.bgColor, borderColor: lane.borderColor } : isCurrentPos ? { backgroundColor: '#dbeafe', borderColor: '#3b82f6' } : {}}
                                         >
                                             {val}
                                             {isCurrentPos && (
                                                 <motion.div
-                                                    className="absolute -top-2.5 left-1/2 -translate-x-1/2"
+                                                    className="absolute -top-2 left-1/2 -translate-x-1/2"
                                                     initial={{ y: -8, opacity: 0 }}
                                                     animate={{ y: 0, opacity: 1 }}
                                                     transition={{ type: 'spring', stiffness: 400 }}
                                                 >
-                                                    <Search size={12} className="text-blue-600" />
+                                                    <Search size={10} className="md:w-3 md:h-3 text-blue-600" />
                                                 </motion.div>
                                             )}
                                             {isFoundCell && (
                                                 <motion.div
-                                                    className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-xs font-bold"
+                                                    className="absolute -top-2 left-1/2 -translate-x-1/2 text-[10px] md:text-xs font-bold"
                                                     initial={{ scale: 0, rotate: -20 }}
                                                     animate={{ scale: 1, rotate: 0 }}
                                                     style={{ color: lane.color }}
@@ -431,19 +434,19 @@ export const SearchVisualizer: React.FC = () => {
                 })}
             </div>
 
-            <div className="flex justify-center gap-3">
+            <div className="flex justify-center gap-2 md:gap-3 flex-wrap">
                 <button
                     onClick={startSearch}
                     disabled={isSearching}
-                    className="flex items-center gap-2 bg-black text-white px-5 py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100"
+                    className="flex items-center gap-1.5 md:gap-2 bg-black text-white px-4 md:px-5 py-2 md:py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100 text-sm md:text-base"
                 >
-                    <Play size={16} /> {isSearching ? 'Searching...' : 'Search All 3'}
+                    <Play size={14} className="md:w-4 md:h-4" /> <span>{isSearching ? 'Searching...' : 'Search All 3'}</span>
                 </button>
                 <button
                     onClick={reset}
-                    className="flex items-center gap-2 bg-white border-2 border-black px-5 py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform"
+                    className="flex items-center gap-1.5 md:gap-2 bg-white border-2 border-black px-4 md:px-5 py-2 md:py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform text-sm md:text-base"
                 >
-                    <RotateCcw size={16} /> Reset
+                    <RotateCcw size={14} className="md:w-4 md:h-4" /> <span>Reset</span>
                 </button>
             </div>
         </div>
@@ -476,19 +479,19 @@ export const ComplexityGraph: React.FC<{ types: ('O(1)' | 'O(log n)' | 'O(n)' | 
     };
 
     return (
-        <div className="space-y-3">
-            <div className="h-72 w-full bg-white border-2 border-black p-3 rounded-lg relative shadow-sketch">
+        <div className="space-y-2 md:space-y-3 px-1">
+            <div className="h-56 md:h-72 w-full bg-white border-2 border-black p-2 md:p-3 rounded-lg relative shadow-sketch">
                 <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: 30 }}>
+                    <LineChart data={data} margin={{ top: 5, right: 10, left: 5, bottom: 20 }}>
                         <CartesianGrid strokeDasharray="4 4" opacity={0.15} />
-                        <XAxis dataKey="n" tick={{ fontSize: 11 }} stroke="#666">
-                            <Label value="Input Size (n)" offset={-20} position="insideBottom" style={{ fontWeight: 'bold', fill: '#333', fontSize: 12 }} />
+                        <XAxis dataKey="n" tick={{ fontSize: 9 }} stroke="#666">
+                            <Label value="Input Size (n)" offset={-10} position="insideBottom" style={{ fontWeight: 'bold', fill: '#333', fontSize: 10 }} />
                         </XAxis>
-                        <YAxis tick={{ fontSize: 11 }} stroke="#666">
-                            <Label value="Operations" angle={-90} position="insideLeft" offset={5} style={{ fontWeight: 'bold', fill: '#333', fontSize: 12 }} />
+                        <YAxis tick={{ fontSize: 9 }} stroke="#666">
+                            <Label value="Operations" angle={-90} position="insideLeft" offset={3} style={{ fontWeight: 'bold', fill: '#333', fontSize: 10 }} />
                         </YAxis>
                         <Tooltip
-                            contentStyle={{ border: '2px solid black', borderRadius: '8px', backgroundColor: 'white', color: 'black', fontSize: 12 }}
+                            contentStyle={{ border: '2px solid black', borderRadius: '8px', backgroundColor: 'white', color: 'black', fontSize: 11 }}
                             formatter={(value: any) => [parseFloat(value).toFixed(1), '']}
                             labelFormatter={(label) => `n = ${label}`}
                         />
@@ -498,7 +501,7 @@ export const ComplexityGraph: React.FC<{ types: ('O(1)' | 'O(log n)' | 'O(n)' | 
                                 type="monotone"
                                 dataKey={t}
                                 stroke={colors[t]}
-                                strokeWidth={3}
+                                strokeWidth={2}
                                 dot={false}
                                 isAnimationActive={true}
                                 animationDuration={1200}
@@ -506,23 +509,23 @@ export const ComplexityGraph: React.FC<{ types: ('O(1)' | 'O(log n)' | 'O(n)' | 
                         ))}
                     </LineChart>
                 </ResponsiveContainer>
-                <div className="absolute top-3 right-3 bg-white/95 p-2 border-2 border-black rounded text-[11px] shadow-sm z-20">
+                <div className="absolute top-1.5 right-1.5 md:top-3 md:right-3 bg-white/95 p-1.5 md:p-2 border-2 border-black rounded text-[9px] md:text-[11px] shadow-sm z-20">
                     {types.map(t => (
-                        <div key={t} className="flex items-center gap-2 mb-0.5 last:mb-0">
-                            <div className="w-4 h-1 rounded" style={{ backgroundColor: colors[t] }}></div>
+                        <div key={t} className="flex items-center gap-1 md:gap-2 mb-0.5 last:mb-0">
+                            <div className="w-3 h-0.5 md:w-4 md:h-1 rounded" style={{ backgroundColor: colors[t] }}></div>
                             <span className="font-bold font-code">{t}</span>
                         </div>
                     ))}
                 </div>
             </div>
-            <div className="flex items-center gap-3 justify-center">
-                <label className="text-xs font-bold text-gray-600">Range:</label>
+            <div className="flex items-center gap-2 md:gap-3 justify-center flex-wrap">
+                <label className="text-[10px] md:text-xs font-bold text-gray-600">Range:</label>
                 <input
                     type="range" min={5} max={30} value={range}
                     onChange={(e) => setRange(parseInt(e.target.value))}
-                    className="w-32 accent-black cursor-pointer"
+                    className="w-24 md:w-32 accent-black cursor-pointer"
                 />
-                <span className="font-code text-xs">n = 1..{range}</span>
+                <span className="font-code text-[10px] md:text-xs">n = 1..{range}</span>
             </div>
         </div>
     );
@@ -569,25 +572,25 @@ export const MemoryVisualizer: React.FC = () => {
     const constantVars = ['total', 'i'];
 
     return (
-        <div className="space-y-5">
-            <div className="flex items-center gap-4 justify-center flex-wrap">
-                <label className="font-bold text-sm">Input size (n):</label>
+        <div className="space-y-3 md:space-y-5 px-1">
+            <div className="flex items-center gap-2 md:gap-4 justify-center flex-wrap">
+                <label className="font-bold text-xs md:text-sm">Input size (n):</label>
                 <input
                     type="range" min={3} max={12} value={n}
                     onChange={(e) => setN(parseInt(e.target.value))}
-                    className="w-40 accent-black cursor-pointer"
+                    className="w-32 md:w-40 accent-black cursor-pointer"
                 />
-                <span className="font-code font-bold text-lg bg-gray-100 px-3 py-1 rounded border-2 border-black min-w-[48px] text-center">{n}</span>
+                <span className="font-code font-bold text-base md:text-lg bg-gray-100 px-2 md:px-3 py-1 rounded border-2 border-black min-w-[40px] md:min-w-[48px] text-center">{n}</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                 {/* O(1) Space Side */}
                 <div className="border-2 border-black rounded-lg overflow-hidden">
-                    <div className="bg-green-500 text-white px-3 py-2 font-bold text-sm text-center border-b-2 border-black">
+                    <div className="bg-green-500 text-white px-2 md:px-3 py-1.5 md:py-2 font-bold text-xs md:text-sm text-center border-b-2 border-black">
                         O(1) Space — findSum()
                     </div>
-                    <div className="p-4 bg-green-50 min-h-[180px] flex flex-col items-center justify-center gap-2">
-                        <p className="text-xs text-gray-600 mb-2">Extra memory used:</p>
+                    <div className="p-3 md:p-4 bg-green-50 min-h-[140px] md:min-h-[180px] flex flex-col items-center justify-center gap-1.5 md:gap-2">
+                        <p className="text-[10px] md:text-xs text-gray-600 mb-1 md:mb-2">Extra memory used:</p>
                         <AnimatePresence>
                             {showAllocation && constantVars.map((v, i) => (
                                 <motion.div
@@ -596,21 +599,21 @@ export const MemoryVisualizer: React.FC = () => {
                                     animate={{ scale: 1, opacity: 1 }}
                                     exit={{ scale: 0 }}
                                     transition={{ delay: i * 0.15, type: 'spring', stiffness: 300 }}
-                                    className="w-full max-w-[140px] h-9 bg-green-200 border-2 border-green-600 rounded flex items-center justify-center font-code text-xs font-bold"
+                                    className="w-full max-w-[120px] md:max-w-[140px] h-7 md:h-9 bg-green-200 border-2 border-green-600 rounded flex items-center justify-center font-code text-[10px] md:text-xs font-bold"
                                 >
                                     {v}
                                 </motion.div>
                             ))}
                         </AnimatePresence>
                         {!showAllocation && (
-                            <span className="text-gray-400 text-sm">Click "Allocate" to start</span>
+                            <span className="text-gray-400 text-xs md:text-sm">Click "Allocate" to start</span>
                         )}
                         {showAllocation && (
                             <motion.p
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.4 }}
-                                className="text-xs font-bold text-green-700 mt-2"
+                                className="text-[10px] md:text-xs font-bold text-green-700 mt-1 md:mt-2 text-center px-2"
                             >
                                 Always 2 variables, no matter n!
                             </motion.p>
@@ -620,12 +623,12 @@ export const MemoryVisualizer: React.FC = () => {
 
                 {/* O(n) Space Side */}
                 <div className="border-2 border-black rounded-lg overflow-hidden">
-                    <div className="bg-red-500 text-white px-3 py-2 font-bold text-sm text-center border-b-2 border-black">
+                    <div className="bg-red-500 text-white px-2 md:px-3 py-1.5 md:py-2 font-bold text-xs md:text-sm text-center border-b-2 border-black">
                         O(n) Space — doubleAll()
                     </div>
-                    <div className="p-4 bg-red-50 min-h-[180px] flex flex-col items-center gap-2">
-                        <p className="text-xs text-gray-600 mb-2">Extra memory used (result[]):</p>
-                        <div className="flex flex-wrap gap-1 justify-center">
+                    <div className="p-3 md:p-4 bg-red-50 min-h-[140px] md:min-h-[180px] flex flex-col items-center gap-1.5 md:gap-2">
+                        <p className="text-[10px] md:text-xs text-gray-600 mb-1 md:mb-2">Extra memory used (result[]):</p>
+                        <div className="flex flex-wrap gap-0.5 md:gap-1 justify-center">
                             <AnimatePresence>
                                 {showAllocation && Array.from({ length: Math.min(allocStep, n) }).map((_, i) => (
                                     <motion.div
@@ -634,7 +637,7 @@ export const MemoryVisualizer: React.FC = () => {
                                         animate={{ scale: 1, opacity: 1, rotate: 0 }}
                                         exit={{ scale: 0 }}
                                         transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                                        className="w-9 h-9 bg-red-200 border-2 border-red-500 rounded flex items-center justify-center font-code text-[10px] font-bold"
+                                        className="w-7 h-7 md:w-9 md:h-9 bg-red-200 border-2 border-red-500 rounded flex items-center justify-center font-code text-[9px] md:text-[10px] font-bold"
                                     >
                                         [{i}]
                                     </motion.div>
@@ -642,13 +645,13 @@ export const MemoryVisualizer: React.FC = () => {
                             </AnimatePresence>
                         </div>
                         {!showAllocation && (
-                            <span className="text-gray-400 text-sm">Click "Allocate" to start</span>
+                            <span className="text-gray-400 text-xs md:text-sm">Click "Allocate" to start</span>
                         )}
                         {showAllocation && allocStep >= n && (
                             <motion.p
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
-                                className="text-xs font-bold text-red-700 mt-2"
+                                className="text-[10px] md:text-xs font-bold text-red-700 mt-1 md:mt-2 text-center px-2"
                             >
                                 {n} new slots! Grows with input.
                             </motion.p>
@@ -657,19 +660,19 @@ export const MemoryVisualizer: React.FC = () => {
                 </div>
             </div>
 
-            <div className="flex justify-center gap-3">
+            <div className="flex justify-center gap-2 md:gap-3 flex-wrap">
                 <button
                     onClick={startAlloc}
                     disabled={showAllocation && allocStep < n}
-                    className="flex items-center gap-2 bg-black text-white px-5 py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100"
+                    className="flex items-center gap-1.5 md:gap-2 bg-black text-white px-4 md:px-5 py-2 md:py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform disabled:opacity-50 disabled:hover:scale-100 text-sm md:text-base"
                 >
-                    <Play size={16} /> Allocate Memory
+                    <Play size={14} className="md:w-4 md:h-4" /> <span>Allocate Memory</span>
                 </button>
                 <button
                     onClick={reset}
-                    className="flex items-center gap-2 bg-white border-2 border-black px-5 py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform"
+                    className="flex items-center gap-1.5 md:gap-2 bg-white border-2 border-black px-4 md:px-5 py-2 md:py-2.5 font-bold rounded-md shadow-sketch hover:scale-105 transition-transform text-sm md:text-base"
                 >
-                    <RotateCcw size={16} /> Reset
+                    <RotateCcw size={14} className="md:w-4 md:h-4" /> <span>Reset</span>
                 </button>
             </div>
         </div>
