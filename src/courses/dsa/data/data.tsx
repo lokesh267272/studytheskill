@@ -1,4 +1,5 @@
 import { ContentSection } from '../types';
+import { moduleRoadmapData } from './data_module_roadmap';
 import { module1Data } from './data_module1';
 import { module2Data } from './data_module2';
 import { module3Data } from './data_module3';
@@ -9,16 +10,35 @@ import { module7Data } from './data_module7';
 import { module8Data } from './data_module8';
 import { module9Data } from './data_module9';
 
+import { module1Telugu } from './data_module1_telugu';
+import { module2Telugu } from './data_module2_telugu';
+import { module3Telugu } from './data_module3_telugu';
+import { module4Telugu } from './data_module4_telugu';
+import { module5Telugu } from './data_module5_telugu';
+import { module6Telugu } from './data_module6_telugu';
+import { module7Telugu } from './data_module7_telugu';
+import { module8Telugu } from './data_module8_telugu';
+import { module9Telugu } from './data_module9_telugu';
+
+// Helper to attach telugu translations
+const withTelugu = (sections: ContentSection[], teluguDict: Record<string, any>) => {
+    return sections.map(section => ({
+        ...section,
+        telugu: teluguDict[section.id] || null
+    }));
+};
+
 export const contentData: ContentSection[] = [
-    ...module1Data,
-    ...module2Data,
-    ...module3Data,
-    ...module4Data,
-    ...module5Data,
-    ...module6Data,
-    ...module7Data,
-    ...module8Data,
-    ...module9Data
+    ...moduleRoadmapData,
+    ...withTelugu([...module1Data], module1Telugu),
+    ...withTelugu([...module2Data], module2Telugu),
+    ...withTelugu([...module3Data], module3Telugu),
+    ...withTelugu([...module4Data], module4Telugu),
+    ...withTelugu([...module5Data], module5Telugu),
+    ...withTelugu([...module6Data], module6Telugu),
+    ...withTelugu([...module7Data], module7Telugu),
+    ...withTelugu([...module8Data], module8Telugu),
+    ...withTelugu([...module9Data], module9Telugu)
 ];
 
 export const finalQuizMCQs: any[] = [

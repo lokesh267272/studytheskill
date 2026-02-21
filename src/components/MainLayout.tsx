@@ -44,7 +44,7 @@ export const MainLayout = () => {
                 <main ref={mainRef} className="flex-1 overflow-y-auto w-full relative">
                     {/* Paper texture overlay for the content area */}
                     <div className="min-h-full pb-20 md:p-0">
-                        <Outlet context={{ isSidebarCollapsed, setIsSidebarCollapsed }} />
+                        <Outlet context={{ isSidebarCollapsed, setIsSidebarCollapsed, sidebarOpen, setSidebarOpen }} />
                     </div>
 
                     {/* Footer Credit */}

@@ -14,10 +14,20 @@ interface Props {
 export const TopicViewer: React.FC<Props> = ({ topic }) => {
   const componentRef = React.useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-  const { isSidebarCollapsed, setIsSidebarCollapsed } = useOutletContext<LayoutContextType>();
+  const { isSidebarCollapsed, setIsSidebarCollapsed, sidebarOpen, setSidebarOpen } = useOutletContext<LayoutContextType>();
   const [isTranslated, setIsTranslated] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const isModule1 = topic.id.startsWith('t1-');
   const isModule2 = topic.id.startsWith('t2-');
+
+  // Update mobile state on resize
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Reset translation when topic changes
   useEffect(() => {
@@ -200,11 +210,19 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center gap-3">
               <SketchyButton
-                onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-                className={`text-sm px-3 py-2 flex items-center gap-2 ${isSidebarCollapsed ? '!bg-blue-100' : ''}`}
+                onClick={() => {
+                  // On mobile: toggle sidebar visibility
+                  // On desktop: toggle sidebar collapse
+                  if (isMobile) {
+                    setSidebarOpen?.(!sidebarOpen);
+                  } else {
+                    setIsSidebarCollapsed(!isSidebarCollapsed);
+                  }
+                }}
+                className={`text-sm px-3 py-2 flex items-center gap-2 ${(isMobile ? sidebarOpen : isSidebarCollapsed) ? '!bg-blue-100' : ''}`}
               >
-                {isSidebarCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
-                <span className="hidden sm:inline">{isSidebarCollapsed ? "Show Contents" : "Collapse Contents"}</span>
+                {(isMobile ? sidebarOpen : isSidebarCollapsed) ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+                <span className="hidden sm:inline">{(isMobile ? (sidebarOpen ? "Hide Contents" : "Show Contents") : (isSidebarCollapsed ? "Show Contents" : "Collapse Contents"))}</span>
               </SketchyButton>
 
               <SketchyButton

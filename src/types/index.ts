@@ -8,6 +8,8 @@ export interface AnimationFrame {
 export interface LayoutContextType {
     isSidebarCollapsed: boolean;
     setIsSidebarCollapsed: (collapsed: boolean) => void;
+    sidebarOpen?: boolean;
+    setSidebarOpen?: (open: boolean) => void;
 }
 
 export interface MCQ {

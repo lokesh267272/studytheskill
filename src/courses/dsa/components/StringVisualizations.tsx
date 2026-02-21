@@ -4,18 +4,18 @@ import { SketchButton } from './SketchyUI';
 import { ArrowRight, ArrowUp, Lock, Unlock, ArrowDown, ArrowLeft } from 'lucide-react';
 
 const MemoryBox: React.FC<{ char: string, index: number, isNull: boolean, isHighlighted?: boolean }> = ({ char, index, isNull, isHighlighted = false }) => (
-    <motion.div 
+    <motion.div
         className="flex flex-col items-center group"
         whileHover={{ scale: 1.05 }}
         transition={{ type: "spring", stiffness: 400, damping: 17 }}
     >
-        <motion.span 
+        <motion.span
             className="text-[10px] sm:text-xs text-gray-400 font-mono mb-0.5 sm:mb-1"
             animate={{ opacity: isHighlighted ? 1 : 0.6 }}
         >
             {1000 + index}
         </motion.span>
-        <motion.div 
+        <motion.div
             className={`w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 border-2 border-black flex items-center justify-center font-bold text-sm sm:text-lg md:text-xl shadow-sketch rounded-sm
                 ${isNull ? 'bg-red-100 text-red-600 border-dashed' : 'bg-white'}
             `}
@@ -36,7 +36,7 @@ const MemoryBox: React.FC<{ char: string, index: number, isNull: boolean, isHigh
                 />
             )}
         </motion.div>
-        <motion.span 
+        <motion.span
             className="text-[10px] sm:text-xs font-bold font-mono mt-0.5 sm:mt-1 text-blue-600"
             animate={{ opacity: isHighlighted ? 1 : 0.7 }}
         >
@@ -55,17 +55,17 @@ export const StringMemoryView: React.FC = () => {
         <div className="flex flex-col items-center gap-4 sm:gap-6 w-full px-2 sm:px-0">
             <div className="flex items-end gap-0.5 sm:gap-1 overflow-x-auto p-2 sm:p-4 max-w-full relative w-full justify-center">
                 {str.split('').map((char, i) => (
-                    <div 
-                        key={i} 
+                    <div
+                        key={i}
                         onMouseEnter={() => setHoveredIndex(i)}
                         onMouseLeave={() => setHoveredIndex(null)}
                         onClick={() => setClickedIndex(clickedIndex === i ? null : i)}
                         className="cursor-pointer relative"
                     >
-                        <MemoryBox 
-                            char={char} 
-                            index={i} 
-                            isNull={false} 
+                        <MemoryBox
+                            char={char}
+                            index={i}
+                            isNull={false}
                             isHighlighted={hoveredIndex === i || clickedIndex === i}
                         />
                         {(hoveredIndex === i || clickedIndex === i) && (
@@ -83,16 +83,16 @@ export const StringMemoryView: React.FC = () => {
                     </div>
                 ))}
                 {/* Null Terminator */}
-                <div 
+                <div
                     onMouseEnter={() => setHoveredIndex(str.length)}
                     onMouseLeave={() => setHoveredIndex(null)}
                     onClick={() => setClickedIndex(clickedIndex === str.length ? null : str.length)}
                     className="cursor-pointer relative"
                 >
-                    <MemoryBox 
-                        char="\0" 
-                        index={str.length} 
-                        isNull={true} 
+                    <MemoryBox
+                        char="\0"
+                        index={str.length}
+                        isNull={true}
                         isHighlighted={hoveredIndex === str.length || clickedIndex === str.length}
                     />
                     {(hoveredIndex === str.length || clickedIndex === str.length) && (
@@ -109,7 +109,7 @@ export const StringMemoryView: React.FC = () => {
                     )}
                 </div>
             </div>
-            <motion.p 
+            <motion.p
                 className="text-xs sm:text-sm bg-yellow-50 p-2 sm:p-3 border border-black transform rotate-1 rounded font-hand shadow-sm mx-2 sm:mx-0 text-center"
                 animate={{ rotate: [1, -1, 1] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -124,9 +124,9 @@ export const StringMemoryView: React.FC = () => {
 export const StringVsCharArray: React.FC = () => {
     const [showGarbage, setShowGarbage] = useState(false);
     const [isAnimating, setIsAnimating] = useState(false);
-    
+
     const garbageChars = ['?', 'X', '�', '!'];
-    
+
     const toggleGarbage = () => {
         if (!showGarbage) {
             setIsAnimating(true);
@@ -136,11 +136,11 @@ export const StringVsCharArray: React.FC = () => {
             setShowGarbage(false);
         }
     };
-    
+
     return (
         <div className="flex flex-col items-center gap-4 sm:gap-6 w-full px-2 sm:px-0">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 w-full">
-                <motion.div 
+                <motion.div
                     className="flex flex-col items-center"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -149,7 +149,7 @@ export const StringVsCharArray: React.FC = () => {
                     <h4 className="font-bold mb-2 sm:mb-3 font-hand text-sm sm:text-base">Character Array</h4>
                     <div className="flex gap-0.5 sm:gap-1 justify-center">
                         {['A', 'B', 'C'].map((char, i) => (
-                            <motion.div 
+                            <motion.div
                                 key={i}
                                 className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center bg-gray-50 text-sm sm:text-base"
                                 whileHover={{ scale: 1.1, y: -2 }}
@@ -163,14 +163,14 @@ export const StringVsCharArray: React.FC = () => {
                                 <motion.div
                                     key={`garbage-${i}`}
                                     initial={{ opacity: 0, scale: 0, x: -20 }}
-                                    animate={{ 
-                                        opacity: 1, 
-                                        scale: 1, 
+                                    animate={{
+                                        opacity: 1,
+                                        scale: 1,
                                         x: 0,
                                         backgroundColor: isAnimating ? '#fee2e2' : '#fecaca'
                                     }}
                                     exit={{ opacity: 0, scale: 0 }}
-                                    transition={{ 
+                                    transition={{
                                         delay: i * 0.15,
                                         type: "spring",
                                         stiffness: 300,
@@ -183,7 +183,7 @@ export const StringVsCharArray: React.FC = () => {
                             ))}
                         </AnimatePresence>
                     </div>
-                    <motion.p 
+                    <motion.p
                         className="text-[10px] sm:text-xs text-red-500 mt-2 font-bold font-hand text-center px-2"
                         animate={{ opacity: showGarbage ? [1, 0.7, 1] : 1 }}
                         transition={{ duration: 1.5, repeat: showGarbage ? Infinity : 0 }}
@@ -191,8 +191,8 @@ export const StringVsCharArray: React.FC = () => {
                         Where does it end? Computer doesn't know!
                     </motion.p>
                 </motion.div>
-                
-                <motion.div 
+
+                <motion.div
                     className="flex flex-col items-center"
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -201,7 +201,7 @@ export const StringVsCharArray: React.FC = () => {
                     <h4 className="font-bold mb-2 sm:mb-3 font-hand text-sm sm:text-base">String</h4>
                     <div className="flex gap-0.5 sm:gap-1 justify-center">
                         {['A', 'B', 'C'].map((char, i) => (
-                            <motion.div 
+                            <motion.div
                                 key={i}
                                 className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black flex items-center justify-center bg-white text-sm sm:text-base"
                                 whileHover={{ scale: 1.1, y: -2 }}
@@ -210,9 +210,9 @@ export const StringVsCharArray: React.FC = () => {
                                 {char}
                             </motion.div>
                         ))}
-                        <motion.div 
+                        <motion.div
                             className="w-8 h-8 sm:w-10 sm:h-10 border-2 border-black bg-red-100 text-red-600 flex items-center justify-center font-mono font-bold text-xs sm:text-sm"
-                            animate={{ 
+                            animate={{
                                 scale: [1, 1.1, 1],
                                 boxShadow: ['0 0 0 rgba(239,68,68,0)', '0 0 10px rgba(239,68,68,0.5)', '0 0 0 rgba(239,68,68,0)']
                             }}
@@ -234,7 +234,7 @@ export const StringVsCharArray: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     className="flex flex-col items-center gap-2 w-full px-2"
                 >
-                    <motion.p 
+                    <motion.p
                         className="text-[10px] sm:text-xs text-red-600 font-hand text-center max-w-md font-bold px-2"
                         animate={{ scale: [1, 1.02, 1] }}
                         transition={{ duration: 2, repeat: Infinity }}
@@ -273,17 +273,17 @@ export const StringOperations: React.FC = () => {
     const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
     const runLength = async () => {
-        if(isBusy) return;
+        if (isBusy) return;
         setIsBusy(true);
         setMessage("Counting characters...");
         setResult("");
-        
-        for(let i=0; i<=text.length; i++) {
+
+        for (let i = 0; i <= text.length; i++) {
             setActiveIndex(i);
-            if(i === text.length) {
+            if (i === text.length) {
                 setMessage(`Found \\0 at index ${i}. Length is ${i}!`);
             } else {
-                setMessage(`Count: ${i+1}`);
+                setMessage(`Count: ${i + 1}`);
             }
             await sleep(600);
         }
@@ -291,22 +291,22 @@ export const StringOperations: React.FC = () => {
     };
 
     const runPalindrome = async () => {
-        if(isBusy) return;
+        if (isBusy) return;
         setIsBusy(true);
         setMessage("Checking Palindrome...");
         setResult("");
-        
+
         let left = 0;
         let right = text.length - 1;
         let isPal = true;
 
-        while(left <= right) {
+        while (left <= right) {
             setActiveIndex(left);
             setSecondIndex(right);
             setMessage(`Comparing ${text[left]} vs ${text[right]}...`);
             await sleep(800);
 
-            if(text[left] !== text[right]) {
+            if (text[left] !== text[right]) {
                 setMessage("Mismatch! Not a palindrome.");
                 isPal = false;
                 break;
@@ -315,23 +315,23 @@ export const StringOperations: React.FC = () => {
             right--;
         }
 
-        if(isPal) setMessage("Match! It is a Palindrome. 🎉");
+        if (isPal) setMessage("Match! It is a Palindrome. 🎉");
         setActiveIndex(null);
         setSecondIndex(null);
         setIsBusy(false);
     };
 
     const runConcatenate = async () => {
-        if(isBusy) return;
+        if (isBusy) return;
         setIsBusy(true);
         setMessage("Concatenating...");
         setResult("");
         setActiveIndex(null);
         setSecondIndex(null);
-        
+
         let resultStr = text;
-        for(let i = 0; i <= text2.length; i++) {
-            if(i < text2.length) {
+        for (let i = 0; i <= text2.length; i++) {
+            if (i < text2.length) {
                 setSecondIndex(i);
                 setMessage(`Copying '${text2[i]}'...`);
                 resultStr += text2[i];
@@ -348,29 +348,29 @@ export const StringOperations: React.FC = () => {
     };
 
     const runCompare = async () => {
-        if(isBusy) return;
+        if (isBusy) return;
         setIsBusy(true);
         setMessage("Comparing strings...");
         setResult("");
-        
+
         const minLen = Math.min(text.length, text2.length);
-        for(let i = 0; i <= minLen; i++) {
+        for (let i = 0; i <= minLen; i++) {
             setActiveIndex(i < text.length ? i : null);
             setSecondIndex(i < text2.length ? i : null);
-            
-            if(i === minLen) {
-                if(text.length === text2.length) {
+
+            if (i === minLen) {
+                if (text.length === text2.length) {
                     setMessage("Strings are equal! ✓");
                 } else {
                     setMessage(`Different lengths. Not equal.`);
                 }
                 break;
             }
-            
+
             setMessage(`Comparing '${text[i]}' vs '${text2[i]}'...`);
             await sleep(700);
-            
-            if(text[i] !== text2[i]) {
+
+            if (text[i] !== text2[i]) {
                 setMessage(`Mismatch at index ${i}! Not equal.`);
                 break;
             }
@@ -381,16 +381,16 @@ export const StringOperations: React.FC = () => {
     };
 
     const runCopy = async () => {
-        if(isBusy) return;
+        if (isBusy) return;
         setIsBusy(true);
         setMessage("Copying string...");
         setResult("");
         setActiveIndex(null);
         setSecondIndex(null);
-        
+
         let copied = "";
-        for(let i = 0; i <= text.length; i++) {
-            if(i < text.length) {
+        for (let i = 0; i <= text.length; i++) {
+            if (i < text.length) {
                 setActiveIndex(i);
                 setMessage(`Copying '${text[i]}'...`);
                 copied += text[i];
@@ -407,7 +407,7 @@ export const StringOperations: React.FC = () => {
     };
 
     const getDisplayText = () => {
-        if(mode === 'CONCATENATE' || mode === 'COMPARE') {
+        if (mode === 'CONCATENATE' || mode === 'COMPARE') {
             return { text1: text, text2: text2 };
         }
         return { text1: text, text2: null };
@@ -429,13 +429,13 @@ export const StringOperations: React.FC = () => {
                 {/* First string */}
                 <div className="text-base sm:text-lg md:text-xl font-bold font-mono tracking-wider sm:tracking-widest bg-white px-3 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 border-2 border-black rounded shadow-sketch flex gap-1 sm:gap-2 relative overflow-x-auto w-full max-w-full justify-center">
                     {text1.split('').map((char, i) => (
-                        <motion.div 
-                            key={i} 
+                        <motion.div
+                            key={i}
                             className="relative"
                             layout
                         >
-                            <motion.div 
-                                animate={{ 
+                            <motion.div
+                                animate={{
                                     scale: (i === activeIndex || i === secondIndex) ? 1.25 : 1,
                                     backgroundColor: (i === activeIndex || i === secondIndex) ? '#fef08a' : '#fff',
                                     boxShadow: (i === activeIndex || i === secondIndex) ? '0 4px 12px rgba(0,0,0,0.2)' : '0 0 0 rgba(0,0,0,0)',
@@ -447,7 +447,7 @@ export const StringOperations: React.FC = () => {
                                 {char}
                             </motion.div>
                             {i === activeIndex && (
-                                <motion.div 
+                                <motion.div
                                     layoutId="pointer-main"
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
@@ -461,9 +461,9 @@ export const StringOperations: React.FC = () => {
                             )}
                         </motion.div>
                     ))}
-                    <motion.div 
+                    <motion.div
                         className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 flex items-center justify-center border-2 border-dashed border-red-400 text-red-400 rounded font-bold text-xs sm:text-sm"
-                        animate={{ 
+                        animate={{
                             scale: activeIndex === text1.length ? 1.2 : 1,
                             backgroundColor: activeIndex === text1.length ? '#fee2e2' : 'transparent',
                             boxShadow: activeIndex === text1.length ? '0 0 15px rgba(239,68,68,0.5)' : '0 0 0 rgba(0,0,0,0)'
@@ -476,20 +476,20 @@ export const StringOperations: React.FC = () => {
 
                 {/* Second string (for compare/concat) */}
                 {displayText2 && (
-                    <motion.div 
+                    <motion.div
                         className="text-base sm:text-lg md:text-xl font-bold font-mono tracking-wider sm:tracking-widest bg-white px-3 sm:px-6 md:px-8 py-2 sm:py-3 md:py-4 border-2 border-black rounded shadow-sketch flex gap-1 sm:gap-2 relative overflow-x-auto w-full max-w-full justify-center"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4 }}
                     >
                         {displayText2.split('').map((char, i) => (
-                            <motion.div 
-                                key={i} 
+                            <motion.div
+                                key={i}
                                 className="relative"
                                 layout
                             >
-                                <motion.div 
-                                    animate={{ 
+                                <motion.div
+                                    animate={{
                                         scale: i === secondIndex ? 1.25 : 1,
                                         backgroundColor: i === secondIndex ? '#93c5fd' : '#fff',
                                         boxShadow: i === secondIndex ? '0 4px 12px rgba(0,0,0,0.2)' : '0 0 0 rgba(0,0,0,0)',
@@ -501,7 +501,7 @@ export const StringOperations: React.FC = () => {
                                     {char}
                                 </motion.div>
                                 {i === secondIndex && (
-                                    <motion.div 
+                                    <motion.div
                                         layoutId="pointer-second"
                                         initial={{ opacity: 0, y: -10 }}
                                         animate={{ opacity: 1, y: 0 }}
@@ -523,7 +523,7 @@ export const StringOperations: React.FC = () => {
 
                 {/* Result (for concat/copy) */}
                 {result && (
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20, scale: 0.9 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         transition={{ type: "spring", stiffness: 300, damping: 25 }}
@@ -538,12 +538,12 @@ export const StringOperations: React.FC = () => {
                             Result
                         </motion.div>
                         {result.split('').map((char, i) => (
-                            <motion.div 
-                                key={i} 
+                            <motion.div
+                                key={i}
                                 className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 flex items-center justify-center border-2 border-gray-400 rounded bg-white font-bold text-sm sm:text-base"
                                 initial={{ opacity: 0, scale: 0, y: -10 }}
                                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                                transition={{ 
+                                transition={{
                                     delay: i * 0.1,
                                     type: "spring",
                                     stiffness: 400,
@@ -557,7 +557,7 @@ export const StringOperations: React.FC = () => {
                 )}
             </div>
 
-            <motion.p 
+            <motion.p
                 className="h-6 sm:h-8 font-bold text-blue-600 font-hand text-sm sm:text-base md:text-lg text-center min-h-[1.5rem] sm:min-h-[2rem] px-2"
                 key={message}
                 initial={{ opacity: 0, y: 5 }}
@@ -567,14 +567,14 @@ export const StringOperations: React.FC = () => {
                 {message}
             </motion.p>
 
-            <SketchButton 
+            <SketchButton
                 onClick={
                     mode === 'LENGTH' ? runLength :
-                    mode === 'PALINDROME' ? runPalindrome :
-                    mode === 'CONCATENATE' ? runConcatenate :
-                    mode === 'COMPARE' ? runCompare :
-                    runCopy
-                } 
+                        mode === 'PALINDROME' ? runPalindrome :
+                            mode === 'CONCATENATE' ? runConcatenate :
+                                mode === 'COMPARE' ? runCompare :
+                                    runCopy
+                }
                 disabled={isBusy}
             >
                 {isBusy ? 'Running...' : 'Run Animation'}
@@ -596,21 +596,21 @@ export const StringReverse: React.FC = () => {
     const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
     const runReverse = async () => {
-        if(isBusy) return;
+        if (isBusy) return;
         setIsBusy(true);
         setMessage("Reversing string...");
         const arr = text.split('');
         setChars([...arr]);
-        
+
         let l = 0;
         let r = arr.length - 1;
 
-        while(l < r) {
+        while (l < r) {
             setLeft(l);
             setRight(r);
             setMessage(`Comparing positions ${l} and ${r}...`);
             await sleep(600);
-            
+
             setMessage(`Swapping '${arr[l]}' ↔ '${arr[r]}'...`);
             setSwapping(true);
             await sleep(400);
@@ -640,16 +640,16 @@ export const StringReverse: React.FC = () => {
                     const isLeft = i === left;
                     const isRight = i === right;
                     const isSwapping = swapping && (isLeft || isRight);
-                    
+
                     return (
-                        <motion.div 
-                            key={`${char}-${i}`} 
+                        <motion.div
+                            key={`${char}-${i}`}
                             className="relative"
                             layout
                             initial={false}
                         >
-                            <motion.div 
-                                animate={{ 
+                            <motion.div
+                                animate={{
                                     scale: isSwapping ? 1.4 : (isLeft || isRight) ? 1.25 : 1,
                                     backgroundColor: isSwapping ? '#fbbf24' : isLeft ? '#fef08a' : isRight ? '#93c5fd' : '#fff',
                                     rotate: isSwapping ? [0, 180, 360] : (isLeft || isRight) ? [0, 5, -5, 0] : 0,
@@ -657,7 +657,7 @@ export const StringReverse: React.FC = () => {
                                     boxShadow: (isLeft || isRight) ? '0 4px 12px rgba(0,0,0,0.3)' : '0 0 0 rgba(0,0,0,0)',
                                     zIndex: (isLeft || isRight) ? 10 : 1
                                 }}
-                                transition={{ 
+                                transition={{
                                     rotate: { duration: 0.6, ease: "easeInOut" },
                                     scale: { type: "spring", stiffness: 400, damping: 20 },
                                     y: { type: "spring", stiffness: 300, damping: 20 }
@@ -667,7 +667,7 @@ export const StringReverse: React.FC = () => {
                                 {char}
                             </motion.div>
                             {isLeft && (
-                                <motion.div 
+                                <motion.div
                                     layoutId="pointer-left"
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
@@ -680,7 +680,7 @@ export const StringReverse: React.FC = () => {
                                 </motion.div>
                             )}
                             {isRight && (
-                                <motion.div 
+                                <motion.div
                                     layoutId="pointer-right"
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
@@ -719,7 +719,7 @@ export const StringReverse: React.FC = () => {
                 })}
             </div>
 
-            <motion.p 
+            <motion.p
                 className="h-6 sm:h-8 font-bold text-blue-600 font-hand text-sm sm:text-base md:text-lg text-center min-h-[1.5rem] sm:min-h-[2rem] px-2"
                 key={message}
                 initial={{ opacity: 0, y: 5 }}
@@ -752,33 +752,33 @@ export const AnagramChecker: React.FC = () => {
     const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
     const runAnagramCheck = async () => {
-        if(isBusy) return;
+        if (isBusy) return;
         setIsBusy(true);
         setMessage("Checking for anagram...");
         setIsAnagram(null);
         setActiveChar1(null);
         setActiveChar2(null);
         setComparingChar(null);
-        
+
         // Count frequencies
         const f1: Record<string, number> = {};
         const f2: Record<string, number> = {};
-        
-        for(let i = 0; i < str1.length; i++) {
+
+        for (let i = 0; i < str1.length; i++) {
             const char = str1[i].toUpperCase();
             setActiveChar1(i);
             f1[char] = (f1[char] || 0) + 1;
-            setFreq1({...f1});
+            setFreq1({ ...f1 });
             setMessage(`Counting '${char}' in string 1... (${f1[char]}x)`);
             await sleep(500);
         }
         setActiveChar1(null);
 
-        for(let i = 0; i < str2.length; i++) {
+        for (let i = 0; i < str2.length; i++) {
             const char = str2[i].toUpperCase();
             setActiveChar2(i);
             f2[char] = (f2[char] || 0) + 1;
-            setFreq2({...f2});
+            setFreq2({ ...f2 });
             setMessage(`Counting '${char}' in string 2... (${f2[char]}x)`);
             await sleep(500);
         }
@@ -790,11 +790,11 @@ export const AnagramChecker: React.FC = () => {
 
         const allChars = new Set([...Object.keys(f1), ...Object.keys(f2)]);
         let match = true;
-        
-        for(const char of allChars) {
+
+        for (const char of allChars) {
             setComparingChar(char);
             await sleep(400);
-            if(f1[char] !== f2[char]) {
+            if (f1[char] !== f2[char]) {
                 match = false;
                 setMessage(`Mismatch! '${char}' appears ${f1[char] || 0}x vs ${f2[char] || 0}x`);
                 break;
@@ -819,8 +819,8 @@ export const AnagramChecker: React.FC = () => {
                     <p className="text-xs sm:text-sm font-bold mb-2 text-center">String 1: "{str1}"</p>
                     <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center">
                         {str1.split('').map((char, i) => (
-                            <motion.div 
-                                key={i} 
+                            <motion.div
+                                key={i}
                                 className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 border-2 border-black flex items-center justify-center bg-white font-bold text-sm sm:text-base"
                                 animate={{
                                     scale: activeChar1 === i ? 1.3 : 1,
@@ -839,8 +839,8 @@ export const AnagramChecker: React.FC = () => {
                     <p className="text-xs sm:text-sm font-bold mb-2 text-center">String 2: "{str2}"</p>
                     <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center">
                         {str2.split('').map((char, i) => (
-                            <motion.div 
-                                key={i} 
+                            <motion.div
+                                key={i}
                                 className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 border-2 border-black flex items-center justify-center bg-white font-bold text-sm sm:text-base"
                                 animate={{
                                     scale: activeChar2 === i ? 1.3 : 1,
@@ -858,7 +858,7 @@ export const AnagramChecker: React.FC = () => {
             </div>
 
             {(Object.keys(freq1).length > 0 || Object.keys(freq2).length > 0) && (
-                <motion.div 
+                <motion.div
                     className="flex flex-col md:flex-row gap-3 sm:gap-4 w-full"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -871,22 +871,21 @@ export const AnagramChecker: React.FC = () => {
                                 const isMatch = freq2[char] === count;
                                 const isComparing = comparingChar === char;
                                 return (
-                                    <motion.div 
+                                    <motion.div
                                         key={char}
                                         initial={{ scale: 0, rotate: -180 }}
-                                        animate={{ 
+                                        animate={{
                                             scale: isComparing ? 1.15 : 1,
                                             rotate: 0,
                                             backgroundColor: isComparing ? '#fbbf24' : (isMatch ? '#dcfce7' : '#fff'),
                                             borderColor: isComparing ? '#f59e0b' : (isMatch ? '#16a34a' : '#000')
                                         }}
-                                        transition={{ 
+                                        transition={{
                                             scale: { type: "spring", stiffness: 400, damping: 20 },
                                             rotate: { duration: 0.5 }
                                         }}
-                                        className={`px-2 sm:px-3 py-0.5 sm:py-1 border-2 rounded font-bold text-xs sm:text-sm ${
-                                            isMatch ? 'bg-green-100' : 'bg-white'
-                                        }`}
+                                        className={`px-2 sm:px-3 py-0.5 sm:py-1 border-2 rounded font-bold text-xs sm:text-sm ${isMatch ? 'bg-green-100' : 'bg-white'
+                                            }`}
                                     >
                                         {char}: {count}
                                     </motion.div>
@@ -901,22 +900,21 @@ export const AnagramChecker: React.FC = () => {
                                 const isMatch = freq1[char] === count;
                                 const isComparing = comparingChar === char;
                                 return (
-                                    <motion.div 
+                                    <motion.div
                                         key={char}
                                         initial={{ scale: 0, rotate: -180 }}
-                                        animate={{ 
+                                        animate={{
                                             scale: isComparing ? 1.15 : 1,
                                             rotate: 0,
                                             backgroundColor: isComparing ? '#fbbf24' : (isMatch ? '#dcfce7' : '#fff'),
                                             borderColor: isComparing ? '#f59e0b' : (isMatch ? '#16a34a' : '#000')
                                         }}
-                                        transition={{ 
+                                        transition={{
                                             scale: { type: "spring", stiffness: 400, damping: 20 },
                                             rotate: { duration: 0.5 }
                                         }}
-                                        className={`px-2 sm:px-3 py-0.5 sm:py-1 border-2 rounded font-bold text-xs sm:text-sm ${
-                                            isMatch ? 'bg-green-100' : 'bg-white'
-                                        }`}
+                                        className={`px-2 sm:px-3 py-0.5 sm:py-1 border-2 rounded font-bold text-xs sm:text-sm ${isMatch ? 'bg-green-100' : 'bg-white'
+                                            }`}
                                     >
                                         {char}: {count}
                                     </motion.div>
@@ -928,26 +926,25 @@ export const AnagramChecker: React.FC = () => {
             )}
 
             {isAnagram !== null && (
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
-                    animate={{ 
-                        opacity: 1, 
+                    animate={{
+                        opacity: 1,
                         scale: [1, 1.1, 1],
                         rotate: 0
                     }}
-                    transition={{ 
+                    transition={{
                         scale: { duration: 0.6, times: [0, 0.5, 1] },
                         rotate: { duration: 0.4 }
                     }}
-                    className={`px-4 sm:px-6 py-2 sm:py-3 border-2 border-black rounded font-bold text-sm sm:text-base md:text-lg shadow-lg ${
-                        isAnagram ? 'bg-green-100 border-green-500' : 'bg-red-100 border-red-500'
-                    }`}
+                    className={`px-4 sm:px-6 py-2 sm:py-3 border-2 border-black rounded font-bold text-sm sm:text-base md:text-lg shadow-lg ${isAnagram ? 'bg-green-100 border-green-500' : 'bg-red-100 border-red-500'
+                        }`}
                 >
                     {isAnagram ? '✓ Anagrams!' : '✗ Not Anagrams'}
                 </motion.div>
             )}
 
-            <motion.p 
+            <motion.p
                 className="h-6 sm:h-8 font-bold text-blue-600 font-hand text-sm sm:text-base md:text-lg text-center min-h-[1.5rem] sm:min-h-[2rem] px-2"
                 key={message}
                 initial={{ opacity: 0, y: 5 }}
@@ -974,7 +971,7 @@ export const MutableVsImmutable: React.FC = () => {
     const changeString = async () => {
         setIsChanging(true);
         await new Promise(r => setTimeout(r, 300));
-        
+
         if (isMutable) {
             // Mutable: Change in place
             setStrValue("Bat");
@@ -983,7 +980,7 @@ export const MutableVsImmutable: React.FC = () => {
             setAddress(prev => prev + 500);
             setStrValue("Bat");
         }
-        
+
         await new Promise(r => setTimeout(r, 200));
         setIsChanging(false);
     };
@@ -997,38 +994,38 @@ export const MutableVsImmutable: React.FC = () => {
     return (
         <div className="flex flex-col items-center gap-4 sm:gap-6 w-full border-2 border-black p-3 sm:p-4 bg-gray-50 rounded shadow-sm mx-2 sm:mx-0">
             <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 w-full justify-center">
-                <motion.button 
+                <motion.button
                     onClick={() => { setIsMutable(true); reset(); }}
                     className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 rounded border-2 border-black shadow-sm text-xs sm:text-sm ${isMutable ? 'bg-green-200' : 'bg-white'}`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    animate={{ 
+                    animate={{
                         backgroundColor: isMutable ? '#bbf7d0' : '#fff',
                         borderColor: isMutable ? '#16a34a' : '#000'
                     }}
                 >
-                    <Unlock size={14} className="sm:w-4 sm:h-4"/> <span className="whitespace-nowrap">Mutable (C/C++)</span>
+                    <Unlock size={14} className="sm:w-4 sm:h-4" /> <span className="whitespace-nowrap">Mutable (C/C++)</span>
                 </motion.button>
-                <motion.button 
+                <motion.button
                     onClick={() => { setIsMutable(false); reset(); }}
                     className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 rounded border-2 border-black shadow-sm text-xs sm:text-sm ${!isMutable ? 'bg-blue-200' : 'bg-white'}`}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    animate={{ 
+                    animate={{
                         backgroundColor: !isMutable ? '#bfdbfe' : '#fff',
                         borderColor: !isMutable ? '#2563eb' : '#000'
                     }}
                 >
-                    <Lock size={14} className="sm:w-4 sm:h-4"/> <span className="whitespace-nowrap">Immutable (Java)</span>
+                    <Lock size={14} className="sm:w-4 sm:h-4" /> <span className="whitespace-nowrap">Immutable (Java)</span>
                 </motion.button>
             </div>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 md:gap-8 mt-2 sm:mt-4 w-full">
                 <div className="flex flex-col items-center">
                     <span className="font-bold mb-2 font-hand text-sm sm:text-base">Variable 's'</span>
-                    <motion.div 
+                    <motion.div
                         className="w-12 sm:w-14 md:w-16 h-10 sm:h-11 md:h-12 border-2 border-black bg-white flex items-center justify-center relative shadow-sm font-mono text-xs sm:text-sm"
-                        animate={{ 
+                        animate={{
                             scale: isChanging ? 1.1 : 1,
                             borderColor: isChanging ? '#f59e0b' : '#000'
                         }}
@@ -1039,33 +1036,33 @@ export const MutableVsImmutable: React.FC = () => {
                             animate={{ x: isChanging ? [0, 5, 0] : 0 }}
                             transition={{ duration: 0.3, repeat: isChanging ? Infinity : 0 }}
                         >
-                            <ArrowRight className="absolute -right-6 sm:-right-8 top-1/2 -translate-y-1/2 text-black" size={18} className="sm:w-6 sm:h-6"/>
+                            <ArrowRight className="absolute -right-6 sm:-right-8 top-1/2 -translate-y-1/2 text-black sm:w-6 sm:h-6" size={18} />
                         </motion.div>
                     </motion.div>
                 </div>
 
                 <div className="relative w-full max-w-xs sm:w-64 sm:max-w-none h-24 sm:h-28 md:h-32 border-2 border-dashed border-gray-400 bg-white rounded p-2 sm:p-4 overflow-hidden">
                     <span className="absolute top-1 left-2 text-[10px] sm:text-xs text-gray-400 font-hand">Memory Heap</span>
-                    
+
                     <AnimatePresence mode="wait">
-                        <motion.div 
+                        <motion.div
                             key={`${address}-${strValue}`}
-                            initial={{ 
-                                scale: 0, 
+                            initial={{
+                                scale: 0,
                                 opacity: 0,
                                 x: isMutable ? 0 : -50
-                            }} 
-                            animate={{ 
-                                scale: 1, 
+                            }}
+                            animate={{
+                                scale: 1,
                                 opacity: 1,
                                 x: 0
                             }}
-                            exit={{ 
-                                scale: 0, 
+                            exit={{
+                                scale: 0,
                                 opacity: 0,
                                 x: isMutable ? 0 : 50
                             }}
-                            transition={{ 
+                            transition={{
                                 type: "spring",
                                 stiffness: 300,
                                 damping: 25
@@ -1073,19 +1070,19 @@ export const MutableVsImmutable: React.FC = () => {
                             className="absolute"
                             style={{ top: '30%', left: isMutable ? '30%' : (address === 1000 ? '10%' : '60%') }}
                         >
-                            <motion.div 
+                            <motion.div
                                 className="flex"
-                                animate={{ 
+                                animate={{
                                     scale: isChanging ? [1, 1.1, 1] : 1
                                 }}
                                 transition={{ duration: 0.5 }}
                             >
                                 {strValue.split('').map((c, i) => (
-                                    <motion.div 
+                                    <motion.div
                                         key={`${c}-${i}-${address}`}
                                         className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 border border-black bg-yellow-100 flex items-center justify-center font-bold shadow-sm text-xs sm:text-sm"
                                         initial={{ rotate: 0 }}
-                                        animate={{ 
+                                        animate={{
                                             rotate: isChanging && i === 0 ? [0, 360] : 0,
                                             backgroundColor: isChanging && i === 0 ? '#fef08a' : '#fef3c7'
                                         }}
@@ -1096,7 +1093,7 @@ export const MutableVsImmutable: React.FC = () => {
                                 ))}
                                 <div className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 border border-black bg-red-100 flex items-center justify-center text-[10px] sm:text-xs shadow-sm">\0</div>
                             </motion.div>
-                            <motion.span 
+                            <motion.span
                                 className="text-[10px] sm:text-xs text-gray-500 font-mono"
                                 animate={{ opacity: isChanging ? [1, 0.5, 1] : 1 }}
                                 transition={{ duration: 0.5 }}
@@ -1104,10 +1101,10 @@ export const MutableVsImmutable: React.FC = () => {
                                 addr: {address}
                             </motion.span>
                         </motion.div>
-                        
+
                         {/* Ghost of previous string for Immutable */}
                         {!isMutable && address !== 1000 && (
-                            <motion.div 
+                            <motion.div
                                 className="absolute top-[30%] left-[10%] opacity-30 grayscale pointer-events-none"
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 0.3 }}
@@ -1130,15 +1127,15 @@ export const MutableVsImmutable: React.FC = () => {
             <SketchButton onClick={changeString} disabled={isChanging}>
                 {isChanging ? 'Changing...' : "Change 'C' to 'B'"}
             </SketchButton>
-            <motion.p 
+            <motion.p
                 className="text-xs sm:text-sm text-center max-w-sm font-hand px-2"
                 key={isMutable ? 'mutable' : 'immutable'}
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
             >
-                {isMutable 
-                    ? "In Mutable strings, we modify the memory directly." 
+                {isMutable
+                    ? "In Mutable strings, we modify the memory directly."
                     : "In Immutable strings, we CREATE a new string and move the pointer!"}
             </motion.p>
         </div>

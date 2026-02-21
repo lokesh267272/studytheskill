@@ -20,7 +20,17 @@ const slugify = (text: string) => {
 export const DSATopicPage = () => {
     const { topicSlug } = useParams();
     const navigate = useNavigate();
-    const { isSidebarCollapsed, setIsSidebarCollapsed } = useOutletContext<LayoutContextType>();
+    const { isSidebarCollapsed, setIsSidebarCollapsed, sidebarOpen, setSidebarOpen } = useOutletContext<LayoutContextType>();
+    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+    // Update mobile state on resize
+    React.useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     // Find section index by slug
     const currentSectionIndex = contentData.findIndex(section =>
@@ -233,11 +243,19 @@ export const DSATopicPage = () => {
                     <div className="flex justify-between items-center mb-4 md:mb-6 flex-wrap gap-2">
                         <div className="flex items-center gap-2 md:gap-3 flex-wrap">
                             <SketchyButton
-                                onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-                                className={`text-xs md:text-sm px-2 md:px-3 py-1.5 md:py-2 flex items-center gap-1 md:gap-2 ${isSidebarCollapsed ? '!bg-blue-100' : ''}`}
+                                onClick={() => {
+                                    // On mobile: toggle sidebar visibility
+                                    // On desktop: toggle sidebar collapse
+                                    if (isMobile) {
+                                        setSidebarOpen?.(!sidebarOpen);
+                                    } else {
+                                        setIsSidebarCollapsed(!isSidebarCollapsed);
+                                    }
+                                }}
+                                className={`text-xs md:text-sm px-2 md:px-3 py-1.5 md:py-2 flex items-center gap-1 md:gap-2 ${(isMobile ? sidebarOpen : isSidebarCollapsed) ? '!bg-blue-100' : ''}`}
                             >
-                                {isSidebarCollapsed ? <PanelLeftOpen size={14} className="md:w-4 md:h-4" /> : <PanelLeftClose size={14} className="md:w-4 md:h-4" />}
-                                <span className="hidden sm:inline">{isSidebarCollapsed ? "Show Contents" : "Collapse Contents"}</span>
+                                {(isMobile ? sidebarOpen : isSidebarCollapsed) ? <PanelLeftOpen size={14} className="md:w-4 md:h-4" /> : <PanelLeftClose size={14} className="md:w-4 md:h-4" />}
+                                <span className="hidden sm:inline">{(isMobile ? (sidebarOpen ? "Hide Contents" : "Show Contents") : (isSidebarCollapsed ? "Show Contents" : "Collapse Contents"))}</span>
                             </SketchyButton>
 
                             <SketchyButton
@@ -386,10 +404,11 @@ export const DSATopicPage = () => {
                                                     </pre>
                                                 );
                                             }
-                                            // Regular text: split into lines and handle bullets
+                                            // Regular text: split into lines and handle bullets + markdown tables
                                             const lines = block.split('\n');
                                             const elements: React.ReactNode[] = [];
                                             let bulletBuffer: string[] = [];
+                                            let tableBuffer: string[] = [];
 
                                             const flushBullets = () => {
                                                 if (bulletBuffer.length > 0) {
@@ -404,14 +423,60 @@ export const DSATopicPage = () => {
                                                 }
                                             };
 
+                                            const flushTable = () => {
+                                                if (tableBuffer.length < 2) {
+                                                    tableBuffer.forEach(l => elements.push(
+                                                        <p key={`t-${elements.length}`} className="leading-loose">{renderInline(l.trim())}</p>
+                                                    ));
+                                                    tableBuffer = [];
+                                                    return;
+                                                }
+                                                const parseRow = (row: string) => row.split('|').map(c => c.trim()).filter(c => c !== '');
+                                                const rows = tableBuffer.map(parseRow);
+                                                const isSeparator = (cells: string[]) => cells.every(c => /^-+$/.test(c));
+                                                const headerRow = rows[0];
+                                                const dataRows = rows.slice(1).filter(r => !isSeparator(r));
+                                                elements.push(
+                                                    <div key={`table-${bi}-${elements.length}`} className="overflow-x-auto my-3 sm:my-4 -mx-1 sm:mx-0">
+                                                        <table className="w-full min-w-[280px] border border-slate-300 border-collapse bg-white rounded-lg overflow-hidden text-left text-sm shadow-sm">
+                                                            <thead>
+                                                                <tr className="bg-slate-100 border-b border-slate-300">
+                                                                    {headerRow.map((cell, ci) => (
+                                                                        <th key={ci} className="px-3 py-2 sm:px-4 sm:py-2.5 font-bold text-slate-800">{renderInline(cell)}</th>
+                                                                    ))}
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody className="text-slate-700">
+                                                                {dataRows.map((row, ri) => (
+                                                                    <tr key={ri} className="border-b border-slate-200 last:border-b-0 hover:bg-slate-50">
+                                                                        {row.map((cell, ci) => (
+                                                                            <td key={ci} className="px-3 py-2 sm:px-4 sm:py-2.5 align-top">{renderInline(cell)}</td>
+                                                                        ))}
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                );
+                                                tableBuffer = [];
+                                            };
+
                                             lines.forEach((line, li) => {
                                                 const trimmed = line.trim();
+                                                const looksLikeTableRow = trimmed.startsWith('|') && trimmed.endsWith('|');
+                                                if (looksLikeTableRow) {
+                                                    flushBullets();
+                                                    tableBuffer.push(trimmed);
+                                                    return;
+                                                }
+                                                if (tableBuffer.length > 0) {
+                                                    flushTable();
+                                                }
                                                 if (trimmed.startsWith('- ')) {
                                                     bulletBuffer.push(trimmed.slice(2));
                                                 } else {
                                                     flushBullets();
                                                     if (trimmed === '') {
-                                                        // blank line = paragraph break
                                                         elements.push(<div key={`br-${bi}-${li}`} className="h-2" />);
                                                     } else {
                                                         elements.push(
@@ -423,6 +488,7 @@ export const DSATopicPage = () => {
                                                 }
                                             });
                                             flushBullets();
+                                            if (tableBuffer.length > 0) flushTable();
 
                                             return <React.Fragment key={bi}>{elements}</React.Fragment>;
                                         })}

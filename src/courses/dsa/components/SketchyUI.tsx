@@ -14,7 +14,7 @@ export const SketchCard: React.FC<{ children: React.ReactNode; className?: strin
 );
 
 // A clickable button with press animation
-export const SketchButton: React.FC<{ onClick: () => void; children: React.ReactNode; variant?: 'primary' | 'danger' | 'neutral'; disabled?: boolean }> = ({ onClick, children, variant = 'primary', disabled = false }) => {
+export const SketchButton: React.FC<{ onClick: () => void; children: React.ReactNode; variant?: 'primary' | 'danger' | 'neutral'; disabled?: boolean; className?: string }> = ({ onClick, children, variant = 'primary', disabled = false, className = "" }) => {
     let bgClass = 'bg-accent';
     if (variant === 'danger') bgClass = 'bg-danger';
     if (variant === 'neutral') bgClass = 'bg-white';
@@ -26,7 +26,7 @@ export const SketchButton: React.FC<{ onClick: () => void; children: React.React
             whileTap={!disabled ? { scale: 0.98, boxShadow: "1px 1px 0px 0px #1a1a1a", x: 2, y: 2 } : {}}
             onClick={onClick}
             disabled={disabled}
-            className={`${bgClass} border-2 border-ink text-ink font-bold py-2 px-6 rounded-md shadow-sketch transition-colors ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+            className={`${bgClass} border-2 border-ink text-ink font-bold py-2 px-6 rounded-md shadow-sketch transition-colors ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
         >
             {children}
         </motion.button>

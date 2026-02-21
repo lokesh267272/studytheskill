@@ -22,6 +22,7 @@ import { TriggerDiagram } from './TriggerDiagram';
 import { TypesOfDbDiagram } from './TypesOfDbDiagram';
 import { DbmsArchitectureDiagram } from './DbmsArchitectureDiagram';
 import { DatabaseUsersDiagram } from './DatabaseUsersDiagram';
+import { DBMSRoadmapSVG } from '../../svgs/DBMSRoadmapSVG';
 
 interface AnimationCanvasProps {
     type: string;
@@ -48,7 +49,8 @@ const MAX_STEPS: Record<string, number> = {
     'triggers': 4,
     'types_of_db': 2,
     'dbms_architecture': 2,
-    'database_users': 2
+    'database_users': 2,
+    'dbms_roadmap': 0
 };
 
 export const AnimationCanvas: React.FC<AnimationCanvasProps> = ({ type }) => {
@@ -113,6 +115,8 @@ export const AnimationCanvas: React.FC<AnimationCanvasProps> = ({ type }) => {
                 return <DbmsArchitectureDiagram step={step} />;
             case 'database_users':
                 return <DatabaseUsersDiagram step={step} />;
+            case 'dbms_roadmap':
+                return <DBMSRoadmapSVG />;
             default:
                 return <div className="p-10 text-center text-gray-400">Sketching concept...</div>;
         }
@@ -129,7 +133,8 @@ export const AnimationCanvas: React.FC<AnimationCanvasProps> = ({ type }) => {
                 </div>
             </div>
 
-            {/* Controls - Refined and Modern */}
+            {/* Controls - Hidden for static views like roadmap */}
+            {type !== 'dbms_roadmap' && (
             <div className="mt-4 md:mt-8 flex flex-col sm:flex-row justify-between items-center border-t-2 border-dashed border-slate-200 pt-6 w-full bg-white/50 backdrop-blur-md z-50 gap-4">
                 <div className="flex flex-col">
                     <span className="font-mono text-[10px] text-slate-400 uppercase tracking-[0.2em]">Sequence Status</span>
@@ -150,6 +155,7 @@ export const AnimationCanvas: React.FC<AnimationCanvasProps> = ({ type }) => {
                     </div>
                 </div>
             </div>
+            )}
         </div>
     );
 };
