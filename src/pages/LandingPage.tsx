@@ -56,45 +56,42 @@ export default function LandingPage() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa]">
-            {/* ══════════════ NAVBAR ══════════════ */}
-            <nav className="flex flex-col w-full z-50 sticky top-0">
-                {/* Top Bar */}
-                <div className="flex items-center justify-between bg-[#282A35] h-[60px] px-4 text-white">
-                    <Link to="/" className="flex items-center gap-2 group">
-                        <div className="bg-gradient-to-br from-[#04AA6D] to-[#028A58] p-2 rounded-lg shadow-md group-hover:scale-110 transition-transform duration-300">
-                            <Code size={28} className="text-white" />
+            {/* ══════════════ NAVBAR + HERO (unified dark section) ══════════════ */}
+            <div className="bg-[#0b1a2b] text-white">
+                {/* Navbar */}
+                <nav className="sticky top-0 z-50 bg-[#0b1a2b]/95 backdrop-blur-md border-b border-white/5">
+                    <div className="flex items-center justify-between h-[60px] px-4">
+                        <Link to="/" className="flex items-center gap-2 group">
+                            <div className="bg-gradient-to-br from-[#04AA6D] to-[#028A58] p-2 rounded-lg shadow-md group-hover:scale-110 transition-transform duration-300">
+                                <Code size={28} className="text-white" />
+                            </div>
+                            <span className="font-extrabold text-2xl tracking-wide hidden sm:block bg-gradient-to-r from-[#04AA6D] via-[#2ecc71] to-[#04AA6D] bg-clip-text text-transparent group-hover:from-[#00cba9] group-hover:to-[#5ce69a] transition-all duration-300 font-sans">
+                                Study The Skill
+                            </span>
+                            <span className="font-extrabold text-2xl tracking-wide sm:hidden bg-gradient-to-r from-[#04AA6D] to-[#2ecc71] bg-clip-text text-transparent font-sans">
+                                STS
+                            </span>
+                        </Link>
+                        <div className="flex items-center gap-1">
+                            {COURSES.map((course) => (
+                                <Link
+                                    to={course.basePath}
+                                    key={course.id}
+                                    className="px-4 py-2 text-sm font-bold rounded-md transition-all text-white/80 hover:text-white"
+                                    style={{ backgroundColor: 'transparent' }}
+                                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = course.color; }}
+                                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+                                >
+                                    {course.name}
+                                </Link>
+                            ))}
                         </div>
-                        <span className="font-extrabold text-2xl tracking-wide hidden sm:block bg-gradient-to-r from-[#04AA6D] via-[#2ecc71] to-[#04AA6D] bg-clip-text text-transparent group-hover:from-[#00cba9] group-hover:to-[#5ce69a] transition-all duration-300 font-sans">
-                            Study The Skill
-                        </span>
-                        <span className="font-extrabold text-2xl tracking-wide sm:hidden bg-gradient-to-r from-[#04AA6D] to-[#2ecc71] bg-clip-text text-transparent font-sans">
-                            STS
-                        </span>
-                    </Link>
-                </div>
-
-                {/* Secondary Bar - Same as course pages */}
-                <div className="bg-[#1D2A35] text-white overflow-x-auto whitespace-nowrap scrollbar-hide">
-                    <div className="flex px-2">
-                        {COURSES.map((course) => (
-                            <Link
-                                to={course.basePath}
-                                key={course.id}
-                                className="px-4 py-3 text-sm transition-colors font-bold block !text-white"
-                                style={{ backgroundColor: 'transparent' }}
-                                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = course.color + '80'; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
-                            >
-                                {course.name}
-                            </Link>
-                        ))}
                     </div>
-                </div>
-            </nav>
+                </nav>
 
-            {/* ══════════════ HERO ══════════════ */}
-            <section className="relative bg-[#1D2A35] text-white overflow-hidden">
-                <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+                {/* Hero */}
+                <section className="relative overflow-hidden">
+                    <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
                 <div className="relative max-w-4xl mx-auto text-center px-4 pt-16 pb-24 md:pt-24 md:pb-32">
                     <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight mb-4">
                         Learn <span className="bg-gradient-to-r from-[#04AA6D] to-[#2ecc71] bg-clip-text text-transparent">CS</span> Visually
@@ -152,6 +149,7 @@ export default function LandingPage() {
                     </svg>
                 </div>
             </section>
+            </div>{/* end unified dark section */}
 
             {/* ══════════════ DBMS COURSE SHOWCASE ══════════════ */}
             <section className="bg-[#f0fdf9] py-16 md:py-24">
