@@ -93,7 +93,7 @@ export default function LandingPage() {
             </nav>
 
             {/* ══════════════ HERO ══════════════ */}
-            <section className="relative bg-[#282A35] text-white overflow-hidden">
+            <section className="relative bg-[#1D2A35] text-white overflow-hidden">
                 <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
                 <div className="relative max-w-4xl mx-auto text-center px-4 pt-16 pb-24 md:pt-24 md:pb-32">
                     <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight mb-4">
