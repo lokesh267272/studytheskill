@@ -7,9 +7,6 @@ import {
     GraduationCap, Layers, BrainCircuit, Trophy
 } from 'lucide-react';
 
-const DBMS_COLOR = '#04AA6D';
-const DSA_COLOR = '#FF5722';
-
 const MODULE_COLORS = [
     'bg-emerald-100', 'bg-sky-100', 'bg-amber-100', 'bg-rose-100',
     'bg-violet-100', 'bg-teal-100', 'bg-orange-100', 'bg-cyan-100',
@@ -60,23 +57,37 @@ export default function LandingPage() {
     return (
         <div className="min-h-screen bg-[#f8f9fa]">
             {/* ══════════════ NAVBAR ══════════════ */}
-            <nav className="bg-[#282A35] sticky top-0 z-50">
-                <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <nav className="flex flex-col w-full z-50 sticky top-0">
+                {/* Top Bar */}
+                <div className="flex items-center justify-between bg-[#282A35] h-[60px] px-4 text-white">
                     <Link to="/" className="flex items-center gap-2 group">
-                        <div className="bg-gradient-to-br from-[#04AA6D] to-[#028A58] p-2 rounded-lg shadow-md group-hover:scale-110 transition-transform">
-                            <Code size={24} className="text-white" />
+                        <div className="bg-gradient-to-br from-[#04AA6D] to-[#028A58] p-2 rounded-lg shadow-md group-hover:scale-110 transition-transform duration-300">
+                            <Code size={28} className="text-white" />
                         </div>
-                        <span className="font-extrabold text-xl tracking-wide bg-gradient-to-r from-[#04AA6D] via-[#2ecc71] to-[#04AA6D] bg-clip-text text-transparent hidden sm:block">
+                        <span className="font-extrabold text-2xl tracking-wide hidden sm:block bg-gradient-to-r from-[#04AA6D] via-[#2ecc71] to-[#04AA6D] bg-clip-text text-transparent group-hover:from-[#00cba9] group-hover:to-[#5ce69a] transition-all duration-300 font-sans">
                             Study The Skill
                         </span>
+                        <span className="font-extrabold text-2xl tracking-wide sm:hidden bg-gradient-to-r from-[#04AA6D] to-[#2ecc71] bg-clip-text text-transparent font-sans">
+                            STS
+                        </span>
                     </Link>
-                    <div className="flex items-center gap-3">
-                        <Link to="/dbms" className="px-4 py-2 text-sm font-bold text-white rounded transition-colors hover:bg-[#04AA6D]/80" style={{ backgroundColor: DBMS_COLOR }}>
-                            DBMS
-                        </Link>
-                        <Link to="/dsa" className="px-4 py-2 text-sm font-bold text-white rounded transition-colors hover:bg-[#FF5722]/80" style={{ backgroundColor: DSA_COLOR }}>
-                            DSA
-                        </Link>
+                </div>
+
+                {/* Secondary Bar - Same as course pages */}
+                <div className="bg-[#1D2A35] text-white overflow-x-auto whitespace-nowrap scrollbar-hide">
+                    <div className="flex px-2">
+                        {COURSES.map((course) => (
+                            <Link
+                                to={course.basePath}
+                                key={course.id}
+                                className="px-4 py-3 text-sm transition-colors font-bold block !text-white"
+                                style={{ backgroundColor: 'transparent' }}
+                                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = course.color + '80'; }}
+                                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+                            >
+                                {course.name}
+                            </Link>
+                        ))}
                     </div>
                 </div>
             </nav>
