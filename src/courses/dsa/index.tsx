@@ -1,7 +1,10 @@
 import React from 'react';
 import { CourseConfig } from '../../types';
-import { DSA_MODULES } from './data/dsaMeta';
-import { DSATopicPage } from './pages/TopicPage';
+import { DSA_SIDEBAR_MODULES } from './sidebarMeta';
+
+const LazyDSATopicPage = React.lazy(() =>
+    import('./pages/TopicPage').then(m => ({ default: m.DSATopicPage }))
+);
 
 export const dsaCourse: CourseConfig = {
     id: 'dsa',
@@ -9,6 +12,6 @@ export const dsaCourse: CourseConfig = {
     basePath: '/dsa',
     color: '#FF5722',
     sidebarTitle: (<>DSA < br /> SKETCHY GUIDE</>),
-    modules: DSA_MODULES,
-    TopicPageComponent: DSATopicPage,
+    modules: DSA_SIDEBAR_MODULES,
+    TopicPageComponent: LazyDSATopicPage,
 };

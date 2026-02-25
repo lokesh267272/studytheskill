@@ -1,7 +1,10 @@
 import React from 'react';
 import { CourseConfig } from '../../types';
-import { COURSE_MODULES } from './data';
-import { TopicPage } from './pages/TopicPage';
+import { DBMS_SIDEBAR_MODULES } from './sidebarMeta';
+
+const LazyTopicPage = React.lazy(() =>
+    import('./pages/TopicPage').then(m => ({ default: m.TopicPage }))
+);
 
 export const dbmsCourse: CourseConfig = {
     id: 'dbms',
@@ -9,7 +12,7 @@ export const dbmsCourse: CourseConfig = {
     basePath: '/dbms',
     color: '#04AA6D',
     sidebarTitle: (<>DBMS < br /> MASTER </>),
-    modules: COURSE_MODULES,
-    TopicPageComponent: TopicPage,
+    modules: DBMS_SIDEBAR_MODULES,
+    TopicPageComponent: LazyTopicPage,
     revisionPath: '/dbms/revision',
 };
