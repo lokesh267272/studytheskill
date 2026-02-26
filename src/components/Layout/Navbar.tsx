@@ -1,6 +1,6 @@
 import React from 'react';
 import { Search, Menu, Code } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { COURSES } from '../../courses/registry';
 
 interface NavbarProps {
@@ -79,8 +79,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                     {COURSES.map((course) => {
                         const isActive = location.pathname.startsWith(course.basePath);
                         return (
-                            <a
-                                href={course.basePath}
+                            <Link
+                                to={course.basePath}
                                 key={course.id}
                                 className={`px-4 py-3 text-sm transition-colors font-bold block !text-white`}
                                 style={{
@@ -94,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 }}
                             >
                                 {course.name}
-                            </a>
+                            </Link>
                         );
                     })}
                 </div>

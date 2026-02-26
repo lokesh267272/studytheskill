@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { MainLayout } from './components/MainLayout';
 import { COURSES } from './courses/registry';
+import LandingPage from './pages/LandingPage';
 
 const PageLoader = () => (
   <div className="flex items-center justify-center h-64">
@@ -16,6 +17,10 @@ export default function App() {
   return (
     <Router>
       <Routes>
+        {/* Landing Page */}
+        <Route path="/" element={<LandingPage />} />
+
+        {/* Course Pages */}
         {COURSES.map(course => (
           <React.Fragment key={course.id}>
             <Route path={course.basePath} element={<MainLayout />}>
@@ -31,9 +36,6 @@ export default function App() {
             </Route>
           </React.Fragment>
         ))}
-
-        {/* Default Redirect to first course */}
-        <Route path="/" element={<Navigate to={COURSES[0].basePath} replace />} />
       </Routes>
     </Router>
   );
