@@ -33,7 +33,7 @@ const module1Lessons: PythonLesson[] = [
             'One language can be used in many career paths.'
         ],
         hasEditor: false,
-        animationType: 'language-comparison'
+        animationType: 'what-is-python'
     },
     {
         id: 'py-m1-l3',
@@ -147,7 +147,6 @@ const module1Lessons: PythonLesson[] = [
             '# Practice one task at a time.\n# Task 1: print your name\n# Task 2: add two numbers and print result\n# Task 3: write an if block with proper indentation',
         expectedOutput:
             'Expected output depends on your task answers.',
-        animationType: 'practice-mode',
         practice: {
             title: 'Module 1 Practice Set',
             instructions:

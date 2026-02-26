@@ -2,6 +2,7 @@ import type React from 'react';
 
 export type Module1AnimationType =
     | 'instruction-flow'
+    | 'what-is-python'
     | 'language-comparison'
     | 'installation-process'
     | 'terminal-live'

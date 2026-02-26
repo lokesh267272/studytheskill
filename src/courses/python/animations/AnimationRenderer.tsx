@@ -1,21 +1,23 @@
 import { motion } from 'framer-motion';
 import type { AnimationRegistry, AnimationRendererProps } from './types';
-import { InstructionFlowAnimation } from './module1/InstructionFlowAnimation';
+import InstructionFlowAnimation from './module1/InstructionFlowAnimations';
+import WhatIsPythonAnimation from './module1/whatispython';
 import { LanguageComparisonAnimation } from './module1/LanguageComparisonAnimation';
-import { InstallationProcessAnimation } from './module1/InstallationProcessAnimation';
-import { TerminalLiveAnimation } from './module1/TerminalLiveAnimation';
-import { FileToTerminalAnimation } from './module1/FileToTerminalAnimation';
-import { CodeBreakdownAnimation } from './module1/CodeBreakdownAnimation';
-import { IndentationVisualizerAnimation } from './module1/IndentationVisualizerAnimation';
-import { CommentIgnoreAnimation } from './module1/CommentIgnoreAnimation';
+import PythonInstallationProcessAnimation from './module1/pythoninstallationprocess';
+import TerminalLiveAnimation from './module1/TerminalLiveAnimation';
+import FileToTerminal from './module1/FileToTerminal';
+import CodeBreakdownAnimation from './module1/CodeBreakdownAnimation';
+import IndentationVisualizerAnimation from './module1/IndentationVisualizerAnimation';
+import CommentIgnoreAnimation from './module1/CommentIgnoreAnimation';
 import { PracticeModeAnimation } from './module1/PracticeModeAnimation';
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
+    'what-is-python': WhatIsPythonAnimation,
     'language-comparison': LanguageComparisonAnimation,
-    'installation-process': InstallationProcessAnimation,
+    'installation-process': PythonInstallationProcessAnimation,
     'terminal-live': TerminalLiveAnimation,
-    'file-to-terminal': FileToTerminalAnimation,
+    'file-to-terminal': FileToTerminal,
     'code-breakdown': CodeBreakdownAnimation,
     'indentation-visualizer': IndentationVisualizerAnimation,
     'comment-ignore': CommentIgnoreAnimation,
