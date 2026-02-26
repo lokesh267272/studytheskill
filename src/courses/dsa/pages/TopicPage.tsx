@@ -6,6 +6,8 @@ import { LayoutContextType } from '../../../types';
 import { QuizComponent } from '../components/Quiz';
 import { motion } from 'framer-motion';
 import { SketchyButton, SketchyBox, TeacherNote } from '../../../components/Controls/SketchyComponents';
+import { TopicHeadingBar } from '../../../components/TopicHeadingBar';
+import { ConceptDefinitionSection } from '../../../components/ConceptDefinitionSection';
 import { useSEO } from '../../../hooks/useSEO';
 import {
     PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, ChevronRight,
@@ -287,20 +289,11 @@ export const DSATopicPage = () => {
 
                 {/* Title Header - Hidden in Focus Mode */}
                 {!isFullscreen && (
-                    <div className="mb-6 md:mb-10 border-b-4 border-black/10 pb-4 md:pb-6 pr-0 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
-                        <div className="flex-1 min-w-0">
-                            <div className="mb-1.5 md:mb-2">
-                                <span className="inline-block bg-black text-white text-[10px] md:text-xs px-1.5 md:px-2 py-0.5 md:py-1 rounded font-bold">{currentSection.module}</span>
-                            </div>
-                            <h1 className="text-xl md:text-3xl lg:text-5xl font-bold text-slate-800 font-sans mb-1.5 md:mb-3 leading-tight transition-all break-words">
-                                {isTranslated && telugu?.title ? telugu.title : currentSection.title}
-                            </h1>
-                            <div className="flex flex-wrap items-center gap-1.5 md:gap-3 text-slate-600 font-mono text-[9px] md:text-sm">
-                                <span className="tracking-widest opacity-70">INTERACTIVE CHEAT SHEET</span>
-                            </div>
-                        </div>
-
-                        {telugu && (
+                    <TopicHeadingBar
+                        moduleLabel={currentSection.module}
+                        title={isTranslated && telugu?.title ? telugu.title : currentSection.title}
+                        metaLabel="INTERACTIVE CHEAT SHEET"
+                        rightControls={telugu && (
                             <SketchyButton
                                 onClick={() => setIsTranslated(!isTranslated)}
                                 className={`flex items-center gap-1.5 md:gap-2 text-[10px] md:text-sm w-full md:w-auto justify-center !py-1.5 md:!py-2 !px-3 md:!px-4 ${isTranslated ? '!bg-blue-100' : ''}`}
@@ -310,7 +303,7 @@ export const DSATopicPage = () => {
                                 <span className="sm:hidden">{isTranslated ? 'EN' : 'TE'}</span>
                             </SketchyButton>
                         )}
-                    </div>
+                    />
                 )}
 
                 {/* Main Content Area */}
@@ -338,12 +331,9 @@ export const DSATopicPage = () => {
 
                         {/* ── 1. The Concept (Definition) ── */}
                         {displayDefinition && (
-                            <section className="bg-white p-4 md:p-5 lg:p-8 rounded-xl md:rounded-2xl border-2 border-slate-100 shadow-sm">
-                                <h3 className="text-[10px] md:text-xs font-black uppercase text-blue-500 mb-3 md:mb-4 tracking-[0.2em]">The Concept</h3>
-                                <p className="text-base md:text-lg lg:text-xl font-bold leading-relaxed text-slate-800">
-                                    {displayDefinition}
-                                </p>
-                            </section>
+                            <ConceptDefinitionSection>
+                                {displayDefinition}
+                            </ConceptDefinitionSection>
                         )}
 
                         {/* ── 2. Quick Example ── */}

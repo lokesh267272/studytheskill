@@ -5,6 +5,8 @@ import { PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, Chevron
 import { useSEO } from '../../../hooks/useSEO';
 import { LayoutContextType } from '../../../types';
 import { SketchyButton } from '../../../components/Controls/SketchyComponents';
+import { TopicHeadingBar } from '../../../components/TopicHeadingBar';
+import { ConceptDefinitionSection } from '../../../components/ConceptDefinitionSection';
 import { AnimationRenderer } from '../animations/AnimationRenderer';
 import { PYTHON_COURSE_MODULES } from '../data';
 import type { PythonLesson } from '../types';
@@ -225,18 +227,17 @@ export const PythonTopicPage = () => {
                     exit={{ opacity: 0, x: -14 }}
                     className="space-y-6"
                 >
-                    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
-                        <p className="mb-2 text-xs font-bold uppercase tracking-wider text-blue-600">
-                            {moduleTitle || 'Python Visual Series'}
-                        </p>
-                        <h1 className="mb-3 text-2xl font-black text-slate-900 md:text-4xl">
-                            {currentLesson.title}
-                        </h1>
-                        <p className="text-slate-700 md:text-lg">{currentLesson.explanation}</p>
-                    </section>
+                    <TopicHeadingBar
+                        moduleLabel={moduleTitle || 'Python Visual Series'}
+                        title={currentLesson.title}
+                        metaLabel="INTERACTIVE CHEAT SHEET"
+                    />
+                    <ConceptDefinitionSection>
+                        {currentLesson.explanation}
+                    </ConceptDefinitionSection>
 
                     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
-                        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">
+                        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-blue-500">
                             Key Points
                         </h2>
                         <ul className="list-disc space-y-2 pl-5 text-slate-700">
