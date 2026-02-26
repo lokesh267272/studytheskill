@@ -1,6 +1,9 @@
 import React, { useState, useCallback } from 'react';
-import Editor from '@monaco-editor/react';
+import Editor, { type OnMount } from '@monaco-editor/react';
 import { getPyodide } from './pyodideLoader';
+
+const MIN_EDITOR_HEIGHT = 120;
+const MAX_EDITOR_HEIGHT = 600;
 
 export interface PyodideMonacoEditorProps {
   starterCode: string;
@@ -13,6 +16,31 @@ export function PyodideMonacoEditor({ starterCode, expectedOutput }: PyodideMona
   const [isRunning, setIsRunning] = useState(false);
   const [pyodideReady, setPyodideReady] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [editorHeight, setEditorHeight] = useState(MIN_EDITOR_HEIGHT);
+
+  // On mount: set touch-action for mobile page scrolling & listen for
+  // content-size changes so the editor auto-grows to fit the code.
+  const handleEditorMount: OnMount = useCallback((editor, _monaco) => {
+    // Allow native page scrolling on touch devices
+    const domNode = editor.getDomNode();
+    if (domNode) {
+      const scrollable = domNode.querySelector('.monaco-scrollable-element') as HTMLElement | null;
+      if (scrollable) {
+        scrollable.style.touchAction = 'pan-x pan-y';
+      }
+    }
+
+    // Auto-size: update height whenever content changes
+    const updateHeight = () => {
+      const contentHeight = editor.getContentHeight();
+      const clamped = Math.min(MAX_EDITOR_HEIGHT, Math.max(MIN_EDITOR_HEIGHT, contentHeight));
+      setEditorHeight(clamped);
+      editor.layout();
+    };
+
+    editor.onDidContentSizeChange(updateHeight);
+    updateHeight(); // initial sizing
+  }, []);
 
   // Preload Pyodide on mount so it's ready when user clicks Run
   React.useEffect(() => {
@@ -43,7 +71,7 @@ export function PyodideMonacoEditor({ starterCode, expectedOutput }: PyodideMona
       }
 
       await pyodide.runPythonAsync(code);
-      setOutput(lines.length > 0 ? lines.join('') : '(no output)');
+      setOutput(lines.length > 0 ? lines.join('\n') : '(no output)');
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       setOutput(`Error: ${message}`);
@@ -64,15 +92,16 @@ export function PyodideMonacoEditor({ starterCode, expectedOutput }: PyodideMona
 
   return (
     <div className="space-y-3">
-      <div className="rounded-lg border border-slate-200 bg-slate-900 overflow-hidden min-h-[200px]">
+      <div className="rounded-lg border border-slate-200 bg-slate-900 overflow-hidden">
         <Editor
-          height="240px"
+          height={`${editorHeight}px`}
           defaultLanguage="python"
           value={code}
           onChange={(value) => setCode(value ?? '')}
+          onMount={handleEditorMount}
           theme="vs-dark"
           loading={
-            <div className="flex items-center justify-center h-[240px] bg-slate-900 text-slate-400 text-sm">
+            <div className="flex items-center justify-center h-[120px] bg-slate-900 text-slate-400 text-sm">
               Loading editor...
             </div>
           }
@@ -83,6 +112,8 @@ export function PyodideMonacoEditor({ starterCode, expectedOutput }: PyodideMona
             scrollBeyondLastLine: false,
             scrollbar: {
               alwaysConsumeMouseWheel: false,
+              vertical: 'hidden',
+              horizontal: 'auto',
             },
             padding: { top: 12 },
           }}

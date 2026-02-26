@@ -295,25 +295,26 @@ export const PythonTopicPage = () => {
                         </section>
                     )}
 
-                    <nav className="flex items-center justify-between gap-3">
+                    <nav className="flex items-center justify-between gap-3 flex-wrap">
                         <div>
                             {previousLesson && (
-                                <Link
-                                    to={`${BASE_PATH}/${previousLesson.slug}`}
-                                    className="inline-flex rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+                                <SketchyButton
+                                    onClick={() => navigateToLesson(previousLesson.slug)}
+                                    className="text-xs md:text-sm px-2 md:px-4 py-1.5 md:py-2"
                                 >
-                                    Previous Lesson
-                                </Link>
+                                    &lt;- Prev Topic
+                                </SketchyButton>
                             )}
                         </div>
                         <div>
                             {nextLesson && (
-                                <Link
-                                    to={`${BASE_PATH}/${nextLesson.slug}`}
-                                    className="inline-flex rounded-lg border border-blue-600 bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                                <SketchyButton
+                                    onClick={() => navigateToLesson(nextLesson.slug)}
+                                    className="text-xs md:text-sm px-2 md:px-4 py-1.5 md:py-2"
                                 >
-                                    Next Lesson
-                                </Link>
+                                    <span className="hidden sm:inline">Next Topic -&gt;</span>
+                                    <span className="sm:hidden">Next -&gt;</span>
+                                </SketchyButton>
                             )}
                         </div>
                     </nav>
