@@ -19,7 +19,7 @@ const module1Lessons: PythonLesson[] = [
             'Programming is problem-solving, not memorizing syntax.'
         ],
         hasEditor: false,
-        animationType: 'python_programming_basics'
+        animationType: 'instruction-flow'
     },
     {
         id: 'py-m1-l2',
@@ -33,7 +33,7 @@ const module1Lessons: PythonLesson[] = [
             'One language can be used in many career paths.'
         ],
         hasEditor: false,
-        animationType: 'python_language_intro'
+        animationType: 'language-comparison'
     },
     {
         id: 'py-m1-l3',
@@ -47,7 +47,7 @@ const module1Lessons: PythonLesson[] = [
             'Verify with: python --version (or python3 --version).'
         ],
         hasEditor: false,
-        animationType: 'python_installation_steps'
+        animationType: 'installation-process'
     },
     {
         id: 'py-m1-l4',
@@ -63,7 +63,7 @@ const module1Lessons: PythonLesson[] = [
         hasEditor: true,
         starterCode: '2 + 3\nprint("Welcome to Python!")',
         expectedOutput: '5\nWelcome to Python!',
-        animationType: 'python_interactive_mode'
+        animationType: 'terminal-live'
     },
     {
         id: 'py-m1-l5',
@@ -79,7 +79,7 @@ const module1Lessons: PythonLesson[] = [
         hasEditor: true,
         starterCode: 'name = "Learner"\nprint("Hello,", name)',
         expectedOutput: 'Hello, Learner',
-        animationType: 'python_file_execution'
+        animationType: 'file-to-terminal'
     },
     {
         id: 'py-m1-l6',
@@ -95,7 +95,7 @@ const module1Lessons: PythonLesson[] = [
         hasEditor: true,
         starterCode: 'print("Hello")',
         expectedOutput: 'Hello',
-        animationType: 'python_first_print_program'
+        animationType: 'code-breakdown'
     },
     {
         id: 'py-m1-l7',
@@ -112,7 +112,7 @@ const module1Lessons: PythonLesson[] = [
         starterCode:
             'ready = True\n\nif ready:\n    print("Python reads this block.")\nprint("Program finished.")',
         expectedOutput: 'Python reads this block.\nProgram finished.',
-        animationType: 'python_indentation_basics'
+        animationType: 'indentation-visualizer'
     },
     {
         id: 'py-m1-l8',
@@ -129,7 +129,7 @@ const module1Lessons: PythonLesson[] = [
         starterCode:
             '# This is a single-line comment.\nmessage = "Practice daily"  # Inline comment\nprint(message)',
         expectedOutput: 'Practice daily',
-        animationType: 'python_comments_basics'
+        animationType: 'comment-ignore'
     },
     {
         id: 'py-m1-l9',
@@ -147,7 +147,7 @@ const module1Lessons: PythonLesson[] = [
             '# Practice one task at a time.\n# Task 1: print your name\n# Task 2: add two numbers and print result\n# Task 3: write an if block with proper indentation',
         expectedOutput:
             'Expected output depends on your task answers.',
-        animationType: 'python_practice_exercises',
+        animationType: 'practice-mode',
         practice: {
             title: 'Module 1 Practice Set',
             instructions:

@@ -1,4 +1,5 @@
 import { Topic } from '../../types';
+import { PythonAnimationType } from './animations/types';
 
 export interface PythonPracticeExercise {
     id: string;
@@ -20,6 +21,6 @@ export interface PythonLesson extends Topic {
     hasEditor: boolean;
     starterCode?: string;
     expectedOutput?: string;
-    animationType: string;
+    animationType: PythonAnimationType;
     practice?: PythonPracticeSet;
 }
