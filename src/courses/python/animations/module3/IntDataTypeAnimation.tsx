@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 /**
  * IntegerDataType
  * – Desktop (≥ 600 px) : viewBox="0 0 960 720"  — adjusted height
- * – Mobile  (<  600 px) : viewBox="0 0 420 1030" — stacked single-column layout
+ * – Mobile  (<  600 px) : viewBox="0 0 420 1200" — stacked single-column layout
  *
  * Drop this component anywhere in your React tree; it is fully self-contained.
  */
@@ -20,7 +20,7 @@ export default function IntegerDataType() {
         return () => mq.removeEventListener("change", handler);
     }, []);
 
-    const vb = isMobile ? "0 0 420 1030" : "0 0 960 720";
+    const vb = isMobile ? "0 0 420 1200" : "0 0 960 720";
 
     return (
         <svg
@@ -209,58 +209,58 @@ function DesktopLayout() {
 }
 
 /* ================================================================
-   MOBILE  420 × 1030  — stacked single-column
+   MOBILE  420 × 1200  — stacked single-column
    ================================================================ */
 function MobileLayout() {
     return (
         <g>
             {/* Background */}
-            <rect width="420" height="1030" fill="#ffffff" />
+            <rect width="420" height="1200" fill="#ffffff" />
 
             {/* Grid */}
             <g stroke="#f1f5f9" strokeWidth="1.5">
-                {[80, 160, 240, 320, 400, 480, 560, 640, 720, 800, 880, 960].map(y => (
+                {[80, 160, 240, 320, 400, 480, 560, 640, 720, 800, 880, 960, 1040, 1120].map(y => (
                     <line key={y} x1="0" y1={y} x2="420" y2={y} />
                 ))}
                 {[105, 210, 315].map(x => (
-                    <line key={x} x1={x} y1="0" x2={x} y2="1030" />
+                    <line key={x} x1={x} y1="0" x2={x} y2="1200" />
                 ))}
             </g>
 
             {/* ── HEADER ── */}
-            <rect x="12" y="14" width="148" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
-            <text x="86" y="29" textAnchor="middle" fontSize="10" fill="#64748b" fontWeight="bold">MODULE 3 · DATA TYPES</text>
-            <text x="210" y="60" textAnchor="middle" fontSize="22" fontWeight="800" fill="#0f172a" letterSpacing="2">INTEGER DATA TYPE</text>
-            <text x="210" y="76" textAnchor="middle" fontSize="11" fill="#64748b" letterSpacing="6" fontWeight="bold">PYTHON · int</text>
-            <line x1="40" y1="84" x2="380" y2="84" stroke="url(#numLineGrad)" strokeWidth="1" />
-            <text x="360" y="100" fontSize="8" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.6" className="pulse">00101010</text>
-            <text x="360" y="110" fontSize="8" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.5" className="pulse2">11010101</text>
-            <text x="360" y="120" fontSize="8" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.4" className="pulse3">01101100</text>
+            <rect x="12" y="14" width="180" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <text x="102" y="31" textAnchor="middle" fontSize="12" fill="#64748b" fontWeight="bold">MODULE 3 · DATA TYPES</text>
+            <text x="210" y="70" textAnchor="middle" fontSize="28" fontWeight="800" fill="#0f172a" letterSpacing="2">INTEGER DATA</text>
+            <text x="210" y="90" textAnchor="middle" fontSize="14" fill="#64748b" letterSpacing="6" fontWeight="bold">PYTHON · int</text>
+            <line x1="40" y1="104" x2="380" y2="104" stroke="url(#numLineGrad)" strokeWidth="1" />
+            <text x="360" y="120" fontSize="10" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.6" className="pulse">00101010</text>
+            <text x="360" y="132" fontSize="10" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.5" className="pulse2">11010101</text>
+            <text x="360" y="144" fontSize="10" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.4" className="pulse3">01101100</text>
 
             {/* ── 01 DEFINITION ── */}
-            <text x="14" y="138" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">01 · DEFINITION</text>
-            <line x1="14" y1="141" x2="406" y2="141" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="147" width="392" height="82" rx="6" fill="#0f172a" stroke="#0ea5e9" strokeWidth="1.5" />
-            <rect x="14" y="147" width="5" height="82" rx="2" fill="#0ea5e9" />
-            <text x="26" y="167" fontSize="11" fill="#38bdf8" fontFamily="'Courier New', monospace">def:</text>
-            <text x="52" y="167" fontSize="12" fill="#e2e8f0">An integer is a</text>
-            <text x="52" y="184" fontSize="12" fill="#fbbf24" fontWeight="bold">whole number</text>
-            <text x="140" y="184" fontSize="12" fill="#e2e8f0"> (no decimal point)</text>
-            <text x="26" y="202" fontSize="11" fill="#94a3b8">positive, negative, or zero.</text>
-            <text x="26" y="218" fontSize="11" fill="#94a3b8">Grows to any size — </text>
-            <text x="160" y="218" fontSize="11" fill="#34d399" fontWeight="bold">unlimited ∞</text>
+            <text x="14" y="168" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">01 · DEFINITION</text>
+            <line x1="14" y1="173" x2="406" y2="173" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="183" width="392" height="100" rx="6" fill="#0f172a" stroke="#0ea5e9" strokeWidth="1.5" />
+            <rect x="14" y="183" width="5" height="100" rx="2" fill="#0ea5e9" />
+            <text x="26" y="208" fontSize="13" fill="#38bdf8" fontFamily="'Courier New', monospace">def:</text>
+            <text x="60" y="208" fontSize="14" fill="#e2e8f0">An integer is a</text>
+            <text x="60" y="228" fontSize="14" fill="#fbbf24" fontWeight="bold">whole number</text>
+            <text x="160" y="228" fontSize="14" fill="#e2e8f0"> (no decimal point)</text>
+            <text x="26" y="250" fontSize="13" fill="#94a3b8">positive, negative, or zero.</text>
+            <text x="26" y="270" fontSize="13" fill="#94a3b8">Grows to any size — </text>
+            <text x="175" y="270" fontSize="13" fill="#34d399" fontWeight="bold">unlimited ∞</text>
 
             {/* ── 02 NUMBER LINE ── */}
-            <text x="14" y="252" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">02 · NUMBER LINE</text>
-            <line x1="14" y1="255" x2="406" y2="255" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="262" width="178" height="16" rx="3" fill="#fecaca" opacity="0.3" />
-            <text x="103" y="273" textAnchor="middle" fontSize="9" fill="#ef4444" fontWeight="bold">- - NEGATIVE</text>
-            <rect x="200" y="262" width="206" height="16" rx="3" fill="#a7f3d0" opacity="0.3" />
-            <text x="303" y="273" textAnchor="middle" fontSize="9" fill="#10b981" fontWeight="bold">POSITIVE + +</text>
-            <line x1="20" y1="294" x2="400" y2="294" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
-            <polygon points="400,294 392,290 392,298" fill="#94a3b8" />
-            <polygon points="20,294  28,290  28,298" fill="#94a3b8" />
-            <text x="22" y="298" textAnchor="middle" fontSize="16" fill="#64748b">…</text>
+            <text x="14" y="315" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">02 · NUMBER LINE</text>
+            <line x1="14" y1="320" x2="406" y2="320" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="332" width="178" height="20" rx="4" fill="#fecaca" opacity="0.3" />
+            <text x="103" y="346" textAnchor="middle" fontSize="11" fill="#ef4444" fontWeight="bold">- - NEGATIVE</text>
+            <rect x="200" y="332" width="206" height="20" rx="4" fill="#a7f3d0" opacity="0.3" />
+            <text x="303" y="346" textAnchor="middle" fontSize="11" fill="#10b981" fontWeight="bold">POSITIVE + +</text>
+            <line x1="20" y1="374" x2="400" y2="374" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
+            <polygon points="400,374 392,368 392,380" fill="#94a3b8" />
+            <polygon points="20,374  28,368  28,380" fill="#94a3b8" />
+            <text x="22" y="380" textAnchor="middle" fontSize="20" fill="#64748b">…</text>
             {[
                 { x: 60, label: "-3", cls: "pulse", col: "#ef4444" },
                 { x: 110, label: "-2", cls: "pulse2", col: "#ef4444" },
@@ -270,86 +270,86 @@ function MobileLayout() {
                 { x: 360, label: "3", cls: "pulse", col: "#34d399" },
             ].map(({ x, label, cls, col }) => (
                 <g key={label}>
-                    <line x1={x} y1="288" x2={x} y2="300" stroke="#475569" strokeWidth="1.5" />
-                    <text x={x} y="314" textAnchor="middle" fontSize="13" fill={col} fontWeight="bold" className={cls}>{label}</text>
+                    <line x1={x} y1="366" x2={x} y2="382" stroke="#475569" strokeWidth="1.5" />
+                    <text x={x} y="400" textAnchor="middle" fontSize="16" fill={col} fontWeight="bold" className={cls}>{label}</text>
                 </g>
             ))}
-            <line x1="210" y1="284" x2="210" y2="304" stroke="#94a3b8" strokeWidth="2" />
-            <text x="210" y="316" textAnchor="middle" fontSize="16" fill="#fbbf24" fontWeight="bold" className="floaty">0</text>
-            <text x="398" y="298" textAnchor="middle" fontSize="16" fill="#64748b">…</text>
+            <line x1="210" y1="362" x2="210" y2="386" stroke="#94a3b8" strokeWidth="2" />
+            <text x="210" y="404" textAnchor="middle" fontSize="20" fill="#fbbf24" fontWeight="bold" className="floaty">0</text>
+            <text x="398" y="380" textAnchor="middle" fontSize="20" fill="#64748b">…</text>
 
             {/* ── 03 CODE ── */}
-            <text x="14" y="342" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">03 · PYTHON CODE</text>
-            <line x1="14" y1="345" x2="406" y2="345" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="351" width="392" height="175" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
-            <rect x="14" y="351" width="392" height="28" rx="8" fill="#1e293b" />
-            <rect x="14" y="367" width="392" height="12" fill="#1e293b" />
-            <circle cx="32" cy="365" r="5" fill="#ef4444" />
-            <circle cx="48" cy="365" r="5" fill="#f59e0b" />
-            <circle cx="64" cy="365" r="5" fill="#10b981" />
-            <text x="210" y="368" textAnchor="middle" fontSize="10" fill="#94a3b8" fontFamily="system-ui" fontWeight="500">python_integers.py</text>
-            <text x="30" y="396" fontSize="12" fill="#64748b" fontFamily="'Courier New', monospace"># Creating integer variables</text>
-            <text x="30" y="413" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">x</tspan><tspan fill="#e2e8f0">   = </tspan><tspan fill="#fbbf24">42</tspan></text>
-            <text x="30" y="430" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">y</tspan><tspan fill="#e2e8f0">   = </tspan><tspan fill="#ef4444">-15</tspan></text>
-            <text x="30" y="447" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">z</tspan><tspan fill="#e2e8f0">   = </tspan><tspan fill="#fbbf24">0</tspan></text>
-            <text x="30" y="464" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">big</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#fbbf24">999_999_999</tspan></text>
-            <text x="30" y="483" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#c084fc">print</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#c084fc">type</tspan><tspan fill="#e2e8f0">(x))  </tspan><tspan fill="#34d399"># &lt;class 'int'&gt;</tspan></text>
+            <text x="14" y="445" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">03 · PYTHON CODE</text>
+            <line x1="14" y1="450" x2="406" y2="450" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="460" width="392" height="195" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
+            <rect x="14" y="460" width="392" height="32" rx="8" fill="#1e293b" />
+            <rect x="14" y="478" width="392" height="14" fill="#1e293b" />
+            <circle cx="32" cy="476" r="6" fill="#ef4444" />
+            <circle cx="50" cy="476" r="6" fill="#f59e0b" />
+            <circle cx="68" cy="476" r="6" fill="#10b981" />
+            <text x="210" y="480" textAnchor="middle" fontSize="12" fill="#94a3b8" fontFamily="system-ui" fontWeight="500">python_integers.py</text>
+            <text x="30" y="515" fontSize="14" fill="#64748b" fontFamily="'Courier New', monospace"># Creating integer variables</text>
+            <text x="30" y="535" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">x</tspan><tspan fill="#e2e8f0">   = </tspan><tspan fill="#fbbf24">42</tspan></text>
+            <text x="30" y="555" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">y</tspan><tspan fill="#e2e8f0">   = </tspan><tspan fill="#ef4444">-15</tspan></text>
+            <text x="30" y="575" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">z</tspan><tspan fill="#e2e8f0">   = </tspan><tspan fill="#fbbf24">0</tspan></text>
+            <text x="30" y="595" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">big</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#fbbf24">999_999_999</tspan></text>
+            <text x="30" y="620" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#c084fc">print</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#c084fc">type</tspan><tspan fill="#e2e8f0">(x)) </tspan><tspan fill="#34d399"># &lt;class 'int'&gt;</tspan></text>
 
-            <rect x="14" y="525" width="392" height="30" rx="4" fill="#020617" stroke="#334155" strokeWidth="1" />
-            <text x="28" y="545" fontSize="11" fill="#64748b" fontFamily="'Courier New', monospace">$</text>
-            <text x="40" y="545" fontSize="11" fill="#34d399" fontFamily="'Courier New', monospace">&lt;class 'int'&gt;</text>
-            <rect x="135" y="535" width="7" height="12" fill="#34d399" className="blink" />
+            <rect x="14" y="665" width="392" height="36" rx="4" fill="#020617" stroke="#334155" strokeWidth="1" />
+            <text x="28" y="688" fontSize="14" fill="#64748b" fontFamily="'Courier New', monospace">$</text>
+            <text x="44" y="688" fontSize="14" fill="#34d399" fontFamily="'Courier New', monospace">&lt;class 'int'&gt;</text>
+            <rect x="160" y="675" width="8" height="16" fill="#34d399" className="blink" />
 
             {/* ── PROPERTIES ── */}
-            <text x="14" y="575" fontSize="10" fill="#38bdf8" fontWeight="bold" letterSpacing="1">PROPERTIES</text>
-            <line x1="14" y1="578" x2="406" y2="578" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="584" width="392" height="178" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
+            <text x="14" y="730" fontSize="12" fill="#38bdf8" fontWeight="bold" letterSpacing="1">PROPERTIES</text>
+            <line x1="14" y1="735" x2="406" y2="735" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="745" width="392" height="200" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
             {[
-                { y: 591, bg: "#1e293b", label: "Type Name", val: "int", valFill: "#fbbf24", badge: false, fs: "15" },
-                { y: 625, bg: "#0f172a", label: "Mutable?", val: "Immutable", valFill: "#fca5a5", badge: true, badgeFill: "#7f1d1d", fs: "12" },
-                { y: 659, bg: "#1e293b", label: "Max Size", val: "Unlimited ∞", valFill: "#34d399", badge: true, badgeFill: "#064e3b", fs: "13" },
-                { y: 693, bg: "#0f172a", label: "Operators", val: "+  −  *  /  %  **  //", valFill: "#7dd3fc", badge: false, valX: 130, fs: "13" },
-                { y: 727, bg: "#1e293b", label: "Category", val: "Numeric Type", valFill: "#c084fc", badge: false, fs: "13" },
+                { y: 755, bg: "#1e293b", label: "Type Name", val: "int", valFill: "#fbbf24", badge: false, fs: "17" },
+                { y: 793, bg: "#0f172a", label: "Mutable?", val: "Immutable", valFill: "#fca5a5", badge: true, badgeFill: "#7f1d1d", fs: "14" },
+                { y: 831, bg: "#1e293b", label: "Max Size", val: "Unlimited ∞", valFill: "#34d399", badge: true, badgeFill: "#064e3b", fs: "15" },
+                { y: 869, bg: "#0f172a", label: "Operators", val: "+  −  *  /  %  **  //", valFill: "#7dd3fc", badge: false, valX: 110, fs: "16" },
+                { y: 907, bg: "#1e293b", label: "Category", val: "Numeric Type", valFill: "#c084fc", badge: false, fs: "15" },
             ].map(({ y, bg, label, val, valFill, badge, badgeFill, valX, fs }, i) => (
                 <g key={i}>
-                    <rect x="20" y={y} width="380" height="28" rx="4" fill={bg} />
-                    <text x="32" y={y + 18} fontSize="12" fill="#94a3b8">{label}</text>
+                    <rect x="22" y={y} width="376" height="32" rx="4" fill={bg} />
+                    <text x="36" y={y + 21} fontSize="14" fill="#94a3b8">{label}</text>
                     {badge
-                        ? <><rect x={valX || 265} y={y + 4} width={val === "Unlimited ∞" ? 116 : 94} height="20" rx="10" fill={badgeFill} />
-                            <text x={(valX || 265) + (val === "Unlimited ∞" ? 58 : 47)} y={y + 18} textAnchor="middle" fontSize={fs} fill={valFill} fontWeight="bold">{val}</text></>
-                        : <text x={valX || 388} y={y + 18} textAnchor={valX ? "start" : "end"} fontSize={fs} fill={valFill} fontWeight={i === 0 ? "bold" : "normal"} fontFamily={i === 0 || i === 3 ? "'Courier New', monospace" : "system-ui, sans-serif"}>{val}</text>
+                        ? <><rect x={valX || 250} y={y + 4} width={val === "Unlimited ∞" ? 130 : 110} height="24" rx="12" fill={badgeFill} />
+                            <text x={(valX || 250) + (val === "Unlimited ∞" ? 65 : 55)} y={y + 20} textAnchor="middle" fontSize={fs} fill={valFill} fontWeight="bold">{val}</text></>
+                        : <text x={valX || 386} y={y + 21} textAnchor={valX ? "start" : "end"} fontSize={fs} fill={valFill} fontWeight={i === 0 ? "bold" : "normal"} fontFamily={i === 0 || i === 3 ? "'Courier New', monospace" : "system-ui, sans-serif"}>{val}</text>
                     }
                 </g>
             ))}
 
             {/* ── 04 OPERATIONS 2×3 grid ── */}
-            <text x="14" y="785" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">04 · ARITHMETIC OPERATIONS</text>
-            <line x1="14" y1="788" x2="406" y2="788" stroke="#e2e8f0" strokeWidth="1" />
+            <text x="14" y="980" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">04 · ARITHMETIC OPERATIONS</text>
+            <line x1="14" y1="985" x2="406" y2="985" stroke="#e2e8f0" strokeWidth="1" />
             {[
-                { col: 0, row: 0, sym: "+", lbl: "Addition", eq: "5 + 3 =", res: "8", fill: "url(#boxGrad)", sc: "#34d399", lc: "#86efac", fs: 28 },
-                { col: 1, row: 0, sym: "−", lbl: "Subtraction", eq: "9 − 4 =", res: "5", fill: "url(#boxGrad)", sc: "#ef4444", lc: "#fca5a5", fs: 28 },
-                { col: 2, row: 0, sym: "×", lbl: "Multiply", eq: "6 * 7 =", res: "42", fill: "url(#boxGrad)", sc: "#60a5fa", lc: "#93c5fd", fs: 26 },
-                { col: 0, row: 1, sym: "//", lbl: "Floor Div", eq: "7//2 =", res: "3", fill: "url(#boxGrad)", sc: "#c084fc", lc: "#d8b4fe", fs: 22 },
-                { col: 1, row: 1, sym: "%", lbl: "Modulo", eq: "7 % 2 =", res: "1", fill: "url(#boxGrad)", sc: "#fcd34d", lc: "#fde68a", fs: 28 },
-                { col: 2, row: 1, sym: "**", lbl: "Power", eq: "2**8 =", res: "256", fill: "url(#boxGrad)", sc: "#f97316", lc: "#fdba74", fs: 22 },
+                { col: 0, row: 0, sym: "+", lbl: "Addition", eq: "5 + 3 =", res: "8", fill: "url(#boxGrad)", sc: "#34d399", lc: "#86efac", fs: 32 },
+                { col: 1, row: 0, sym: "−", lbl: "Subtraction", eq: "9 − 4 =", res: "5", fill: "url(#boxGrad)", sc: "#ef4444", lc: "#fca5a5", fs: 32 },
+                { col: 2, row: 0, sym: "×", lbl: "Multiply", eq: "6 * 7 =", res: "42", fill: "url(#boxGrad)", sc: "#60a5fa", lc: "#93c5fd", fs: 30 },
+                { col: 0, row: 1, sym: "//", lbl: "Floor Div", eq: "7//2 =", res: "3", fill: "url(#boxGrad)", sc: "#c084fc", lc: "#d8b4fe", fs: 24 },
+                { col: 1, row: 1, sym: "%", lbl: "Modulo", eq: "7 % 2 =", res: "1", fill: "url(#boxGrad)", sc: "#fcd34d", lc: "#fde68a", fs: 32 },
+                { col: 2, row: 1, sym: "**", lbl: "Power", eq: "2**8 =", res: "256", fill: "url(#boxGrad)", sc: "#f97316", lc: "#fdba74", fs: 24 },
             ].map(({ col, row, sym, lbl, eq, res, fill, sc, lc, fs }, i) => {
-                const bw = 122, gap = 14, bx = 14 + col * (bw + gap), by = 798 + row * 105;
+                const bw = 122, gap = 14, bx = 14 + col * (bw + gap), by = 995 + row * 110;
                 const cx = bx + bw / 2;
                 return (
                     <g key={i}>
-                        <rect x={bx} y={by} width={bw} height="95" rx="8" fill={fill} stroke={sc} strokeWidth="2" filter="url(#glowSm)" />
-                        <text x={cx} y={by + 28} textAnchor="middle" fontSize={fs} fill={sc} fontWeight="bold" fontFamily="'Courier New', monospace">{sym}</text>
-                        <text x={cx} y={by + 48} textAnchor="middle" fontSize="12" fill={lc}>{lbl}</text>
-                        <text x={cx} y={by + 68} textAnchor="middle" fontSize="13" fill="#e2e8f0" fontFamily="'Courier New', monospace">{eq}</text>
-                        <text x={cx} y={by + 86} textAnchor="middle" fontSize="14" fill={sc} fontWeight="bold">{res}</text>
+                        <rect x={bx} y={by} width={bw} height="100" rx="8" fill={fill} stroke={sc} strokeWidth="2" filter="url(#glowSm)" />
+                        <text x={cx} y={by + 32} textAnchor="middle" fontSize={fs} fill={sc} fontWeight="bold" fontFamily="'Courier New', monospace">{sym}</text>
+                        <text x={cx} y={by + 52} textAnchor="middle" fontSize="13" fill={lc}>{lbl}</text>
+                        <text x={cx} y={by + 72} textAnchor="middle" fontSize="14" fill="#e2e8f0" fontFamily="'Courier New', monospace">{eq}</text>
+                        <text x={cx} y={by + 92} textAnchor="middle" fontSize="16" fill={sc} fontWeight="bold">{res}</text>
                     </g>
                 );
             })}
 
             {/* ── FOOTER ── */}
-            <line x1="14" y1="1008" x2="406" y2="1008" stroke="#e2e8f0" strokeWidth="1" />
-            <text x="210" y="1020" textAnchor="middle" fontSize="9" fill="#94a3b8">Python Visual Animation Series · Module 3</text>
-            <text x="210" y="1034" textAnchor="middle" fontSize="9" fill="#94a3b8">int · float · str · bool · list · tuple · dict · set</text>
+            <line x1="14" y1="1230" x2="406" y2="1230" stroke="#e2e8f0" strokeWidth="1" />
+            <text x="210" y="1245" textAnchor="middle" fontSize="11" fill="#94a3b8">Python Visual Animation Series · Module 3</text>
+            <text x="210" y="1260" textAnchor="middle" fontSize="11" fill="#94a3b8">int · float · str · bool · list · tuple · dict · set</text>
         </g>
     );
 }

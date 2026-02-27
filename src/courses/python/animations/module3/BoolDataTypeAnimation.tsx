@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 /**
  * BoolDataType
  * – Desktop (≥ 600 px) : viewBox="0 0 960 720"
- * – Mobile  (<  600 px) : viewBox="0 0 420 1030"
+ * – Mobile  (<  600 px) : viewBox="0 0 420 1200"
  *
  * Drop this component anywhere in your React tree; it is fully self-contained.
  */
@@ -20,7 +20,7 @@ export default function BoolDataTypeAnimation() {
         return () => mq.removeEventListener("change", handler);
     }, []);
 
-    const vb = isMobile ? "0 0 420 1030" : "0 0 960 720";
+    const vb = isMobile ? "0 0 420 1200" : "0 0 960 720";
 
     return (
         <svg
@@ -251,154 +251,154 @@ function DesktopLayout() {
 }
 
 /* ================================================================
-   MOBILE  420 × 1030  — stacked single-column
+   MOBILE  420 × 1200  — stacked single-column
    ================================================================ */
 function MobileLayout() {
     return (
         <g>
             {/* Background */}
-            <rect width="420" height="1030" fill="#ffffff" />
+            <rect width="420" height="1200" fill="#ffffff" />
 
             {/* Grid */}
             <g stroke="#f1f5f9" strokeWidth="1.5">
-                {[80, 160, 240, 320, 400, 480, 560, 640, 720, 800, 880, 960].map(y => (
+                {[80, 160, 240, 320, 400, 480, 560, 640, 720, 800, 880, 960, 1040, 1120].map(y => (
                     <line key={y} x1="0" y1={y} x2="420" y2={y} />
                 ))}
                 {[105, 210, 315].map(x => (
-                    <line key={x} x1={x} y1="0" x2={x} y2="1030" />
+                    <line key={x} x1={x} y1="0" x2={x} y2="1200" />
                 ))}
             </g>
 
             {/* ── HEADER ── */}
-            <rect x="12" y="14" width="148" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
-            <text x="86" y="29" textAnchor="middle" fontSize="10" fill="#64748b" fontWeight="bold">MODULE 3 · DATA TYPES</text>
-            <text x="210" y="60" textAnchor="middle" fontSize="22" fontWeight="800" fill="#0f172a" letterSpacing="2">BOOLEAN DATA TYPE</text>
-            <text x="210" y="76" textAnchor="middle" fontSize="11" fill="#64748b" letterSpacing="6" fontWeight="bold">PYTHON · bool</text>
-            <line x1="40" y1="84" x2="380" y2="84" stroke="url(#boolGrad)" strokeWidth="1" />
-            <text x="360" y="100" fontSize="8" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.6" className="pulse">True</text>
-            <text x="360" y="110" fontSize="8" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.5" className="pulse2">False</text>
-            <text x="360" y="120" fontSize="8" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.4" className="pulse3">1 / 0</text>
+            <rect x="12" y="14" width="180" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <text x="102" y="31" textAnchor="middle" fontSize="12" fill="#64748b" fontWeight="bold">MODULE 3 · DATA TYPES</text>
+            <text x="210" y="70" textAnchor="middle" fontSize="28" fontWeight="800" fill="#0f172a" letterSpacing="2">BOOLEAN DATA</text>
+            <text x="210" y="90" textAnchor="middle" fontSize="14" fill="#64748b" letterSpacing="6" fontWeight="bold">PYTHON · bool</text>
+            <line x1="40" y1="104" x2="380" y2="104" stroke="url(#boolGrad)" strokeWidth="1" />
+            <text x="360" y="120" fontSize="10" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.6" className="pulse">True</text>
+            <text x="360" y="132" fontSize="10" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.5" className="pulse2">False</text>
+            <text x="360" y="144" fontSize="10" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.4" className="pulse3">1 / 0</text>
 
             {/* ── 01 DEFINITION ── */}
-            <text x="14" y="138" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">01 · DEFINITION</text>
-            <line x1="14" y1="141" x2="406" y2="141" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="147" width="392" height="82" rx="6" fill="#0f172a" stroke="#0ea5e9" strokeWidth="1.5" />
-            <rect x="14" y="147" width="5" height="82" rx="2" fill="#0ea5e9" />
-            <text x="26" y="167" fontSize="11" fill="#38bdf8" fontFamily="'Courier New', monospace">def:</text>
-            <text x="52" y="167" fontSize="12" fill="#e2e8f0">A boolean represents one of two values: </text>
-            <text x="52" y="184" fontSize="12" fill="#10b981" fontWeight="bold">True</text>
-            <text x="82" y="184" fontSize="12" fill="#e2e8f0"> or </text>
-            <text x="100" y="184" fontSize="12" fill="#ef4444" fontWeight="bold">False</text>
-            <text x="135" y="184" fontSize="12" fill="#e2e8f0">.</text>
-            <text x="26" y="206" fontSize="11" fill="#94a3b8">Booleans are the basis of </text>
-            <text x="160" y="206" fontSize="11" fill="#34d399" fontWeight="bold">logic and</text>
-            <text x="26" y="222" fontSize="11" fill="#34d399" fontWeight="bold">decision making</text>
-            <text x="120" y="222" fontSize="11" fill="#94a3b8"> in computer programming.</text>
+            <text x="14" y="168" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">01 · DEFINITION</text>
+            <line x1="14" y1="173" x2="406" y2="173" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="183" width="392" height="100" rx="6" fill="#0f172a" stroke="#0ea5e9" strokeWidth="1.5" />
+            <rect x="14" y="183" width="5" height="100" rx="2" fill="#0ea5e9" />
+            <text x="26" y="208" fontSize="13" fill="#38bdf8" fontFamily="'Courier New', monospace">def:</text>
+            <text x="60" y="208" fontSize="14" fill="#e2e8f0">A boolean represents one of two values: </text>
+            <text x="60" y="228" fontSize="14" fill="#10b981" fontWeight="bold">True</text>
+            <text x="96" y="228" fontSize="14" fill="#e2e8f0"> or </text>
+            <text x="120" y="228" fontSize="14" fill="#ef4444" fontWeight="bold">False</text>
+            <text x="164" y="228" fontSize="14" fill="#e2e8f0">.</text>
+            <text x="26" y="250" fontSize="13" fill="#94a3b8">Booleans are the basis of </text>
+            <text x="195" y="250" fontSize="13" fill="#34d399" fontWeight="bold">logic and</text>
+            <text x="26" y="270" fontSize="13" fill="#34d399" fontWeight="bold">decision making</text>
+            <text x="140" y="270" fontSize="13" fill="#94a3b8"> in computer programming.</text>
 
             {/* ── 02 THE TWO STATES ── */}
-            <text x="14" y="252" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">02 · THE TWO STATES</text>
-            <line x1="14" y1="255" x2="406" y2="255" stroke="#e2e8f0" strokeWidth="1" />
+            <text x="14" y="315" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">02 · THE TWO STATES</text>
+            <line x1="14" y1="320" x2="406" y2="320" stroke="#e2e8f0" strokeWidth="1" />
 
-            <g transform="translate(45, 275)">
-                <rect x="0" y="0" width="330" height="40" rx="8" fill="#1e293b" />
+            <g transform="translate(15, 335)">
+                <rect x="0" y="0" width="390" height="50" rx="8" fill="#1e293b" />
 
                 {/* Visualizing False */}
-                <text x="40" y="24" textAnchor="middle" fontSize="12" fill="#fca5a5" fontFamily="'Courier New', monospace" className="text-false">False</text>
-                <text x="80" y="24" textAnchor="middle" fontSize="12" fill="#fca5a5" fontFamily="'Courier New', monospace" className="text-false">(0)</text>
+                <text x="45" y="30" textAnchor="middle" fontSize="15" fill="#fca5a5" fontFamily="'Courier New', monospace" className="text-false">False</text>
+                <text x="100" y="30" textAnchor="middle" fontSize="15" fill="#fca5a5" fontFamily="'Courier New', monospace" className="text-false">(0)</text>
 
                 {/* The Animated Switch */}
-                <g transform="translate(135, 12)">
-                    <rect x="0" y="0" width="60" height="16" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="2" />
-                    <rect x="0" y="0" width="60" height="16" rx="8" fill="url(#switchFalse)" className="toggle-bg-false" filter="url(#glowSm)" />
-                    <rect x="0" y="0" width="60" height="16" rx="8" fill="url(#switchTrue)" className="toggle-bg-true" filter="url(#glowTrue)" />
+                <g transform="translate(155, 12)">
+                    <rect x="0" y="0" width="80" height="26" rx="13" fill="#0f172a" stroke="#334155" strokeWidth="2" />
+                    <rect x="0" y="0" width="80" height="26" rx="13" fill="url(#switchFalse)" className="toggle-bg-false" filter="url(#glowSm)" />
+                    <rect x="0" y="0" width="80" height="26" rx="13" fill="url(#switchTrue)" className="toggle-bg-true" filter="url(#glowTrue)" />
 
-                    <circle cx="12" cy="8" r="6" fill="#ffffff" className="toggle-handle" style={{ animation: "slide-mobile 4s cubic-bezier(0.4, 0, 0.2, 1) infinite" }} filter="url(#glowSm)" />
+                    <circle cx="16" cy="13" r="10" fill="#ffffff" className="toggle-handle" style={{ animation: "slide-mobile 4s cubic-bezier(0.4, 0, 0.2, 1) infinite" }} filter="url(#glowSm)" />
                 </g>
                 <style>{`
                   @keyframes slide-mobile {
                      0%, 45% { transform: translateX(0); }
-                     50%, 95% { transform: translateX(36px); }
+                     50%, 95% { transform: translateX(48px); }
                      100% { transform: translateX(0); }
                   }
                 `}</style>
 
                 {/* Visualizing True */}
-                <text x="250" y="24" textAnchor="middle" fontSize="12" fill="#6ee7b7" fontFamily="'Courier New', monospace" className="text-true">True</text>
-                <text x="290" y="24" textAnchor="middle" fontSize="12" fill="#6ee7b7" fontFamily="'Courier New', monospace" className="text-true">(1)</text>
+                <text x="290" y="30" textAnchor="middle" fontSize="15" fill="#6ee7b7" fontFamily="'Courier New', monospace" className="text-true">True</text>
+                <text x="345" y="30" textAnchor="middle" fontSize="15" fill="#6ee7b7" fontFamily="'Courier New', monospace" className="text-true">(1)</text>
             </g>
 
             {/* ── 03 CODE ── */}
-            <text x="14" y="362" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">03 · PYTHON CODE</text>
-            <line x1="14" y1="365" x2="406" y2="365" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="371" width="392" height="175" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
-            <rect x="14" y="371" width="392" height="28" rx="8" fill="#1e293b" />
-            <rect x="14" y="387" width="392" height="12" fill="#1e293b" />
-            <circle cx="32" cy="385" r="5" fill="#ef4444" />
-            <circle cx="48" cy="385" r="5" fill="#f59e0b" />
-            <circle cx="64" cy="385" r="5" fill="#10b981" />
-            <text x="210" y="388" textAnchor="middle" fontSize="10" fill="#94a3b8" fontFamily="system-ui" fontWeight="500">python_bools.py</text>
-            <text x="30" y="416" fontSize="12" fill="#64748b" fontFamily="'Courier New', monospace"># Creating boolean variables</text>
-            <text x="30" y="433" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">is_active</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#10b981">True</tspan></text>
-            <text x="30" y="450" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">has_error</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#ef4444">False</tspan></text>
-            <text x="30" y="467" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#64748b"># Comparisons return booleans</tspan></text>
-            <text x="30" y="484" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">is_greater</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#fbbf24">10</tspan><tspan fill="#e2e8f0"> &gt; </tspan><tspan fill="#fbbf24">5</tspan><tspan fill="#64748b">  # True</tspan></text>
-            <text x="30" y="503" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#c084fc">print</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#c084fc">type</tspan><tspan fill="#e2e8f0">(is_active))</tspan><tspan fill="#64748b"> # &lt;class 'bool'&gt;</tspan></text>
+            <text x="14" y="425" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">03 · PYTHON CODE</text>
+            <line x1="14" y1="430" x2="406" y2="430" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="440" width="392" height="195" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
+            <rect x="14" y="440" width="392" height="32" rx="8" fill="#1e293b" />
+            <rect x="14" y="458" width="392" height="14" fill="#1e293b" />
+            <circle cx="32" cy="456" r="6" fill="#ef4444" />
+            <circle cx="50" cy="456" r="6" fill="#f59e0b" />
+            <circle cx="68" cy="456" r="6" fill="#10b981" />
+            <text x="210" y="460" textAnchor="middle" fontSize="12" fill="#94a3b8" fontFamily="system-ui" fontWeight="500">python_bools.py</text>
+            <text x="30" y="495" fontSize="14" fill="#64748b" fontFamily="'Courier New', monospace"># Creating boolean variables</text>
+            <text x="30" y="515" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">is_active</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#10b981">True</tspan></text>
+            <text x="30" y="535" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">has_error</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#ef4444">False</tspan></text>
+            <text x="30" y="555" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#64748b"># Comparisons return booleans</tspan></text>
+            <text x="30" y="575" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">is_greater</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#fbbf24">10</tspan><tspan fill="#e2e8f0"> &gt; </tspan><tspan fill="#fbbf24">5</tspan><tspan fill="#64748b">  # True</tspan></text>
+            <text x="30" y="600" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#c084fc">print</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#c084fc">type</tspan><tspan fill="#e2e8f0">(is_active)) </tspan><tspan fill="#64748b"> # &lt;class 'bool'&gt;</tspan></text>
 
-            <rect x="14" y="525" width="392" height="30" rx="4" fill="#020617" stroke="#334155" strokeWidth="1" />
-            <text x="28" y="545" fontSize="11" fill="#64748b" fontFamily="'Courier New', monospace">$</text>
-            <text x="40" y="545" fontSize="11" fill="#34d399" fontFamily="'Courier New', monospace">&lt;class 'bool'&gt;</text>
-            <rect x="145" y="535" width="7" height="12" fill="#34d399" className="blink" />
+            <rect x="14" y="645" width="392" height="36" rx="4" fill="#020617" stroke="#334155" strokeWidth="1" />
+            <text x="28" y="668" fontSize="14" fill="#64748b" fontFamily="'Courier New', monospace">$</text>
+            <text x="44" y="668" fontSize="14" fill="#34d399" fontFamily="'Courier New', monospace">&lt;class 'bool'&gt;</text>
+            <rect x="165" y="655" width="8" height="16" fill="#34d399" className="blink" />
 
             {/* ── PROPERTIES ── */}
-            <text x="14" y="575" fontSize="10" fill="#38bdf8" fontWeight="bold" letterSpacing="1">PROPERTIES</text>
-            <line x1="14" y1="578" x2="406" y2="578" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="584" width="392" height="178" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
+            <text x="14" y="710" fontSize="12" fill="#38bdf8" fontWeight="bold" letterSpacing="1">PROPERTIES</text>
+            <line x1="14" y1="715" x2="406" y2="715" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="725" width="392" height="200" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
             {[
-                { y: 591, bg: "#1e293b", label: "Type Name", val: "bool", valFill: "#10b981", badge: false, fs: "15" },
-                { y: 625, bg: "#0f172a", label: "Mutable?", val: "Immutable", valFill: "#fca5a5", badge: true, badgeFill: "#7f1d1d", fs: "12" },
-                { y: 659, bg: "#1e293b", label: "Parent Class", val: "Subclass of int", valFill: "#34d399", badge: true, badgeFill: "#064e3b", fs: "11" },
-                { y: 693, bg: "#0f172a", label: "Operators", val: "and  or  not  ==  !=", valFill: "#7dd3fc", badge: false, valX: 130, fs: "12" },
-                { y: 727, bg: "#1e293b", label: "Category", val: "Boolean Type", valFill: "#c084fc", badge: false, fs: "13" },
+                { y: 735, bg: "#1e293b", label: "Type Name", val: "bool", valFill: "#10b981", badge: false, fs: "17" },
+                { y: 773, bg: "#0f172a", label: "Mutable?", val: "Immutable", valFill: "#fca5a5", badge: true, badgeFill: "#7f1d1d", fs: "14" },
+                { y: 811, bg: "#1e293b", label: "Parent Class", val: "Subclass of int", valFill: "#34d399", badge: true, badgeFill: "#064e3b", fs: "13" },
+                { y: 849, bg: "#0f172a", label: "Operators", val: "and  or  not  ==  !=", valFill: "#7dd3fc", badge: false, valX: 110, fs: "15" },
+                { y: 887, bg: "#1e293b", label: "Category", val: "Boolean Type", valFill: "#c084fc", badge: false, fs: "15" },
             ].map(({ y, bg, label, val, valFill, badge, badgeFill, valX, fs }, i) => (
                 <g key={i}>
-                    <rect x="20" y={y} width="380" height="28" rx="4" fill={bg} />
-                    <text x="32" y={y + 18} fontSize="12" fill="#94a3b8">{label}</text>
+                    <rect x="22" y={y} width="376" height="32" rx="4" fill={bg} />
+                    <text x="36" y={y + 21} fontSize="14" fill="#94a3b8">{label}</text>
                     {badge
-                        ? <><rect x={valX || 265} y={y + 4} width={val === "Subclass of int" ? 116 : 94} height="20" rx="10" fill={badgeFill} />
-                            <text x={(valX || 265) + (val === "Subclass of int" ? 58 : 47)} y={y + 18} textAnchor="middle" fontSize={fs} fill={valFill} fontWeight="bold">{val}</text></>
-                        : <text x={valX || 388} y={y + 18} textAnchor={valX ? "start" : "end"} fontSize={fs} fill={valFill} fontWeight={i === 0 ? "bold" : "normal"} fontFamily={i === 0 || i === 3 ? "'Courier New', monospace" : "system-ui, sans-serif"}>{val}</text>
+                        ? <><rect x={valX || 250} y={y + 4} width={val === "Subclass of int" ? 140 : 110} height="24" rx="12" fill={badgeFill} />
+                            <text x={(valX || 250) + (val === "Subclass of int" ? 70 : 55)} y={y + 20} textAnchor="middle" fontSize={fs} fill={valFill} fontWeight="bold">{val}</text></>
+                        : <text x={valX || 386} y={y + 21} textAnchor={valX ? "start" : "end"} fontSize={fs} fill={valFill} fontWeight={i === 0 ? "bold" : "normal"} fontFamily={i === 0 || i === 3 ? "'Courier New', monospace" : "system-ui, sans-serif"}>{val}</text>
                     }
                 </g>
             ))}
 
             {/* ── 04 OPERATIONS 2×3 grid ── */}
-            <text x="14" y="785" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">04 · LOGICAL & COMPARISON OPERATIONS</text>
-            <line x1="14" y1="788" x2="406" y2="788" stroke="#e2e8f0" strokeWidth="1" />
+            <text x="14" y="960" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">04 · LOGICAL & COMPARISON OPERATIONS</text>
+            <line x1="14" y1="965" x2="406" y2="965" stroke="#e2e8f0" strokeWidth="1" />
             {[
-                { col: 0, row: 0, sym: "==", lbl: "Equality", eq: "5==5 ->", res: "True", fill: "url(#boxGrad)", sc: "#10b981", lc: "#6ee7b7", fs: 28 },
-                { col: 1, row: 0, sym: "!=", lbl: "Not Equal", eq: "3!=3 ->", res: "False", fill: "url(#boxGrad)", sc: "#ef4444", lc: "#fca5a5", fs: 28 },
-                { col: 2, row: 0, sym: ">", lbl: "Greater", eq: "10>5 ->", res: "True", fill: "url(#boxGrad)", sc: "#10b981", lc: "#6ee7b7", fs: 26 },
-                { col: 0, row: 1, sym: "and", lbl: "AND", eq: "T and F ->", res: "False", fill: "url(#boxGrad)", sc: "#c084fc", lc: "#d8b4fe", fs: 22 },
-                { col: 1, row: 1, sym: "or", lbl: "OR", eq: "T or F ->", res: "True", fill: "url(#boxGrad)", sc: "#fcd34d", lc: "#fde68a", fs: 22 },
-                { col: 2, row: 1, sym: "not", lbl: "NOT", eq: "not T ->", res: "False", fill: "url(#boxGrad)", sc: "#f97316", lc: "#fdba74", fs: 22 },
+                { col: 0, row: 0, sym: "==", lbl: "Equality", eq: "5==5 ->", res: "True", fill: "url(#boxGrad)", sc: "#10b981", lc: "#6ee7b7", fs: 32 },
+                { col: 1, row: 0, sym: "!=", lbl: "Not Equal", eq: "3!=3 ->", res: "False", fill: "url(#boxGrad)", sc: "#ef4444", lc: "#fca5a5", fs: 32 },
+                { col: 2, row: 0, sym: ">", lbl: "Greater", eq: "10>5 ->", res: "True", fill: "url(#boxGrad)", sc: "#10b981", lc: "#6ee7b7", fs: 30 },
+                { col: 0, row: 1, sym: "and", lbl: "AND", eq: "T and F ->", res: "False", fill: "url(#boxGrad)", sc: "#c084fc", lc: "#d8b4fe", fs: 24 },
+                { col: 1, row: 1, sym: "or", lbl: "OR", eq: "T or F ->", res: "True", fill: "url(#boxGrad)", sc: "#fcd34d", lc: "#fde68a", fs: 24 },
+                { col: 2, row: 1, sym: "not", lbl: "NOT", eq: "not T ->", res: "False", fill: "url(#boxGrad)", sc: "#f97316", lc: "#fdba74", fs: 24 },
             ].map(({ col, row, sym, lbl, eq, res, fill, sc, lc, fs }, i) => {
-                const bw = 122, gap = 14, bx = 14 + col * (bw + gap), by = 798 + row * 105;
+                const bw = 122, gap = 14, bx = 14 + col * (bw + gap), by = 975 + row * 110;
                 const cx = bx + bw / 2;
                 return (
                     <g key={i}>
-                        <rect x={bx} y={by} width={bw} height="95" rx="8" fill={fill} stroke={sc} strokeWidth="2" filter="url(#glowSm)" />
-                        <text x={cx} y={by + 28} textAnchor="middle" fontSize={fs} fill={sc} fontWeight="bold" fontFamily="'Courier New', monospace">{sym}</text>
-                        <text x={cx} y={by + 48} textAnchor="middle" fontSize="12" fill={lc}>{lbl}</text>
-                        <text x={cx} y={by + 68} textAnchor="middle" fontSize={13} fill="#e2e8f0" fontFamily="'Courier New', monospace">{eq}</text>
-                        <text x={cx} y={by + 86} textAnchor="middle" fontSize={14} fill={res === "True" ? "#10b981" : "#ef4444"} fontWeight="bold">{res}</text>
+                        <rect x={bx} y={by} width={bw} height="100" rx="8" fill={fill} stroke={sc} strokeWidth="2" filter="url(#glowSm)" />
+                        <text x={cx} y={by + 32} textAnchor="middle" fontSize={fs} fill={sc} fontWeight="bold" fontFamily="'Courier New', monospace">{sym}</text>
+                        <text x={cx} y={by + 52} textAnchor="middle" fontSize="13" fill={lc}>{lbl}</text>
+                        <text x={cx} y={by + 72} textAnchor="middle" fontSize="14" fill="#e2e8f0" fontFamily="'Courier New', monospace">{eq}</text>
+                        <text x={cx} y={by + 92} textAnchor="middle" fontSize="16" fill={res === "True" ? "#10b981" : "#ef4444"} fontWeight="bold">{res}</text>
                     </g>
                 );
             })}
 
             {/* ── FOOTER ── */}
-            <line x1="14" y1="1008" x2="406" y2="1008" stroke="#e2e8f0" strokeWidth="1" />
-            <text x="210" y="1020" textAnchor="middle" fontSize="9" fill="#94a3b8">Python Visual Animation Series · Module 3</text>
-            <text x="210" y="1034" textAnchor="middle" fontSize="9" fill="#94a3b8">int · float · str · bool · list · tuple · dict · set</text>
+            <line x1="14" y1="1230" x2="406" y2="1230" stroke="#e2e8f0" strokeWidth="1" />
+            <text x="210" y="1245" textAnchor="middle" fontSize="11" fill="#94a3b8">Python Visual Animation Series · Module 3</text>
+            <text x="210" y="1260" textAnchor="middle" fontSize="11" fill="#94a3b8">int · float · str · bool · list · tuple · dict · set</text>
         </g>
     );
 }

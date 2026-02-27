@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 /**
  * TypeTransformationAnimation 
  * – Desktop (≥ 600 px) : viewBox="0 0 960 720"
- * – Mobile  (<  600 px) : viewBox="0 0 420 1030"
+ * – Mobile  (<  600 px) : viewBox="0 0 420 1450"
  *
  * Drop this component anywhere in your React tree; it is fully self-contained.
  */
@@ -20,7 +20,7 @@ export default function TypeTransformationAnimation() {
         return () => mq.removeEventListener("change", handler);
     }, []);
 
-    const vb = isMobile ? "0 0 420 1350" : "0 0 960 900";
+    const vb = isMobile ? "0 0 420 1450" : "0 0 960 900";
 
     return (
         <svg
@@ -286,63 +286,63 @@ function DesktopLayout() {
 }
 
 /* ================================================================
-   MOBILE  420 × 1030  — stacked single-column
+   MOBILE  420 × 1450  — stacked single-column
    ================================================================ */
 function MobileLayout() {
     return (
         <g>
             {/* Background */}
-            <rect width="420" height="1350" fill="#ffffff" />
+            <rect width="420" height="1450" fill="#ffffff" />
 
             {/* Grid */}
             <g stroke="#f1f5f9" strokeWidth="1.5">
-                {[80, 160, 240, 320, 400, 480, 560, 640, 720, 800, 880, 960, 1040, 1120, 1200, 1280].map(y => (
+                {[80, 160, 240, 320, 400, 480, 560, 640, 720, 800, 880, 960, 1040, 1120, 1200, 1280, 1360].map(y => (
                     <line key={y} x1="0" y1={y} x2="420" y2={y} />
                 ))}
                 {[105, 210, 315].map(x => (
-                    <line key={x} x1={x} y1="0" x2={x} y2="1350" />
+                    <line key={x} x1={x} y1="0" x2={x} y2="1450" />
                 ))}
             </g>
 
             {/* ── HEADER ── */}
-            <rect x="12" y="14" width="148" height="22" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
-            <text x="86" y="29" textAnchor="middle" fontSize="10" fill="#64748b" fontWeight="bold">MODULE 3 · DATA TYPES</text>
-            <text x="210" y="60" textAnchor="middle" fontSize="22" fontWeight="800" fill="#0f172a" letterSpacing="2">TYPE CONVERSION</text>
-            <text x="210" y="76" textAnchor="middle" fontSize="11" fill="#64748b" letterSpacing="6" fontWeight="bold">PYTHON · casting</text>
-            <line x1="40" y1="84" x2="380" y2="84" stroke="url(#numLineGrad)" strokeWidth="1" />
-            <text x="360" y="100" fontSize="8" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.6" className="pulse">int("5")</text>
-            <text x="360" y="110" fontSize="8" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.5" className="pulse2">float(3)</text>
-            <text x="360" y="120" fontSize="8" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.4" className="pulse3">str(9.1)</text>
+            <rect x="12" y="14" width="180" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1" />
+            <text x="102" y="31" textAnchor="middle" fontSize="12" fill="#64748b" fontWeight="bold">MODULE 3 · DATA TYPES</text>
+            <text x="210" y="70" textAnchor="middle" fontSize="26" fontWeight="800" fill="#0f172a" letterSpacing="2">TYPE CONVERSION</text>
+            <text x="210" y="90" textAnchor="middle" fontSize="14" fill="#64748b" letterSpacing="6" fontWeight="bold">PYTHON · casting</text>
+            <line x1="40" y1="104" x2="380" y2="104" stroke="url(#numLineGrad)" strokeWidth="1" />
+            <text x="360" y="120" fontSize="10" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.6" className="pulse">int("5")</text>
+            <text x="360" y="132" fontSize="10" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.5" className="pulse2">float(3)</text>
+            <text x="360" y="144" fontSize="10" fill="#cbd5e1" fontFamily="'Courier New', monospace" opacity="0.4" className="pulse3">str(9.1)</text>
 
             {/* ── 01 DEFINITION ── */}
-            <text x="14" y="138" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">01 · DEFINITION</text>
-            <line x1="14" y1="141" x2="406" y2="141" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="147" width="392" height="82" rx="6" fill="#0f172a" stroke="#0ea5e9" strokeWidth="1.5" />
-            <rect x="14" y="147" width="5" height="82" rx="2" fill="#0ea5e9" />
-            <text x="26" y="167" fontSize="11" fill="#38bdf8" fontFamily="'Courier New', monospace">def:</text>
-            <text x="52" y="167" fontSize="12" fill="#e2e8f0">Type conversion (type casting) is changing </text>
-            <text x="52" y="184" fontSize="12" fill="#e2e8f0">a variable from one data type to another.</text>
-            <text x="26" y="206" fontSize="11" fill="#94a3b8">Often required when mixing types or doing </text>
-            <text x="26" y="222" fontSize="11" fill="#94a3b8">operations requiring a specific</text>
-            <text x="175" y="222" fontSize="11" fill="#fbbf24" fontWeight="bold">target type</text>
+            <text x="14" y="168" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">01 · DEFINITION</text>
+            <line x1="14" y1="173" x2="406" y2="173" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="183" width="392" height="100" rx="6" fill="#0f172a" stroke="#0ea5e9" strokeWidth="1.5" />
+            <rect x="14" y="183" width="5" height="100" rx="2" fill="#0ea5e9" />
+            <text x="26" y="208" fontSize="13" fill="#38bdf8" fontFamily="'Courier New', monospace">def:</text>
+            <text x="60" y="208" fontSize="14" fill="#e2e8f0">Type conversion (type casting) is changing </text>
+            <text x="60" y="228" fontSize="14" fill="#e2e8f0">a variable from one data type to another.</text>
+            <text x="26" y="250" fontSize="13" fill="#94a3b8">Often required when mixing types or doing </text>
+            <text x="26" y="270" fontSize="13" fill="#94a3b8">operations requiring a specific</text>
+            <text x="235" y="270" fontSize="13" fill="#fbbf24" fontWeight="bold">target type</text>
 
             {/* ── 02 THE PROCESS (Visual casting mechanism) ── */}
-            <text x="14" y="252" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">02 · THE PROCESS</text>
-            <line x1="14" y1="255" x2="406" y2="255" stroke="#e2e8f0" strokeWidth="1" />
+            <text x="14" y="315" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">02 · THE PROCESS</text>
+            <line x1="14" y1="320" x2="406" y2="320" stroke="#e2e8f0" strokeWidth="1" />
 
-            <g transform="translate(18, 275)">
+            <g transform="translate(18, 340)">
                 {/* Input Object */}
                 <rect x="0" y="14" width="90" height="50" rx="8" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-                <text x="45" y="32" textAnchor="middle" fontSize="10" fill="#94a3b8">str</text>
-                <text x="45" y="52" textAnchor="middle" fontSize="18" fill="#a3e635" fontWeight="bold" fontFamily="'Courier New', monospace">"42"</text>
+                <text x="45" y="32" textAnchor="middle" fontSize="12" fill="#94a3b8">str</text>
+                <text x="45" y="52" textAnchor="middle" fontSize="20" fill="#a3e635" fontWeight="bold" fontFamily="'Courier New', monospace">"42"</text>
 
                 {/* Arrow and Function Box */}
                 <line x1="90" y1="39" x2="135" y2="39" stroke="url(#arrowGrad)" strokeWidth="4" className="flowLine" />
                 <polygon points="130,34 140,39 130,44" fill="#0ea5e9" />
 
                 <rect x="135" y="0" width="112" height="78" rx="39" fill="#020617" stroke="#0ea5e9" strokeWidth="2" filter="url(#glowSm)" />
-                <text x="191" y="44" textAnchor="middle" fontSize="18" fill="#38bdf8" fontFamily="'Courier New', monospace" fontWeight="bold">int()</text>
-                <text x="191" y="60" textAnchor="middle" fontSize="9" fill="#64748b">Casting Func</text>
+                <text x="191" y="44" textAnchor="middle" fontSize="20" fill="#38bdf8" fontFamily="'Courier New', monospace" fontWeight="bold">int()</text>
+                <text x="191" y="60" textAnchor="middle" fontSize="10" fill="#64748b">Casting Func</text>
 
                 <line x1="247" y1="39" x2="292" y2="39" stroke="url(#arrowGrad)" strokeWidth="4" className="flowLine" />
                 <polygon points="287,34 297,39 287,44" fill="#0ea5e9" />
@@ -352,116 +352,116 @@ function MobileLayout() {
 
                 {/* State 1: "?" */}
                 <g className="cast-anim-1">
-                    <text x="337" y="32" textAnchor="middle" fontSize="9" fill="#94a3b8">Processing...</text>
-                    <text x="337" y="52" textAnchor="middle" fontSize="18" fill="#64748b" fontWeight="bold">?</text>
+                    <text x="337" y="32" textAnchor="middle" fontSize="10" fill="#94a3b8">Processing...</text>
+                    <text x="337" y="52" textAnchor="middle" fontSize="20" fill="#64748b" fontWeight="bold">?</text>
                 </g>
 
                 {/* State 2: Transformed */}
                 <g className="cast-anim-2">
-                    <text x="337" y="32" textAnchor="middle" fontSize="10" fill="#34d399">int</text>
-                    <text x="337" y="52" textAnchor="middle" fontSize="20" fill="#34d399" fontWeight="bold" fontFamily="'Courier New', monospace">42</text>
+                    <text x="337" y="32" textAnchor="middle" fontSize="12" fill="#34d399">int</text>
+                    <text x="337" y="52" textAnchor="middle" fontSize="22" fill="#34d399" fontWeight="bold" fontFamily="'Courier New', monospace">42</text>
                 </g>
             </g>
 
             {/* ── 02B HOW MEMORY HANDLES THIS ── */}
-            <text x="14" y="392" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">02B · HOW MEMORY HANDLES THIS</text>
-            <line x1="14" y1="395" x2="406" y2="395" stroke="#e2e8f0" strokeWidth="1" />
+            <text x="14" y="455" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">02B · HOW MEMORY HANDLES THIS</text>
+            <line x1="14" y1="460" x2="406" y2="460" stroke="#e2e8f0" strokeWidth="1" />
 
-            <g transform="translate(18, 415)">
-                <text x="0" y="0" fontSize="11" fill="#64748b">Casting does not change the original value.</text>
-                <text x="0" y="16" fontSize="11" fill="#64748b">Instead, <tspan fill="#34d399" fontWeight="bold">an entirely new object</tspan> is created in memory.</text>
+            <g transform="translate(18, 480)">
+                <text x="0" y="0" fontSize="13" fill="#64748b">Casting does not change the original value.</text>
+                <text x="0" y="20" fontSize="13" fill="#64748b">Instead, <tspan fill="#34d399" fontWeight="bold">an entirely new object</tspan> is created in memory.</text>
 
                 {/* Memory Box */}
-                <rect x="0" y="30" width="384" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="8 4" />
-                <text x="192" y="50" textAnchor="middle" fontSize="10" fill="#94a3b8" fontWeight="bold" letterSpacing="1">COMPUTER MEMORY (HEAP)</text>
+                <rect x="0" y="40" width="384" height="200" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="8 4" />
+                <text x="192" y="65" textAnchor="middle" fontSize="12" fill="#94a3b8" fontWeight="bold" letterSpacing="1">COMPUTER MEMORY (HEAP)</text>
 
                 {/* Initial Object */}
-                <rect x="25" y="70" width="120" height="60" rx="8" fill="#1e293b" />
-                <text x="85" y="88" textAnchor="middle" fontSize="9" fill="#94a3b8">ID: 0x1A4F</text>
-                <line x1="25" y1="96" x2="145" y2="96" stroke="#334155" strokeWidth="1" />
-                <text x="85" y="118" textAnchor="middle" fontSize="16" fill="#a3e635" fontWeight="bold" fontFamily="'Courier New', monospace">"42"</text>
+                <rect x="25" y="90" width="120" height="75" rx="8" fill="#1e293b" />
+                <text x="85" y="112" textAnchor="middle" fontSize="11" fill="#94a3b8">ID: 0x1A4F</text>
+                <line x1="25" y1="120" x2="145" y2="120" stroke="#334155" strokeWidth="1" />
+                <text x="85" y="148" textAnchor="middle" fontSize="20" fill="#a3e635" fontWeight="bold" fontFamily="'Courier New', monospace">"42"</text>
 
                 {/* Arrow */}
-                <path d="M 155 100 L 235 100" stroke="url(#arrowGrad)" strokeWidth="3" markerEnd="url(#arrowhead)" />
-                <text x="195" y="90" textAnchor="middle" fontSize="10" fill="#64748b">int()</text>
+                <path d="M 155 125 L 235 125" stroke="url(#arrowGrad)" strokeWidth="3" markerEnd="url(#arrowhead)" />
+                <text x="195" y="115" textAnchor="middle" fontSize="12" fill="#64748b">int()</text>
 
                 {/* Second (New) Object */}
-                <rect x="245" y="70" width="120" height="60" rx="8" fill="#064e3b" className="cast-bg-1" />
-                <text x="305" y="88" textAnchor="middle" fontSize="9" fill="#94a3b8">ID: 0x9B2C</text>
-                <line x1="245" y1="96" x2="365" y2="96" stroke="#334155" strokeWidth="1" />
-                <text x="305" y="118" textAnchor="middle" fontSize="16" fill="#34d399" fontWeight="bold" fontFamily="'Courier New', monospace">42</text>
+                <rect x="245" y="90" width="120" height="75" rx="8" fill="#064e3b" className="cast-bg-1" />
+                <text x="305" y="112" textAnchor="middle" fontSize="11" fill="#94a3b8">ID: 0x9B2C</text>
+                <line x1="245" y1="120" x2="365" y2="120" stroke="#334155" strokeWidth="1" />
+                <text x="305" y="148" textAnchor="middle" fontSize="20" fill="#34d399" fontWeight="bold" fontFamily="'Courier New', monospace">42</text>
 
-                <text x="85" y="145" textAnchor="middle" fontSize="10" fill="#94a3b8">Still Exists!</text>
-                <text x="305" y="145" textAnchor="middle" fontSize="10" fill="#34d399">New Object!</text>
+                <text x="85" y="185" textAnchor="middle" fontSize="13" fill="#94a3b8">Still Exists!</text>
+                <text x="305" y="185" textAnchor="middle" fontSize="13" fill="#34d399">New Object!</text>
             </g>
 
             {/* ── 03 CODE ── */}
-            <text x="14" y="622" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">03 · PYTHON CODE</text>
-            <line x1="14" y1="625" x2="406" y2="625" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="631" width="392" height="175" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
-            <rect x="14" y="631" width="392" height="28" rx="8" fill="#1e293b" />
-            <rect x="14" y="647" width="392" height="12" fill="#1e293b" />
-            <circle cx="32" cy="645" r="5" fill="#ef4444" />
-            <circle cx="48" cy="645" r="5" fill="#f59e0b" />
-            <circle cx="64" cy="645" r="5" fill="#10b981" />
-            <text x="210" y="648" textAnchor="middle" fontSize="10" fill="#94a3b8" fontFamily="system-ui" fontWeight="500">python_casting.py</text>
-            <text x="30" y="676" fontSize="12" fill="#64748b" fontFamily="'Courier New', monospace"># Explicit type conversion</text>
-            <text x="30" y="693" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">x</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#a3e635">"10"</tspan><tspan fill="#64748b">       # str</tspan></text>
-            <text x="30" y="710" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">y</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#c084fc">int</tspan><tspan fill="#e2e8f0">(x)    </tspan><tspan fill="#64748b"># Cast var x to int</tspan></text>
-            <text x="30" y="727" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">z</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#c084fc">float</tspan><tspan fill="#e2e8f0">("3") </tspan><tspan fill="#64748b"># Cast string to float</tspan></text>
-            <text x="30" y="746" fontSize="12" fontFamily="'Courier New', monospace"><tspan fill="#c084fc">print</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#c084fc">type</tspan><tspan fill="#e2e8f0">(y))</tspan><tspan fill="#64748b"> # &lt;class 'int'&gt;</tspan></text>
+            <text x="14" y="730" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">03 · PYTHON CODE</text>
+            <line x1="14" y1="735" x2="406" y2="735" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="745" width="392" height="195" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
+            <rect x="14" y="745" width="392" height="32" rx="8" fill="#1e293b" />
+            <rect x="14" y="763" width="392" height="14" fill="#1e293b" />
+            <circle cx="32" cy="761" r="6" fill="#ef4444" />
+            <circle cx="50" cy="761" r="6" fill="#f59e0b" />
+            <circle cx="68" cy="761" r="6" fill="#10b981" />
+            <text x="210" y="765" textAnchor="middle" fontSize="12" fill="#94a3b8" fontFamily="system-ui" fontWeight="500">python_casting.py</text>
+            <text x="30" y="800" fontSize="14" fill="#64748b" fontFamily="'Courier New', monospace"># Explicit type conversion</text>
+            <text x="30" y="820" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">x</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#a3e635">"10"</tspan><tspan fill="#64748b">       # str</tspan></text>
+            <text x="30" y="840" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">y</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#c084fc">int</tspan><tspan fill="#e2e8f0">(x)    </tspan><tspan fill="#64748b"># Cast var x to int</tspan></text>
+            <text x="30" y="860" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#38bdf8">z</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#c084fc">float</tspan><tspan fill="#e2e8f0">("3") </tspan><tspan fill="#64748b"># Cast string to float</tspan></text>
+            <text x="30" y="885" fontSize="15" fontFamily="'Courier New', monospace"><tspan fill="#c084fc">print</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#c084fc">type</tspan><tspan fill="#e2e8f0">(y))</tspan><tspan fill="#64748b"> # &lt;class 'int'&gt;</tspan></text>
 
-            <rect x="14" y="775" width="392" height="30" rx="4" fill="#020617" stroke="#334155" strokeWidth="1" />
-            <text x="28" y="795" fontSize="11" fill="#64748b" fontFamily="'Courier New', monospace">$</text>
-            <text x="40" y="795" fontSize="11" fill="#34d399" fontFamily="'Courier New', monospace">&lt;class 'int'&gt;</text>
-            <rect x="135" y="785" width="7" height="12" fill="#34d399" className="blink" />
+            <rect x="14" y="930" width="392" height="36" rx="4" fill="#020617" stroke="#334155" strokeWidth="1" />
+            <text x="28" y="953" fontSize="14" fill="#64748b" fontFamily="'Courier New', monospace">$</text>
+            <text x="44" y="953" fontSize="14" fill="#34d399" fontFamily="'Courier New', monospace">&lt;class 'int'&gt;</text>
+            <rect x="175" y="940" width="8" height="16" fill="#34d399" className="blink" />
 
             {/* ── PROPERTIES ── */}
-            <text x="14" y="825" fontSize="10" fill="#38bdf8" fontWeight="bold" letterSpacing="1">CASTING FUNCTIONS</text>
-            <line x1="14" y1="828" x2="406" y2="828" stroke="#e2e8f0" strokeWidth="1" />
-            <rect x="14" y="834" width="392" height="150" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
+            <text x="14" y="1005" fontSize="12" fill="#38bdf8" fontWeight="bold" letterSpacing="1">CASTING FUNCTIONS</text>
+            <line x1="14" y1="1010" x2="406" y2="1010" stroke="#e2e8f0" strokeWidth="1" />
+            <rect x="14" y="1020" width="392" height="150" rx="8" fill="#0f172a" stroke="#334155" strokeWidth="1.5" />
             {[
-                { y: 841, bg: "#1e293b", func: "int()", desc: "Converts to integer (drops decimals)" },
-                { y: 870, bg: "#0f172a", func: "float()", desc: "Converts to floating-point number" },
-                { y: 899, bg: "#1e293b", func: "str()", desc: "Converts value to a string format" },
-                { y: 928, bg: "#0f172a", func: "bool()", desc: "Evaluates truthiness (0, \"\", [] are False)" },
+                { y: 1027, bg: "#1e293b", func: "int()", desc: "Converts to integer (drops decimals)" },
+                { y: 1056, bg: "#0f172a", func: "float()", desc: "Converts to floating-point number" },
+                { y: 1085, bg: "#1e293b", func: "str()", desc: "Converts value to a string format" },
+                { y: 1114, bg: "#0f172a", func: "bool()", desc: "Evaluates truthiness (0, \"\", [] are False)" },
             ].map(({ y, bg, func, desc }, i) => (
                 <g key={i}>
                     <rect x="20" y={y} width="380" height="28" rx="4" fill={bg} />
-                    <text x="32" y={y + 18} fontSize="14" fill="#34d399" fontWeight="bold" fontFamily="'Courier New', monospace">{func}</text>
-                    <text x="95" y={y + 17} fontSize="11" fill="#94a3b8">{desc}</text>
+                    <text x="32" y={y + 19} fontSize="15" fill="#34d399" fontWeight="bold" fontFamily="'Courier New', monospace">{func}</text>
+                    <text x="105" y={y + 18} fontSize="12" fill="#94a3b8">{desc}</text>
                 </g>
             ))}
-            <rect x="20" y="957" width="380" height="20" rx="4" fill="#ca8a04" opacity="0.1" />
-            <text x="28" y="970" fontSize="9" fill="#fbbf24">Note: Implicit casting happens automatically (e.g. 1 + 2.0 = 3.0)</text>
+            <rect x="20" y="1185" width="380" height="25" rx="4" fill="#ca8a04" opacity="0.1" />
+            <text x="28" y="1202" fontSize="11" fill="#fbbf24">Note: Implicit casting happens automatically (e.g. 1 + 2.0 = 3.0)</text>
 
             {/* ── 04 OPERATIONS 2×3 grid ── */}
-            <text x="14" y="1005" fontSize="10" fill="#64748b" fontWeight="bold" letterSpacing="2">04 · TRANSFORMATION EXAMPLES</text>
-            <line x1="14" y1="1008" x2="406" y2="1008" stroke="#e2e8f0" strokeWidth="1" />
+            <text x="14" y="1235" fontSize="12" fill="#64748b" fontWeight="bold" letterSpacing="2">04 · TRANSFORMATION EXAMPLES</text>
+            <line x1="14" y1="1240" x2="406" y2="1240" stroke="#e2e8f0" strokeWidth="1" />
             {[
-                { col: 0, row: 0, from: "str", val1: '"3"', func: "int()", to: "int", val2: "3", fill: "url(#boxGrad)", sc: "#10b981", lc: "#6ee7b7", fs: 24 },
-                { col: 1, row: 0, from: "float", val1: "3.9", func: "int()", to: "int", val2: "3", fill: "url(#boxGrad)", sc: "#10b981", lc: "#6ee7b7", fs: 24 },
-                { col: 2, row: 0, from: "int", val1: "5", func: "float()", to: "float", val2: "5.0", fill: "url(#boxGrad)", sc: "#60a5fa", lc: "#93c5fd", fs: 24 },
-                { col: 0, row: 1, from: "str", val1: '"2.5"', func: "float()", to: "float", val2: "2.5", fill: "url(#boxGrad)", sc: "#60a5fa", lc: "#93c5fd", fs: 20 },
-                { col: 1, row: 1, from: "int", val1: "42", func: "str()", to: "str", val2: '"42"', fill: "url(#boxGrad)", sc: "#a3e635", lc: "#bef264", fs: 18 },
-                { col: 2, row: 1, from: "str", val1: '""', func: "bool()", to: "bool", val2: "False", fill: "url(#boxGrad)", sc: "#f97316", lc: "#fdba74", fs: 20 },
+                { col: 0, row: 0, from: "str", val1: '"3"', func: "int()", to: "int", val2: "3", fill: "url(#boxGrad)", sc: "#10b981", lc: "#6ee7b7", fs: 28 },
+                { col: 1, row: 0, from: "float", val1: "3.9", func: "int()", to: "int", val2: "3", fill: "url(#boxGrad)", sc: "#10b981", lc: "#6ee7b7", fs: 28 },
+                { col: 2, row: 0, from: "int", val1: "5", func: "float()", to: "float", val2: "5.0", fill: "url(#boxGrad)", sc: "#60a5fa", lc: "#93c5fd", fs: 28 },
+                { col: 0, row: 1, from: "str", val1: '"2.5"', func: "float()", to: "float", val2: "2.5", fill: "url(#boxGrad)", sc: "#60a5fa", lc: "#93c5fd", fs: 24 },
+                { col: 1, row: 1, from: "int", val1: "42", func: "str()", to: "str", val2: '"42"', fill: "url(#boxGrad)", sc: "#a3e635", lc: "#bef264", fs: 22 },
+                { col: 2, row: 1, from: "str", val1: '""', func: "bool()", to: "bool", val2: "False", fill: "url(#boxGrad)", sc: "#f97316", lc: "#fdba74", fs: 24 },
             ].map(({ col, row, val1, func, to, val2, fill, sc, lc, fs }, i) => {
-                const bw = 122, gap = 14, bx = 14 + col * (bw + gap), by = 1018 + row * 105;
+                const bw = 122, gap = 14, bx = 14 + col * (bw + gap), by = 1250 + row * 105;
                 const cx = bx + bw / 2;
                 return (
                     <g key={i}>
                         <rect x={bx} y={by} width={bw} height="95" rx="8" fill={fill} stroke={sc} strokeWidth="2" filter="url(#glowSm)" />
-                        <text x={cx} y={by + 28} textAnchor="middle" fontSize={14} fill="#e2e8f0" fontFamily="'Courier New', monospace">{func}</text>
+                        <text x={cx} y={by + 28} textAnchor="middle" fontSize={16} fill="#e2e8f0" fontFamily="'Courier New', monospace">{func}</text>
                         <text x={cx} y={by + 58} textAnchor="middle" fontSize={fs} fill={sc} fontWeight="bold" fontFamily="'Courier New', monospace">{val1} <tspan fill="#64748b">→</tspan> {val2}</text>
-                        <text x={cx} y={by + 82} textAnchor="middle" fontSize={11} fill={lc}>To {to}</text>
+                        <text x={cx} y={by + 82} textAnchor="middle" fontSize={13} fill={lc}>To {to}</text>
                     </g>
                 );
             })}
 
             {/* ── FOOTER ── */}
-            <line x1="14" y1="1258" x2="406" y2="1258" stroke="#e2e8f0" strokeWidth="1" />
-            <text x="210" y="1270" textAnchor="middle" fontSize="9" fill="#94a3b8">Python Visual Animation Series · Module 3</text>
-            <text x="210" y="1284" textAnchor="middle" fontSize="9" fill="#94a3b8">int · float · str · bool · list · tuple · dict · set</text>
+            <line x1="14" y1="1485" x2="406" y2="1485" stroke="#e2e8f0" strokeWidth="1" />
+            <text x="210" y="1500" textAnchor="middle" fontSize="11" fill="#94a3b8">Python Visual Animation Series · Module 3</text>
+            <text x="210" y="1515" textAnchor="middle" fontSize="11" fill="#94a3b8">int · float · str · bool · list · tuple · dict · set</text>
         </g>
     );
 }
