@@ -12,7 +12,17 @@ export type Module1AnimationType =
     | 'comment-ignore'
     | 'practice-mode';
 
-export type PythonAnimationType = Module1AnimationType | (string & {});
+export type Module2AnimationType =
+    | 'memory-grid'
+    | 'variable-box'
+    | 'variable-assignment'
+    | 'reassignment'
+    | 'naming-rules';
+
+export type Module3AnimationType =
+    | 'int-data-type';
+
+export type PythonAnimationType = Module1AnimationType | Module2AnimationType | Module3AnimationType | (string & {});
 
 export interface AnimationRendererProps {
     animationType?: PythonAnimationType;

@@ -10,6 +10,16 @@ import CodeBreakdownAnimation from './module1/CodeBreakdownAnimation';
 import IndentationVisualizerAnimation from './module1/IndentationVisualizerAnimation';
 import CommentIgnoreAnimation from './module1/CommentIgnoreAnimation';
 import { PracticeModeAnimation } from './module1/PracticeModeAnimation';
+import MemoryGridAnimation from './module2/MemoryGridAnimation';
+import VariableBoxAnimation from './module2/VariableBoxAnimation';
+import VariableAssignmentAnimation from './module2/VariableAssignmentAnimation';
+import ReassignmentAnimation from './module2/ReassignmentAnimation';
+import NamingRulesAnimation from './module2/NamingRulesAnimation';
+import IntDataTypeAnimation from './module3/IntDataTypeAnimation';
+import FloatDataTypeAnimation from './module3/FloatDataTypeAnimation';
+import StringDataTypeAnimation from './module3/StringDataTypeAnimation';
+import BoolDataTypeAnimation from './module3/BoolDataTypeAnimation';
+import TypeTransformationAnimation from './module3/TypeTransformationAnimation';
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
@@ -21,8 +31,19 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'code-breakdown': CodeBreakdownAnimation,
     'indentation-visualizer': IndentationVisualizerAnimation,
     'comment-ignore': CommentIgnoreAnimation,
-    'practice-mode': PracticeModeAnimation
+    'practice-mode': PracticeModeAnimation,
+    'memory-grid': MemoryGridAnimation,
+    'variable-box': VariableBoxAnimation,
+    'variable-assignment': VariableAssignmentAnimation,
+    'reassignment': ReassignmentAnimation,
+    'naming-rules': NamingRulesAnimation,
+    'int-data-type': IntDataTypeAnimation,
+    'float-data-type': FloatDataTypeAnimation,
+    'string-data-type': StringDataTypeAnimation,
+    'bool-data-type': BoolDataTypeAnimation,
+    'type-transformation': TypeTransformationAnimation
 };
+
 
 const FallbackAnimation = ({ animationType }: { animationType?: string }) => (
     <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
