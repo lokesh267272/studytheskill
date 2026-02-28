@@ -60,3 +60,18 @@
 .scrollbar-sketchy::-webkit-scrollbar-thumb:hover {
   background: #333;
 }
+
+/* Mobile sidebar: use dynamic viewport height so the panel fits the visible screen
+   and all topics are scrollable (100vh on mobile includes browser chrome and cuts off the bottom). */
+@media (max-width: 767px) {
+  .sidebar-mobile-viewport {
+    /* Fallback for browsers that don't support dvh */
+    height: calc(100vh - var(--header-height, 110px));
+    -webkit-overflow-scrolling: touch;
+  }
+  @supports (height: 100dvh) {
+    .sidebar-mobile-viewport {
+      height: calc(100dvh - var(--header-height, 110px));
+    }
+  }
+}

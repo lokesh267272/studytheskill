@@ -33,7 +33,9 @@ export type Module4AnimationType =
     | 'assignment-operators'
     | 'comparison-operators'
     | 'logical-operators'
-    | 'bitwise-operators';
+    | 'bitwise-operators'
+    | 'bitwise-lab-interactive'
+    | 'logical-lab-interactive';
 
 export type PythonAnimationType =
     | Module1AnimationType

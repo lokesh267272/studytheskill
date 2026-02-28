@@ -27,8 +27,8 @@ import AssignmentOperatorsAnimation from './module4/AssignmentOperatorsAnimation
 import ComparisonOperatorsAnimation from './module4/ComparisonOperatorsAnimation';
 import LogicalOperatorsAnimation from './module4/LogicalOperatorsAnimation';
 import BitwiseOperatorsAnimation from './module4/BitwiseOperatorsAnimation';
-
-
+import BitwiseLabInteractive from './module4/BitwiseLabInteractive';
+import LogicalOperatorsLabInteractive from './module4/LogicalOperatorsLabInteractive';
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
@@ -57,7 +57,9 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'assignment-operators': AssignmentOperatorsAnimation,
     'comparison-operators': ComparisonOperatorsAnimation,
     'logical-operators': LogicalOperatorsAnimation,
-    'bitwise-operators': BitwiseOperatorsAnimation
+    'bitwise-operators': BitwiseOperatorsAnimation,
+    'bitwise-lab-interactive': BitwiseLabInteractive,
+    'logical-lab-interactive': LogicalOperatorsLabInteractive
 };
 
 

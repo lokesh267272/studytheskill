@@ -1,21 +1,36 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Navbar } from './Layout/Navbar';
 import { Sidebar } from './Sidebar/Sidebar';
 import { Outlet, useLocation } from 'react-router-dom';
 import { COURSES } from '../courses/registry';
 
+const DEFAULT_HEADER_HEIGHT = 110;
+
 export const MainLayout = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+    const [headerHeight, setHeaderHeight] = useState(DEFAULT_HEADER_HEIGHT);
     const location = useLocation();
+    const headerRef = useRef<HTMLDivElement>(null);
+    const mainRef = useRef<HTMLElement>(null);
 
     // Find the current course from URL
     const currentCourse = COURSES.find(c => location.pathname.startsWith(c.basePath)) || COURSES[0];
 
-    const mainRef = React.useRef<HTMLElement>(null);
+    // Measure header height so mobile sidebar aligns below it (no gap/overlap)
+    useEffect(() => {
+        const el = headerRef.current;
+        if (!el) return;
+        const ro = new ResizeObserver((entries) => {
+            const { height } = entries[0]?.contentRect ?? { height: DEFAULT_HEADER_HEIGHT };
+            setHeaderHeight(height);
+        });
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
 
     // Scroll back to top when navigating to a new topic
-    React.useEffect(() => {
+    useEffect(() => {
         if (mainRef.current) {
             mainRef.current.scrollTo(0, 0);
         }
@@ -23,14 +38,19 @@ export const MainLayout = () => {
 
     return (
         <div className="flex flex-col h-screen bg-[#f8f9fa] text-slate-800 font-sans overflow-hidden">
-            <Navbar
-                sidebarOpen={sidebarOpen}
-                setSidebarOpen={setSidebarOpen}
-                isSidebarCollapsed={isSidebarCollapsed}
-                setIsSidebarCollapsed={setIsSidebarCollapsed}
-            />
+            <div ref={headerRef} className="shrink-0">
+                <Navbar
+                    sidebarOpen={sidebarOpen}
+                    setSidebarOpen={setSidebarOpen}
+                    isSidebarCollapsed={isSidebarCollapsed}
+                    setIsSidebarCollapsed={setIsSidebarCollapsed}
+                />
+            </div>
 
-            <div className="flex flex-1 overflow-hidden relative">
+            <div
+                className="flex flex-1 overflow-hidden relative"
+                style={{ ['--header-height' as string]: `${headerHeight}px` }}
+            >
                 <Sidebar
                     isOpen={sidebarOpen}
                     onToggle={() => setSidebarOpen(!sidebarOpen)}

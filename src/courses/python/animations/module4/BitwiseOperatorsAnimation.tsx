@@ -63,15 +63,17 @@ export default function BitwiseOperatorsAnimation() {
 }
 
 /* Helper: render a 4-bit binary row with colored 1s and dim 0s */
-function BinaryBits({ x, y, bits, size = 18 }: { x: number; y: number; bits: string; size?: number }) {
+function BinaryBits({ x, y, bits, size = 18 }: { x: number | string; y: number | string; bits: string; size?: number }) {
+    const nx = Number(x);
+    const ny = Number(y);
     const gap = size + 4;
     return (
         <g>
             {bits.split("").map((b, i) => (
                 <g key={i}>
-                    <rect x={x + i * gap} y={y} width={size} height={size} rx="3"
+                    <rect x={nx + i * gap} y={ny} width={size} height={size} rx="3"
                         fill={b === "1" ? "#0ea5e9" : "#1e293b"} stroke={b === "1" ? "#38bdf8" : "#334155"} strokeWidth="1" />
-                    <text x={x + i * gap + size / 2} y={y + size / 2 + 4} textAnchor="middle"
+                    <text x={nx + i * gap + size / 2} y={ny + size / 2 + 4} textAnchor="middle"
                         fontSize="11" fill={b === "1" ? "#ffffff" : "#475569"} fontWeight="bold" fontFamily="'Courier New', monospace">{b}</text>
                 </g>
             ))}

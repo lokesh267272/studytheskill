@@ -232,28 +232,26 @@ export const PythonTopicPage = () => {
                         title={currentLesson.title}
                         metaLabel="INTERACTIVE CHEAT SHEET"
                     />
-                    <ConceptDefinitionSection>
-                        {currentLesson.explanation}
-                    </ConceptDefinitionSection>
-
-                    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
-                        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-blue-500">
-                            Key Points
-                        </h2>
-                        <ul className="list-disc space-y-2 pl-5 text-slate-700">
-                            {currentLesson.keyPoints.map(point => (
-                                <li key={point}>{point}</li>
-                            ))}
-                        </ul>
-                    </section>
+                    {currentLesson.animationType !== 'bitwise-lab-interactive' && currentLesson.animationType !== 'logical-lab-interactive' && (
+                        <>
+                            <ConceptDefinitionSection>
+                                {currentLesson.explanation}
+                            </ConceptDefinitionSection>
+                            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+                                <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-blue-500">
+                                    Key Points
+                                </h2>
+                                <ul className="list-disc space-y-2 pl-5 text-slate-700">
+                                    {currentLesson.keyPoints.map(point => (
+                                        <li key={point}>{point}</li>
+                                    ))}
+                                </ul>
+                            </section>
+                        </>
+                    )}
 
                     {currentLesson.animationType && (
-                        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
-                            <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500">
-                                Visual Walkthrough
-                            </h2>
-                            <AnimationRenderer animationType={currentLesson.animationType} />
-                        </section>
+                        <AnimationRenderer animationType={currentLesson.animationType} />
                     )}
 
                     {currentLesson.hasEditor && (

@@ -96,6 +96,39 @@ const module4Lessons: PythonLesson[] = [
         ],
         hasEditor: false,
         animationType: 'bitwise-operators'
+    },
+    {
+        id: 'py-m4-l6',
+        title: 'Bitwise Lab — Interactive',
+        slug: 'bitwise-lab-interactive',
+        explanation:
+            'Put your bitwise knowledge into practice with this interactive lab. Toggle individual bits, choose an operator, and watch the CPU process each bit position step by step. The visualizer shows Input A and Input B in binary, highlights the current processing bit, and displays the result alongside live Python code and a truth table. Experiment with AND, OR, XOR, NOT, left shift, and right shift to build deep intuition for how bitwise operations work at the hardware level.',
+        keyPoints: [
+            'Toggle individual bits by clicking to set values for Input A and Input B.',
+            'Select any of the 6 bitwise operators to see results update in real time.',
+            'Step through bit-by-bit processing with play/pause and skip controls.',
+            'View the equivalent Python code and output as you manipulate bits.',
+            'Truth table highlights the current bit combination being processed.',
+            'Shift operators include a slider to control the shift amount (1–7).'
+        ],
+        hasEditor: false,
+        animationType: 'bitwise-lab-interactive'
+    },
+    {
+        id: 'py-m4-l7',
+        title: 'Logical Lab — Interactive',
+        slug: 'logical-lab-interactive',
+        explanation:
+            'Experiment with Python logical operators in this interactive lab. Set Input A and Input B to True or False, choose and, or, or not, and see the result update instantly. The live Python code and truth table show exactly how each operator behaves, helping you build intuition for conditionals and boolean logic.',
+        keyPoints: [
+            'Toggle Input A and Input B between True and False.',
+            'Select and, or, or not to see the result in real time.',
+            'Truth table highlights the current row and shows all combinations.',
+            'Python code preview reflects the current expression and result.',
+            'For not, only Input A is used; Input B is disabled.'
+        ],
+        hasEditor: false,
+        animationType: 'logical-lab-interactive'
     }
 ];
 
