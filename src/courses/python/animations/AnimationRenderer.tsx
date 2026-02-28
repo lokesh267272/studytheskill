@@ -22,7 +22,7 @@ import StringDataTypeAnimation from './module3/StringDataTypeAnimation';
 import BoolDataTypeAnimation from './module3/BoolDataTypeAnimation';
 import TypeTransformationAnimation from './module3/TypeTransformationAnimation';
 
-import InputTerminalAnimation from './module4/InputTerminalAnimation';
+import InputTerminalAnimation from './module4/inputandoutputanimation';
 import IODataFlowAnimation from './module4/IODataFlowAnimation';
 import OutputFormattingAnimation from './module4/OutputFormattingAnimation';
 import FStringTemplateAnimation from './module4/FStringTemplateAnimation';
