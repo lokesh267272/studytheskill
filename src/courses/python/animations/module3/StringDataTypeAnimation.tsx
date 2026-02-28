@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import StringMemoryAllocationAnimation from "./StringMemoryAllocationAnimation";
 
 /**
  * StringDataType
@@ -23,6 +24,7 @@ export default function StringDataTypeAnimation() {
     const vb = isMobile ? "0 0 420 1200" : "0 0 960 720";
 
     return (
+        <div className="w-full">
         <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox={vb}
@@ -67,6 +69,12 @@ export default function StringDataTypeAnimation() {
 
             {isMobile ? <MobileLayout /> : <DesktopLayout />}
         </svg>
+
+        {/* String memory representation stacked after the SVG animation */}
+        <div className="mt-8">
+            <StringMemoryAllocationAnimation />
+        </div>
+        </div>
     );
 }
 

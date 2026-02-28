@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import BoolMemoryAllocationAnimation from "./BoolMemoryAllocationAnimation";
 
 /**
  * BoolDataType
@@ -23,6 +24,7 @@ export default function BoolDataTypeAnimation() {
     const vb = isMobile ? "0 0 420 1200" : "0 0 960 720";
 
     return (
+        <div className="w-full">
         <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox={vb}
@@ -111,6 +113,12 @@ export default function BoolDataTypeAnimation() {
 
             {isMobile ? <MobileLayout /> : <DesktopLayout />}
         </svg>
+
+        {/* Boolean memory representation stacked after the SVG animation */}
+        <div className="mt-8">
+            <BoolMemoryAllocationAnimation />
+        </div>
+        </div>
     );
 }
 

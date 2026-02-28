@@ -14,15 +14,32 @@ export type Module1AnimationType =
 
 export type Module2AnimationType =
     | 'memory-grid'
+    | 'bits-and-bytes'
     | 'variable-box'
     | 'variable-assignment'
     | 'reassignment'
     | 'naming-rules';
 
 export type Module3AnimationType =
-    | 'int-data-type';
+    | 'int-data-type'
+    | 'float-data-type'
+    | 'string-data-type'
+    | 'bool-data-type'
+    | 'type-transformation';
 
-export type PythonAnimationType = Module1AnimationType | Module2AnimationType | Module3AnimationType | (string & {});
+export type Module4AnimationType =
+    | 'io-input-terminal'
+    | 'io-data-flow'
+    | 'io-formatting-showcase'
+    | 'io-fstring-template'
+    | 'io-recap-strip';
+
+export type PythonAnimationType =
+    | Module1AnimationType
+    | Module2AnimationType
+    | Module3AnimationType
+    | Module4AnimationType
+    | (string & {});
 
 export interface AnimationRendererProps {
     animationType?: PythonAnimationType;

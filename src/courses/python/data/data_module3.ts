@@ -70,7 +70,8 @@ const module3Lessons: PythonLesson[] = [
         id: 'py-m3-l5',
         title: 'Type Conversion (Casting)',
         slug: 'type-conversion',
-        explanation: 'Type conversion or "casting" is the process of changing a value from one data type to another. In Python, this can be done implicitly by the interpreter (like adding an `int` and a `float`) or explicitly by the programmer using built-in functions like `int()`, `float()`, `str()`, and `bool()`. This is essential when a specific data type is required for an operation, such as concatenating text with a number.',
+        explanation:
+            'Type conversion or "casting" is the process of changing a value from one data type to another. In Python, this can be done implicitly by the interpreter (like adding an `int` and a `float`) or explicitly by the programmer using built-in functions like `int()`, `float()`, `str()`, and `bool()`. This is essential when a specific data type is required for an operation, such as concatenating text with a number.',
         keyPoints: [
             'Casting changes a variable from one data type to another.',
             'Explicit casting uses functions: `int()`, `float()`, `str()`, `bool()`.',
@@ -80,6 +81,21 @@ const module3Lessons: PythonLesson[] = [
         ],
         hasEditor: false,
         animationType: 'type-transformation'
+    },
+    {
+        id: 'py-m3-l6',
+        title: 'Reading input with input()',
+        slug: 'reading-input-with-input',
+        explanation:
+            'The built-in input() function pauses your program, shows a prompt in the terminal, and waits for the user to type. When they press Enter, input() returns whatever they typed as a string, which you can store in a variable for later use.',
+        keyPoints: [
+            'input() always returns a string (text), not a number.',
+            'The prompt you pass to input() appears in the terminal before the cursor.',
+            'Your program stops and waits at input() until the user presses Enter.',
+            'You normally store the result in a variable, such as name = input("Enter your name: ").'
+        ],
+        hasEditor: false,
+        animationType: 'io-input-terminal'
     }
 ];
 

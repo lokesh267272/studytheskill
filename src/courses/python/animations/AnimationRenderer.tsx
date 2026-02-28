@@ -15,11 +15,18 @@ import VariableBoxAnimation from './module2/VariableBoxAnimation';
 import VariableAssignmentAnimation from './module2/VariableAssignmentAnimation';
 import ReassignmentAnimation from './module2/ReassignmentAnimation';
 import NamingRulesAnimation from './module2/NamingRulesAnimation';
+import BitsAndBytesAnimation from './module2/BitsAndBytesAnimation';
 import IntDataTypeAnimation from './module3/IntDataTypeAnimation';
 import FloatDataTypeAnimation from './module3/FloatDataTypeAnimation';
 import StringDataTypeAnimation from './module3/StringDataTypeAnimation';
 import BoolDataTypeAnimation from './module3/BoolDataTypeAnimation';
 import TypeTransformationAnimation from './module3/TypeTransformationAnimation';
+
+import InputTerminalAnimation from './module4/InputTerminalAnimation';
+import IODataFlowAnimation from './module4/IODataFlowAnimation';
+import OutputFormattingAnimation from './module4/OutputFormattingAnimation';
+import FStringTemplateAnimation from './module4/FStringTemplateAnimation';
+import IORecapStripAnimation from './module4/IORecapStripAnimation';
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
@@ -33,6 +40,7 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'comment-ignore': CommentIgnoreAnimation,
     'practice-mode': PracticeModeAnimation,
     'memory-grid': MemoryGridAnimation,
+    'bits-and-bytes': BitsAndBytesAnimation,
     'variable-box': VariableBoxAnimation,
     'variable-assignment': VariableAssignmentAnimation,
     'reassignment': ReassignmentAnimation,
@@ -41,7 +49,12 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'float-data-type': FloatDataTypeAnimation,
     'string-data-type': StringDataTypeAnimation,
     'bool-data-type': BoolDataTypeAnimation,
-    'type-transformation': TypeTransformationAnimation
+    'type-transformation': TypeTransformationAnimation,
+    'io-input-terminal': InputTerminalAnimation,
+    'io-data-flow': IODataFlowAnimation,
+    'io-formatting-showcase': OutputFormattingAnimation,
+    'io-fstring-template': FStringTemplateAnimation,
+    'io-recap-strip': IORecapStripAnimation
 };
 
 

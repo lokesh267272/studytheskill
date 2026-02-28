@@ -22,6 +22,20 @@ const module2Lessons: PythonLesson[] = [
         animationType: 'memory-grid'
     },
     {
+        id: 'py-m2-bits-bytes',
+        title: 'Bits & Bytes Storage',
+        slug: 'bits-and-bytes-storage',
+        explanation:
+            'A computer’s memory stores all data as numbers using binary (1s and 0s). The smallest piece of data is a "bit" (0 or 1). Eight bits grouped together form a "byte", which can represent any number from 0 to 255. Interact with the bits below to see how binary forms standard decimal numbers in memory.',
+        keyPoints: [
+            'A bit is the smallest unit of data (0 or 1).',
+            'A byte is a group of 8 bits.',
+            'Each bit position represents a power of 2 (1, 2, 4, 8, ... 128).'
+        ],
+        hasEditor: false,
+        animationType: 'bits-and-bytes'
+    },
+    {
         id: 'py-m2-l2',
         title: 'What is a Variable?',
         slug: 'what-is-a-variable',

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import IntMemoryAllocationAnimation from "./IntMemoryAllocationAnimation";
 
 /**
  * IntegerDataType
@@ -23,37 +24,38 @@ export default function IntegerDataType() {
     const vb = isMobile ? "0 0 420 1200" : "0 0 960 720";
 
     return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox={vb}
-            style={{ width: "100%", height: "auto", display: "block" }}
-            font-family="system-ui, sans-serif"
-        >
-            <defs>
-                {/* ── Gradients ── */}
-                <linearGradient id="boxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#0f172a" />
-                    <stop offset="100%" stopColor="#1e293b" />
-                </linearGradient>
-                <linearGradient id="numLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#cbd5e1" stopOpacity="0" />
-                    <stop offset="30%" stopColor="#cbd5e1" stopOpacity="1" />
-                    <stop offset="70%" stopColor="#cbd5e1" stopOpacity="1" />
-                    <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0" />
-                </linearGradient>
+        <div className="w-full">
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox={vb}
+                style={{ width: "100%", height: "auto", display: "block" }}
+                font-family="system-ui, sans-serif"
+            >
+                <defs>
+                    {/* ── Gradients ── */}
+                    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#0f172a" />
+                        <stop offset="100%" stopColor="#1e293b" />
+                    </linearGradient>
+                    <linearGradient id="numLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#cbd5e1" stopOpacity="0" />
+                        <stop offset="30%" stopColor="#cbd5e1" stopOpacity="1" />
+                        <stop offset="70%" stopColor="#cbd5e1" stopOpacity="1" />
+                        <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0" />
+                    </linearGradient>
 
-                {/* ── Filters ── */}
-                <filter id="glow">
-                    <feGaussianBlur stdDeviation="4" result="blur" />
-                    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                </filter>
-                <filter id="glowSm">
-                    <feGaussianBlur stdDeviation="2" result="blur" />
-                    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                </filter>
+                    {/* ── Filters ── */}
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="4" result="blur" />
+                        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                    </filter>
+                    <filter id="glowSm">
+                        <feGaussianBlur stdDeviation="2" result="blur" />
+                        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                    </filter>
 
-                {/* ── Keyframe animations ── */}
-                <style>{`
+                    {/* ── Keyframe animations ── */}
+                    <style>{`
           .pulse  { animation: pulse  2s ease-in-out infinite; }
           .pulse2 { animation: pulse  2s ease-in-out infinite 0.3s; }
           .pulse3 { animation: pulse  2s ease-in-out infinite 0.6s; }
@@ -63,10 +65,12 @@ export default function IntegerDataType() {
           .blink  { animation: blink  1.2s step-end infinite; }
           @keyframes blink  { 0%,100%{opacity:1} 50%{opacity:0} }
         `}</style>
-            </defs>
+                </defs>
 
-            {isMobile ? <MobileLayout /> : <DesktopLayout />}
-        </svg>
+                {isMobile ? <MobileLayout /> : <DesktopLayout />}
+            </svg>
+            <IntMemoryAllocationAnimation />
+        </div>
     );
 }
 

@@ -182,7 +182,8 @@ const module1Lessons: PythonLesson[] = [
                     hint: 'Keep indentation consistent inside if and else blocks.'
                 }
             ]
-        }
+        },
+        animationType: 'practice-mode'
     }
 ];
 
