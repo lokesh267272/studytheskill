@@ -37,11 +37,18 @@ export type Module4AnimationType =
     | 'bitwise-lab-interactive'
     | 'logical-lab-interactive';
 
+export type Module5AnimationType =
+    | 'if-else-statement'
+    | 'elif-statement'
+    | 'nested-if-else'
+    | 'logic-flow-lab-interactive';
+
 export type PythonAnimationType =
     | Module1AnimationType
     | Module2AnimationType
     | Module3AnimationType
     | Module4AnimationType
+    | Module5AnimationType
     | (string & {});
 
 export interface AnimationRendererProps {

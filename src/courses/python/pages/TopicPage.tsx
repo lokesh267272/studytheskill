@@ -232,7 +232,7 @@ export const PythonTopicPage = () => {
                         title={currentLesson.title}
                         metaLabel="INTERACTIVE CHEAT SHEET"
                     />
-                    {currentLesson.animationType !== 'bitwise-lab-interactive' && currentLesson.animationType !== 'logical-lab-interactive' && (
+                    {currentLesson.animationType !== 'bitwise-lab-interactive' && currentLesson.animationType !== 'logical-lab-interactive' && currentLesson.animationType !== 'logic-flow-lab-interactive' && (
                         <>
                             <ConceptDefinitionSection>
                                 {currentLesson.explanation}

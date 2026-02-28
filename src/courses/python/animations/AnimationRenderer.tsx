@@ -29,6 +29,10 @@ import LogicalOperatorsAnimation from './module4/LogicalOperatorsAnimation';
 import BitwiseOperatorsAnimation from './module4/BitwiseOperatorsAnimation';
 import BitwiseLabInteractive from './module4/BitwiseLabInteractive';
 import LogicalOperatorsLabInteractive from './module4/LogicalOperatorsLabInteractive';
+import IfElseAnimation from './module5/IfElseAnimation';
+import ElifAnimation from './module5/ElifAnimation';
+import NestedIfElseAnimation from './module5/NestedIfElse';
+import LogicFlowLabInteractive from './module5/LogicFlowLabInteractive';
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
@@ -59,7 +63,11 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'logical-operators': LogicalOperatorsAnimation,
     'bitwise-operators': BitwiseOperatorsAnimation,
     'bitwise-lab-interactive': BitwiseLabInteractive,
-    'logical-lab-interactive': LogicalOperatorsLabInteractive
+    'logical-lab-interactive': LogicalOperatorsLabInteractive,
+    'if-else-statement': IfElseAnimation,
+    'elif-statement': ElifAnimation,
+    'nested-if-else': NestedIfElseAnimation,
+    'logic-flow-lab-interactive': LogicFlowLabInteractive
 };
 
 
