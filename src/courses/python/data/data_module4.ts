@@ -1,84 +1,107 @@
 import { Module } from '../../../types';
 import { PythonLesson } from '../types';
 
-const MODULE_TITLE = 'Module 4: Input & Output';
+const MODULE_TITLE = 'Module 4: Operators';
 
 export const PYTHON_MODULE4_GOAL =
-    'Learn how to read input from users and display clear, formatted output.';
+    'Master Python operators to perform calculations and manipulate data.';
 
 const module4Lessons: PythonLesson[] = [
     {
-        id: 'py-m4-l2',
-        title: 'From keyboard to variable',
-        slug: 'from-keyboard-to-variable',
+        id: 'py-m4-l1',
+        title: 'Arithmetic Operators',
+        slug: 'arithmetic-operators',
         explanation:
-            'When a user types an answer at the keyboard, Python turns those characters into a string value and stores it in memory. A variable name, such as age, becomes a label that points to that string so you can reuse it in later calculations or print statements.',
+            'Arithmetic operators let you perform mathematical calculations in Python, just like a calculator. Python supports seven arithmetic operators: addition (+), subtraction (−), multiplication (*), division (/), floor division (//), modulus (%), and exponentiation (**). Division always returns a float, while floor division drops the decimal and returns an integer. The modulus operator gives the remainder after division, and exponentiation raises a number to a power.',
         keyPoints: [
-            'User keystrokes are collected and turned into a string value when they press Enter.',
-            'A variable like age = input("Enter your age: ") labels that string in memory.',
-            'You can pass the same variable into print() multiple times without asking the user again.',
-            'To do numeric math with typed input, you convert the string first using int() or float().'
+            '+ adds two numbers: 5 + 3 → 8.',
+            '- subtracts: 10 - 4 → 6.',
+            '* multiplies: 3 * 7 → 21.',
+            '/ divides and always returns a float: 10 / 3 → 3.333…',
+            '// floor-divides (drops the decimal): 10 // 3 → 3.',
+            '% gives the remainder (modulus): 10 % 3 → 1.',
+            '** raises to a power (exponentiation): 2 ** 4 → 16.'
         ],
         hasEditor: false,
-        animationType: 'io-data-flow'
+        animationType: 'arithmetic-operators'
+    },
+    {
+        id: 'py-m4-l2',
+        title: 'Assignment Operators',
+        slug: 'assignment-operators',
+        explanation:
+            'Assignment operators store or update values in variables. The basic assignment operator (=) binds a value to a name, while compound assignment operators like +=, -=, *=, /=, //=, %=, and **= perform an arithmetic operation and reassign the result in one step. For example, x += 5 is shorthand for x = x + 5. These operators make your code shorter and more readable.',
+        keyPoints: [
+            '= assigns a value to a variable: x = 10.',
+            '+= adds and reassigns: x += 3 means x = x + 3.',
+            '-= subtracts and reassigns: x -= 2 means x = x - 2.',
+            '*= multiplies and reassigns: x *= 4 means x = x * 4.',
+            '/= divides and reassigns (result is float): x /= 2 means x = x / 2.',
+            '//= floor-divides and reassigns: x //= 3 means x = x // 3.',
+            '%= gives remainder and reassigns: x %= 3 means x = x % 3.',
+            '**= raises to power and reassigns: x **= 2 means x = x ** 2.'
+        ],
+        hasEditor: false,
+        animationType: 'assignment-operators'
     },
     {
         id: 'py-m4-l3',
-        title: 'Formatting output with print()',
-        slug: 'formatting-output-with-print',
+        title: 'Comparison Operators',
+        slug: 'comparison-operators',
         explanation:
-            'The print() function can take many values at once and controls how they appear using its sep and end parameters. By changing sep, you decide what goes between values. By changing end, you decide what is written after the line instead of the default new line character.',
+            'Comparison operators compare two values and return a boolean result — either True or False. Python provides six comparison operators: equal to (==), not equal to (!=), greater than (>), less than (<), greater than or equal to (>=), and less than or equal to (<=). They are essential for making decisions in your code with if statements and loops.',
         keyPoints: [
-            'By default, print("A", "B", "C") shows A B C with spaces between values.',
-            'sep controls what appears between values, for example sep="-" produces A-B-C.',
-            'end controls what appears after the printed line; end="..." keeps the cursor on the same line.',
-            'The default settings are sep=" " (space) and end="\\n" (new line).'
+            '== checks if two values are equal: 5 == 5 → True.',
+            '!= checks if two values are not equal: 5 != 3 → True.',
+            '> checks if left is greater: 10 > 3 → True.',
+            '< checks if left is smaller: 3 < 10 → True.',
+            '>= checks greater than or equal: 5 >= 5 → True.',
+            '<= checks less than or equal: 3 <= 10 → True.',
+            'All comparison operators return a bool (True or False).'
         ],
-        hasEditor: true,
-        starterCode:
-            'print("A", "B", "C")\nprint("A", "B", "C", sep="-")\nprint("Hello", end="...")\nprint("World")',
-        expectedOutput: 'A B C\nA-B-C\nHello...World',
-        animationType: 'io-formatting-showcase'
+        hasEditor: false,
+        animationType: 'comparison-operators'
     },
     {
         id: 'py-m4-l4',
-        title: 'f-Strings: modern string formatting',
-        slug: 'f-strings-modern-string-formatting',
+        title: 'Logical Operators',
+        slug: 'logical-operators',
         explanation:
-            'An f-string is a normal string literal with an f prefix that contains placeholders in curly braces. At runtime, Python evaluates the expressions inside { } (such as variables or small calculations), converts the results to text, and inserts them into the string to build one final message.',
+            'Logical operators combine multiple boolean expressions into one. Python has three logical operators: and, or, and not. The "and" operator returns True only if both conditions are True. The "or" operator returns True if at least one condition is True. The "not" operator reverses a boolean value — True becomes False and False becomes True. These operators are the building blocks of complex decision-making in your code.',
         keyPoints: [
-            'An f-string starts with the letter f or F before the opening quote, for example f"Hello {name}".',
-            'Expressions inside { } can be variables or simple calculations, such as {age + 1}.',
-            'Python evaluates each expression, converts the result to text, and joins everything into one string.',
-            'The final value of an f-string is still just a normal string that you can pass to print() or store in a variable.'
+            'and returns True only when both sides are True.',
+            'or returns True when at least one side is True.',
+            'not flips a boolean: not True → False.',
+            'Logical operators work with any expressions that produce booleans.',
+            'They are commonly used in if statements to check multiple conditions.',
+            'Python evaluates left to right and uses short-circuit evaluation.'
         ],
-        hasEditor: true,
-        starterCode:
-            'name = "Alice"\nage = 19\n\nmessage = f"Hello {name}, you are {age} years old."\nprint(message)',
-        expectedOutput: 'Hello Alice, you are 19 years old.',
-        animationType: 'io-fstring-template'
+        hasEditor: false,
+        animationType: 'logical-operators'
     },
     {
         id: 'py-m4-l5',
-        title: 'Input and output recap',
-        slug: 'input-and-output-recap',
+        title: 'Bitwise Operators',
+        slug: 'bitwise-operators',
         explanation:
-            'Input and output work together as a simple loop: ask the user for information, store it in variables, format a message, and print it back out. Most console programs repeat this pattern with different questions, conversions, and output styles.',
+            'Bitwise operators work directly on the binary (bit-level) representation of integers. Python supports six bitwise operators: AND (&), OR (|), XOR (^), NOT (~), left shift (<<), and right shift (>>). These operators manipulate individual bits, making them useful for low-level programming, flags, permissions, and performance-critical code.',
         keyPoints: [
-            'Use input() to ask questions and capture what the user types as strings.',
-            'Store answers in variables so you can reuse them in calculations and printed messages.',
-            'Use int() or float() when you need numeric input for math.',
-            'Use print(), sep, end, and f-strings to build clear, friendly output for the user.'
+            '& (AND) sets a bit to 1 only if both bits are 1: 5 & 3 → 1.',
+            '| (OR) sets a bit to 1 if either bit is 1: 5 | 3 → 7.',
+            '^ (XOR) sets a bit to 1 if the bits are different: 5 ^ 3 → 6.',
+            '~ (NOT) flips all bits (bitwise complement): ~5 → -6.',
+            '<< (Left Shift) shifts bits left, multiplying by 2: 5 << 1 → 10.',
+            '>> (Right Shift) shifts bits right, dividing by 2: 5 >> 1 → 2.',
+            'Bitwise operators only work on integers, not floats.'
         ],
         hasEditor: false,
-        animationType: 'io-recap-strip'
+        animationType: 'bitwise-operators'
     }
 ];
 
 export const PYTHON_MODULE4: Module = {
     id: 'py-m4',
     title: MODULE_TITLE,
-    priority: 3,
+    priority: 4,
     topics: module4Lessons
 };
-

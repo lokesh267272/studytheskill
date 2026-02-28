@@ -25,14 +25,15 @@ export type Module3AnimationType =
     | 'float-data-type'
     | 'string-data-type'
     | 'bool-data-type'
-    | 'type-transformation';
+    | 'type-transformation'
+    | 'io-input-terminal';
 
 export type Module4AnimationType =
-    | 'io-input-terminal'
-    | 'io-data-flow'
-    | 'io-formatting-showcase'
-    | 'io-fstring-template'
-    | 'io-recap-strip';
+    | 'arithmetic-operators'
+    | 'assignment-operators'
+    | 'comparison-operators'
+    | 'logical-operators'
+    | 'bitwise-operators';
 
 export type PythonAnimationType =
     | Module1AnimationType

@@ -4,6 +4,7 @@ import { PYTHON_MODULE2 } from './data/data_module2';
 import { PYTHON_MODULE3 } from './data/data_module3';
 import { PYTHON_MODULE4 } from './data/data_module4';
 
+
 const toSidebarTopic = (topic: Topic): Topic => ({
     id: topic.id,
     title: topic.title,

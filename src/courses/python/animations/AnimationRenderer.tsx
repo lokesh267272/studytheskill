@@ -21,12 +21,14 @@ import FloatDataTypeAnimation from './module3/FloatDataTypeAnimation';
 import StringDataTypeAnimation from './module3/StringDataTypeAnimation';
 import BoolDataTypeAnimation from './module3/BoolDataTypeAnimation';
 import TypeTransformationAnimation from './module3/TypeTransformationAnimation';
+import InputTerminalAnimation from './module3/InputTerminalAnimation';
+import ArithmeticOperatorsAnimation from './module4/ArithmeticOperatorsAnimation';
+import AssignmentOperatorsAnimation from './module4/AssignmentOperatorsAnimation';
+import ComparisonOperatorsAnimation from './module4/ComparisonOperatorsAnimation';
+import LogicalOperatorsAnimation from './module4/LogicalOperatorsAnimation';
+import BitwiseOperatorsAnimation from './module4/BitwiseOperatorsAnimation';
 
-import InputTerminalAnimation from './module4/InputAndOutputAnimation';
-import IODataFlowAnimation from './module4/IODataFlowAnimation';
-import OutputFormattingAnimation from './module4/OutputFormattingAnimation';
-import FStringTemplateAnimation from './module4/FStringTemplateAnimation';
-import IORecapStripAnimation from './module4/IORecapStripAnimation';
+
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
@@ -51,10 +53,11 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'bool-data-type': BoolDataTypeAnimation,
     'type-transformation': TypeTransformationAnimation,
     'io-input-terminal': InputTerminalAnimation,
-    'io-data-flow': IODataFlowAnimation,
-    'io-formatting-showcase': OutputFormattingAnimation,
-    'io-fstring-template': FStringTemplateAnimation,
-    'io-recap-strip': IORecapStripAnimation
+    'arithmetic-operators': ArithmeticOperatorsAnimation,
+    'assignment-operators': AssignmentOperatorsAnimation,
+    'comparison-operators': ComparisonOperatorsAnimation,
+    'logical-operators': LogicalOperatorsAnimation,
+    'bitwise-operators': BitwiseOperatorsAnimation
 };
 
 
