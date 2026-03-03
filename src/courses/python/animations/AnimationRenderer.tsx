@@ -33,6 +33,8 @@ import IfElseAnimation from './module5/IfElseAnimation';
 import ElifAnimation from './module5/ElifAnimation';
 import NestedIfElseAnimation from './module5/NestedIfElse';
 import LogicFlowLabInteractive from './module5/LogicFlowLabInteractive';
+import ForLoopAnimation from './module6/ForLoopAnimation';
+import WhileLoopAnimation from './module6/WhileLoopAnimation';
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
@@ -67,7 +69,9 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'if-else-statement': IfElseAnimation,
     'elif-statement': ElifAnimation,
     'nested-if-else': NestedIfElseAnimation,
-    'logic-flow-lab-interactive': LogicFlowLabInteractive
+    'logic-flow-lab-interactive': LogicFlowLabInteractive,
+    'for-loop': ForLoopAnimation,
+    'while-loop': WhileLoopAnimation
 };
 
 

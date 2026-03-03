@@ -43,12 +43,17 @@ export type Module5AnimationType =
     | 'nested-if-else'
     | 'logic-flow-lab-interactive';
 
+export type Module6AnimationType =
+    | 'for-loop'
+    | 'while-loop';
+
 export type PythonAnimationType =
     | Module1AnimationType
     | Module2AnimationType
     | Module3AnimationType
     | Module4AnimationType
     | Module5AnimationType
+    | Module6AnimationType
     | (string & {});
 
 export interface AnimationRendererProps {

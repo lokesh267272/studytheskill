@@ -4,6 +4,7 @@ import { PYTHON_MODULE2 } from './data/data_module2';
 import { PYTHON_MODULE3 } from './data/data_module3';
 import { PYTHON_MODULE4 } from './data/data_module4';
 import { PYTHON_MODULE5 } from './data/data_module5';
+import { PYTHON_MODULE6 } from './data/data_module6';
 
 
 const toSidebarTopic = (topic: Topic): Topic => ({
@@ -42,5 +43,11 @@ export const PYTHON_SIDEBAR_MODULES: Module[] = [
         title: PYTHON_MODULE5.title,
         priority: PYTHON_MODULE5.priority,
         topics: PYTHON_MODULE5.topics.map(toSidebarTopic)
+    },
+    {
+        id: PYTHON_MODULE6.id,
+        title: PYTHON_MODULE6.title,
+        priority: PYTHON_MODULE6.priority,
+        topics: PYTHON_MODULE6.topics.map(toSidebarTopic)
     }
 ];
