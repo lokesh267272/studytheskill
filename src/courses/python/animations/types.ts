@@ -47,6 +47,16 @@ export type Module6AnimationType =
     | 'for-loop'
     | 'while-loop';
 
+export type Module7AnimationType =
+    | 'list-animation'
+    | 'list-methods-animation'
+    | 'tuple-animation'
+    | 'tuple-methods-animation'
+    | 'set-animation'
+    | 'set-methods-animation'
+    | 'dict-animation'
+    | 'dict-methods-animation';
+
 export type PythonAnimationType =
     | Module1AnimationType
     | Module2AnimationType
@@ -54,6 +64,7 @@ export type PythonAnimationType =
     | Module4AnimationType
     | Module5AnimationType
     | Module6AnimationType
+    | Module7AnimationType
     | (string & {});
 
 export interface AnimationRendererProps {

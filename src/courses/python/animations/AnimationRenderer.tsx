@@ -35,6 +35,14 @@ import NestedIfElseAnimation from './module5/NestedIfElse';
 import LogicFlowLabInteractive from './module5/LogicFlowLabInteractive';
 import ForLoopAnimation from './module6/ForLoopAnimation';
 import WhileLoopAnimation from './module6/WhileLoopAnimation';
+import ListAnimation from './module7/ListAnimation';
+import TupleAnimation from './module7/TupleAnimation';
+import SetAnimation from './module7/SetAnimation';
+import DictionaryAnimation from './module7/DictionaryAnimation';
+import ListMethodsAnimation from './module7/ListMethodsAnimation';
+import TupleMethodsAnimation from './module7/TupleMethodsAnimation';
+import SetMethodsAnimation from './module7/SetMethodsAnimation';
+import DictionaryMethodsAnimation from './module7/DictionaryMethodsAnimation';
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
@@ -71,7 +79,15 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'nested-if-else': NestedIfElseAnimation,
     'logic-flow-lab-interactive': LogicFlowLabInteractive,
     'for-loop': ForLoopAnimation,
-    'while-loop': WhileLoopAnimation
+    'while-loop': WhileLoopAnimation,
+    'list-animation': ListAnimation,
+    'list-methods-animation': ListMethodsAnimation,
+    'tuple-animation': TupleAnimation,
+    'tuple-methods-animation': TupleMethodsAnimation,
+    'set-animation': SetAnimation,
+    'set-methods-animation': SetMethodsAnimation,
+    'dict-animation': DictionaryAnimation,
+    'dict-methods-animation': DictionaryMethodsAnimation
 };
 
 
