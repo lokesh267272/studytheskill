@@ -1,5 +1,6 @@
 import { Module } from '../../../types';
 import { PythonLesson } from '../types';
+import { module4Telugu } from './data_module4_telugu';
 
 const MODULE_TITLE = 'Module 4: Operators';
 
@@ -138,3 +139,9 @@ export const PYTHON_MODULE4: Module = {
     priority: 4,
     topics: module4Lessons
 };
+
+// Merge Telugu content
+PYTHON_MODULE4.topics = PYTHON_MODULE4.topics.map(topic => ({
+    ...topic,
+    telugu: module4Telugu[topic.id]
+}));

@@ -1,5 +1,6 @@
 import { Module } from '../../../types';
 import { PythonLesson } from '../types';
+import { module5Telugu } from './data_module5_telugu';
 
 const MODULE_TITLE = 'Module 5: Conditional Statements';
 
@@ -78,3 +79,9 @@ export const PYTHON_MODULE5: Module = {
     priority: 5,
     topics: module5Lessons
 };
+
+// Merge Telugu content
+PYTHON_MODULE5.topics = PYTHON_MODULE5.topics.map(topic => ({
+    ...topic,
+    telugu: module5Telugu[topic.id]
+}));

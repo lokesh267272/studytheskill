@@ -300,7 +300,7 @@ export const DSATopicPage = () => {
                             >
                                 <Languages size={14} className="md:w-4 md:h-4" />
                                 <span className="hidden sm:inline">{isTranslated ? 'English Mode' : 'Romanized Telugu Mode'}</span>
-                                <span className="sm:hidden">{isTranslated ? 'EN' : 'TE'}</span>
+                                <span className="sm:hidden">{isTranslated ? 'English' : 'Telugu'}</span>
                             </SketchyButton>
                         )}
                     />

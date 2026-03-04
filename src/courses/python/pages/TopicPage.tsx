@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, Navigate, useParams, useOutletContext, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, ChevronRight } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, ChevronRight, Languages } from 'lucide-react';
 import { useSEO } from '../../../hooks/useSEO';
 import { LayoutContextType } from '../../../types';
 import { SketchyButton } from '../../../components/Controls/SketchyComponents';
@@ -32,6 +32,7 @@ export const PythonTopicPage = () => {
 
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 768 : false);
+    const [isTranslated, setIsTranslated] = useState(false);
     const componentRef = React.useRef<HTMLDivElement>(null);
     const previousSidebarState = React.useRef(isSidebarCollapsed);
 
@@ -114,6 +115,10 @@ export const PythonTopicPage = () => {
     const nextLesson = currentLessonIndex < ALL_LESSONS.length - 1 ? ALL_LESSONS[currentLessonIndex + 1] : undefined;
     const moduleTitle = PYTHON_COURSE_MODULES.find(module => module.topics.some(topic => topic.id === currentLesson.id))?.title;
 
+    const telugu = currentLesson.telugu;
+    const displayExplanation = isTranslated && telugu?.explanation ? telugu.explanation : currentLesson.explanation;
+    const displayKeyPoints = isTranslated && telugu?.keyPoints ? telugu.keyPoints : currentLesson.keyPoints;
+
     useSEO({
         title: `${currentLesson.title} - Python Visual Series`,
         description: currentLesson.explanation,
@@ -163,6 +168,15 @@ export const PythonTopicPage = () => {
                             title="Next Topic"
                         >
                             <ChevronRight size={24} />
+                        </button>
+                    )}
+                    {telugu && (
+                        <button
+                            onClick={(e) => { e.stopPropagation(); setIsTranslated(!isTranslated); }}
+                            className={`p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95 ${isTranslated ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-white/10 md:bg-black/80 hover:bg-black text-white'}`}
+                            title="Toggle Translation"
+                        >
+                            <Languages size={24} />
                         </button>
                     )}
                     <div className="w-px h-8 bg-white/20 mx-1" />
@@ -231,19 +245,29 @@ export const PythonTopicPage = () => {
                         moduleLabel={moduleTitle || 'Python Visual Series'}
                         title={currentLesson.title}
                         metaLabel="INTERACTIVE CHEAT SHEET"
+                        rightControls={telugu && (
+                            <SketchyButton
+                                onClick={() => setIsTranslated(!isTranslated)}
+                                className={`flex items-center gap-1.5 md:gap-2 text-[10px] md:text-sm w-full md:w-auto justify-center !py-1.5 md:!py-2 !px-3 md:!px-4 ${isTranslated ? '!bg-blue-100' : ''}`}
+                            >
+                                <Languages size={14} className="md:w-4 md:h-4" />
+                                <span className="hidden sm:inline">{isTranslated ? 'English Mode' : 'Romanized Telugu Mode'}</span>
+                                <span className="sm:hidden">{isTranslated ? 'English' : 'Telugu'}</span>
+                            </SketchyButton>
+                        )}
                     />
                     {currentLesson.animationType !== 'bitwise-lab-interactive' && currentLesson.animationType !== 'logical-lab-interactive' && currentLesson.animationType !== 'logic-flow-lab-interactive' && (
                         <>
                             <ConceptDefinitionSection>
-                                {currentLesson.explanation}
+                                {displayExplanation}
                             </ConceptDefinitionSection>
                             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
                                 <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-blue-500">
                                     Key Points
                                 </h2>
                                 <ul className="list-disc space-y-2 pl-5 text-slate-700">
-                                    {currentLesson.keyPoints.map(point => (
-                                        <li key={point}>{point}</li>
+                                    {displayKeyPoints.map((point, idx) => (
+                                        <li key={idx}>{point}</li>
                                     ))}
                                 </ul>
                             </section>

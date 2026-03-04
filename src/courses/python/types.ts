@@ -23,4 +23,8 @@ export interface PythonLesson extends Topic {
     expectedOutput?: string;
     animationType: PythonAnimationType;
     practice?: PythonPracticeSet;
+    telugu?: {
+        explanation: string;
+        keyPoints: string[];
+    };
 }
