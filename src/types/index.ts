@@ -42,7 +42,7 @@ export interface Topic {
 export interface Module {
     id: string;
     title: string;
-    priority: 1 | 2 | 3;
+    priority: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
     topics: Topic[];
 }
 

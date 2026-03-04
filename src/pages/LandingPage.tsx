@@ -4,7 +4,8 @@ import { COURSES } from '../courses/registry';
 import {
     Code, Search, ChevronRight, BookOpen, Languages, Zap,
     FlaskConical, MonitorPlay, Database, Binary, ArrowRight,
-    GraduationCap, Layers, BrainCircuit, Trophy, FileText, Cpu, Clock
+    GraduationCap, Layers, BrainCircuit, Trophy, FileText, Cpu, Clock,
+    Menu, X
 } from 'lucide-react';
 
 const MODULE_COLORS = [
@@ -19,6 +20,7 @@ export default function LandingPage() {
     const [searchQuery, setSearchQuery] = useState('');
     const [searchFocused, setSearchFocused] = useState(false);
     const [activeCourseTab, setActiveCourseTab] = useState<'dbms' | 'dsa'>('dbms');
+    const [menuOpen, setMenuOpen] = useState(false);
 
     const allTopics = useMemo(() => {
         const topics: { title: string; slug: string; courseName: string; basePath: string; moduleName: string }[] = [];
@@ -57,10 +59,10 @@ export default function LandingPage() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa]">
-            {/* ══════════════ NAVBAR + HERO (unified dark section) ══════════════ */}
-            <div className="bg-[#0b1a2b] text-white">
+            {/* ══════════════ STICKY NAVBAR ══════════════ */}
+            <div className="sticky top-0 z-50">
                 {/* Navbar */}
-                <nav className="sticky top-0 z-50 bg-[#0b1a2b]/95 backdrop-blur-md border-b border-white/5">
+                <nav className="bg-[#0b1a2b] backdrop-blur-md border-b border-white/15 text-white">
                     <div className="flex items-center justify-between h-[60px] max-w-5xl mx-auto px-6 sm:px-8">
                         <Link to="/" className="flex items-center gap-2 group">
                             <div className="bg-gradient-to-br from-[#04AA6D] to-[#028A58] p-2 rounded-lg shadow-md group-hover:scale-110 transition-transform duration-300">
@@ -73,101 +75,132 @@ export default function LandingPage() {
                                 STS
                             </span>
                         </Link>
-                        <div className="flex items-center gap-2">
-                            {COURSES.map((course) => {
-                                const isActive = location.pathname.startsWith(course.basePath);
-                                return (
+                        <button
+                            onClick={() => setMenuOpen(!menuOpen)}
+                            className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                            aria-label="Toggle menu"
+                        >
+                            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+                        </button>
+                    </div>
+
+                    {/* Hamburger Dropdown */}
+                    {menuOpen && (
+                        <div className="absolute top-[60px] left-0 right-0 bg-[#0b1a2b] border-t border-white/5 shadow-2xl z-40">
+                            <div className="max-w-5xl mx-auto px-6 py-4 space-y-1">
+                                <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Available Courses</p>
+                                {COURSES.map((course) => (
                                     <Link
                                         to={course.basePath}
                                         key={course.id}
-                                        className="inline-flex items-center justify-center px-4 py-2 text-sm font-bold rounded-lg border-2 transition-all shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
-                                        style={{
-                                            backgroundColor: isActive ? course.color : 'transparent',
-                                            borderColor: isActive ? course.color : 'rgba(255,255,255,0.3)',
-                                            color: isActive ? 'white' : 'rgba(255,255,255,0.9)',
-                                        }}
-                                        onMouseEnter={(e) => {
-                                            if (!isActive) {
-                                                e.currentTarget.style.backgroundColor = course.color + '40';
-                                                e.currentTarget.style.borderColor = course.color;
-                                            }
-                                        }}
-                                        onMouseLeave={(e) => {
-                                            if (!isActive) {
-                                                e.currentTarget.style.backgroundColor = 'transparent';
-                                                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.3)';
-                                            }
-                                        }}
+                                        onClick={() => setMenuOpen(false)}
+                                        className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-white/5 transition-colors group"
                                     >
-                                        {course.name}
-                                    </Link>
-                                );
-                            })}
-                        </div>
-                    </div>
-                </nav>
-
-                {/* Hero */}
-                <section className="relative overflow-hidden">
-                    <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
-                <div className="relative max-w-4xl mx-auto text-center px-4 pt-16 pb-24 md:pt-24 md:pb-32">
-                    <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight mb-4">
-                        Learn <span className="bg-gradient-to-r from-[#04AA6D] to-[#2ecc71] bg-clip-text text-transparent">CS</span> Visually
-                    </h1>
-                    <p className="text-lg sm:text-xl text-green-300 font-semibold mb-8 max-w-2xl mx-auto">
-                        Free interactive DBMS & DSA tutorials with hand-drawn visuals, step-by-step animations, and quizzes.
-                    </p>
-
-                    {/* Search */}
-                    <form onSubmit={handleSearch} className="relative max-w-xl mx-auto mb-6">
-                        <input
-                            type="text"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            onFocus={() => setSearchFocused(true)}
-                            onBlur={() => setTimeout(() => setSearchFocused(false), 200)}
-                            placeholder="Search topics... e.g. Normalization, Linked Lists"
-                            className="w-full px-5 py-3.5 pr-14 rounded-full bg-white text-slate-800 text-base outline-none shadow-lg border-2 border-transparent focus:border-[#04AA6D] transition-colors"
-                        />
-                        <button type="submit" className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#04AA6D] hover:bg-[#028A58] text-white p-2.5 rounded-full transition-colors">
-                            <Search size={20} />
-                        </button>
-
-                        {searchFocused && searchResults.length > 0 && (
-                            <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden z-50">
-                                {searchResults.map((r, i) => (
-                                    <Link
-                                        key={i}
-                                        to={`${r.basePath}/${r.slug}`}
-                                        className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 text-left transition-colors border-b border-slate-100 last:border-0"
-                                    >
-                                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded text-white ${r.courseName === 'DBMS' ? 'bg-[#04AA6D]' : 'bg-[#FF5722]'}`}>
-                                            {r.courseName}
+                                        <div
+                                            className="w-3 h-3 rounded-full shrink-0"
+                                            style={{ backgroundColor: course.color }}
+                                        />
+                                        <span className="text-sm font-bold text-white group-hover:text-[#2ecc71] transition-colors">
+                                            {course.name}
                                         </span>
-                                        <div className="min-w-0">
-                                            <div className="text-sm font-semibold text-slate-800 truncate">{r.title}</div>
-                                            <div className="text-xs text-slate-400 truncate">{r.moduleName}</div>
-                                        </div>
-                                        <ChevronRight size={14} className="text-slate-300 ml-auto shrink-0" />
+                                        <ChevronRight size={14} className="text-slate-500 ml-auto group-hover:translate-x-1 transition-transform" />
                                     </Link>
                                 ))}
                             </div>
-                        )}
-                    </form>
+                        </div>
+                    )}
+                </nav>
 
-                    <Link to="/dbms/what-is-dbms" className="text-green-300 hover:text-white underline underline-offset-4 text-sm font-medium transition-colors">
-                        Not sure where to begin? Start with DBMS Basics →
-                    </Link>
+                {/* Secondary Bar - Course Links */}
+                <div className="bg-[#0b1a2b] text-white overflow-x-auto whitespace-nowrap scrollbar-hide border-b border-white/15">
+                    <div className="flex px-2 max-w-5xl mx-auto">
+                        {COURSES.map((course) => {
+                            const isActive = location.pathname.startsWith(course.basePath);
+                            return (
+                                <Link
+                                    to={course.basePath}
+                                    key={course.id}
+                                    className="px-4 py-3 text-sm transition-colors font-bold block !text-white"
+                                    style={{
+                                        backgroundColor: isActive ? course.color : 'transparent',
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        if (!isActive) e.currentTarget.style.backgroundColor = course.color + '80';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        if (!isActive) e.currentTarget.style.backgroundColor = 'transparent';
+                                    }}
+                                >
+                                    {course.name}
+                                </Link>
+                            );
+                        })}
+                    </div>
                 </div>
+            </div>{/* end sticky wrapper */}
 
-                {/* Wave divider */}
-                <div className="absolute bottom-0 left-0 right-0">
-                    <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full" preserveAspectRatio="none">
-                        <path d="M0 60L48 53.3C96 46.7 192 33.3 288 28.3C384 23.3 480 26.7 576 33.3C672 40 768 50 864 50C960 50 1056 40 1152 33.3C1248 26.7 1344 23.3 1392 21.7L1440 20V60H1392C1344 60 1248 60 1152 60C1056 60 960 60 864 60C768 60 672 60 576 60C480 60 384 60 288 60C192 60 96 60 48 60H0Z" fill="#f0fdf9" />
-                    </svg>
-                </div>
-            </section>
-            </div>{/* end unified dark section */}
+            {/* ══════════════ HERO (dark section) ══════════════ */}
+            <div className="bg-[#0b1a2b] text-white">
+                <section className="relative overflow-hidden">
+                    <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+                    <div className="relative max-w-4xl mx-auto text-center px-4 pt-16 pb-24 md:pt-24 md:pb-32">
+                        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tight mb-4">
+                            Learn <span className="bg-gradient-to-r from-[#04AA6D] to-[#2ecc71] bg-clip-text text-transparent">CS</span> Visually
+                        </h1>
+                        <p className="text-lg sm:text-xl text-green-300 font-semibold mb-8 max-w-2xl mx-auto">
+                            Free interactive DBMS & DSA tutorials with hand-drawn visuals, step-by-step animations, and quizzes.
+                        </p>
+
+                        {/* Search */}
+                        <form onSubmit={handleSearch} className="relative max-w-xl mx-auto mb-6">
+                            <input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                onFocus={() => setSearchFocused(true)}
+                                onBlur={() => setTimeout(() => setSearchFocused(false), 200)}
+                                placeholder="Search topics... e.g. Normalization, Linked Lists"
+                                className="w-full px-5 py-3.5 pr-14 rounded-full bg-white text-slate-800 text-base outline-none shadow-lg border-2 border-transparent focus:border-[#04AA6D] transition-colors"
+                            />
+                            <button type="submit" className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#04AA6D] hover:bg-[#028A58] text-white p-2.5 rounded-full transition-colors">
+                                <Search size={20} />
+                            </button>
+
+                            {searchFocused && searchResults.length > 0 && (
+                                <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden z-50">
+                                    {searchResults.map((r, i) => (
+                                        <Link
+                                            key={i}
+                                            to={`${r.basePath}/${r.slug}`}
+                                            className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 text-left transition-colors border-b border-slate-100 last:border-0"
+                                        >
+                                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded text-white ${r.courseName === 'DBMS' ? 'bg-[#04AA6D]' : 'bg-[#FF5722]'}`}>
+                                                {r.courseName}
+                                            </span>
+                                            <div className="min-w-0">
+                                                <div className="text-sm font-semibold text-slate-800 truncate">{r.title}</div>
+                                                <div className="text-xs text-slate-400 truncate">{r.moduleName}</div>
+                                            </div>
+                                            <ChevronRight size={14} className="text-slate-300 ml-auto shrink-0" />
+                                        </Link>
+                                    ))}
+                                </div>
+                            )}
+                        </form>
+
+                        <Link to="/dbms/what-is-dbms" className="text-green-300 hover:text-white underline underline-offset-4 text-sm font-medium transition-colors">
+                            Not sure where to begin? Start with DBMS Basics →
+                        </Link>
+                    </div>
+
+                    {/* Wave divider */}
+                    <div className="absolute bottom-0 left-0 right-0">
+                        <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full" preserveAspectRatio="none">
+                            <path d="M0 60L48 53.3C96 46.7 192 33.3 288 28.3C384 23.3 480 26.7 576 33.3C672 40 768 50 864 50C960 50 1056 40 1152 33.3C1248 26.7 1344 23.3 1392 21.7L1440 20V60H1392C1344 60 1248 60 1152 60C1056 60 960 60 864 60C768 60 672 60 576 60C480 60 384 60 288 60C192 60 96 60 48 60H0Z" fill="#f0fdf9" />
+                        </svg>
+                    </div>
+                </section>
+            </div>{/* end hero dark section */}
 
             {/* ══════════════ DBMS COURSE SHOWCASE ══════════════ */}
             <section className="bg-[#f0fdf9] py-16 md:py-24">

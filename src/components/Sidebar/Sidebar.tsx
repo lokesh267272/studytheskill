@@ -28,22 +28,23 @@ export const Sidebar: React.FC<Props> = ({
 
     return (
         <>
-            {/* Sidebar Container */}
-            <div className={`
-        fixed inset-y-0 left-0 z-40 bg-[#fdfdfd] border-black transform transition-all duration-300 ease-in-out overflow-y-auto shadow-2xl md:shadow-none
-        ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-        md:translate-x-0 md:relative md:h-[calc(100vh-110px)] md:top-0
-        top-[110px] /* Below Navbar (60px) + Secondary Bar (50px) approx */
-        h-[calc(100vh-110px)]
-        w-72 border-r-2
-        ${isCollapsed ? 'md:w-0 md:border-r-0 md:opacity-0 md:overflow-hidden' : 'md:opacity-100'}
-      `}>
+            {/* Sidebar Container — on mobile use --header-height so no gap/overlap with header */}
+            <div
+                className={`
+                    fixed left-0 z-40 bg-[#fdfdfd] border-black transform transition-all duration-300 ease-in-out overflow-y-auto overflow-x-hidden shadow-2xl md:shadow-none
+                    top-[var(--header-height,110px)] sidebar-mobile-viewport
+                    md:translate-x-0 md:relative md:top-0 md:h-[calc(100vh-110px)]
+                    ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+                    w-72 border-r-2
+                    ${isCollapsed ? 'md:w-0 md:border-r-0 md:opacity-0 md:overflow-hidden' : 'md:opacity-100'}
+                `}
+            >
                 <div className="p-6 border-b-2 border-black bg-yellow-300 sticky top-0 z-10">
                     <h1 className="text-2xl font-bold font-sans tracking-tight uppercase">{title}</h1>
                     <p className="text-xs font-mono mt-2">{subtitle}</p>
                 </div>
 
-                <div className="p-4 space-y-6">
+                <div className="p-4 pb-8 space-y-6">
                     {modules.map((module: Module) => (
                         <div key={module.id}>
                             <h3 className="font-bold text-xs uppercase text-slate-500 tracking-wider mb-3 flex items-center gap-2">
@@ -90,11 +91,12 @@ export const Sidebar: React.FC<Props> = ({
                 </div>
             </div>
 
-            {/* Backdrop for mobile */}
+            {/* Backdrop for mobile — starts below header to match sidebar */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 bg-black/20 backdrop-blur-sm z-30 md:hidden top-[110px]"
+                    className="fixed inset-x-0 bottom-0 bg-black/20 backdrop-blur-sm z-30 md:hidden top-[var(--header-height,110px)]"
                     onClick={onToggle}
+                    aria-hidden
                 />
             )}
         </>
