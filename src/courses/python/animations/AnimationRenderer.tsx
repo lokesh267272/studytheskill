@@ -43,6 +43,12 @@ import ListMethodsAnimation from './module7/ListMethodsAnimation';
 import TupleMethodsAnimation from './module7/TupleMethodsAnimation';
 import SetMethodsAnimation from './module7/SetMethodsAnimation';
 import DictionaryMethodsAnimation from './module7/DictionaryMethodsAnimation';
+import FunctionAnimation from './module8/FunctionAnimation';
+import FunctionParametersAnimation from './module8/FunctionParametersAnimation';
+import ReturnStatementAnimation from './module8/ReturnStatementAnimation';
+import KeywordArgumentsAnimation from './module8/KeywordArgumentsAnimation';
+import ScopeAnimation from './module8/ScopeAnimation';
+import KwargsAnimation from './module8/kwargsAnimation';
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
@@ -87,7 +93,13 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'set-animation': SetAnimation,
     'set-methods-animation': SetMethodsAnimation,
     'dict-animation': DictionaryAnimation,
-    'dict-methods-animation': DictionaryMethodsAnimation
+    'dict-methods-animation': DictionaryMethodsAnimation,
+    'function-animation': FunctionAnimation,
+    'function-parameters-animation': FunctionParametersAnimation,
+    'return-statement-animation': ReturnStatementAnimation,
+    'keyword-arguments-animation': KeywordArgumentsAnimation,
+    'scope-animation': ScopeAnimation,
+    'kwargs-animation': KwargsAnimation
 };
 
 

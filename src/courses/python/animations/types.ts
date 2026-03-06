@@ -57,6 +57,14 @@ export type Module7AnimationType =
     | 'dict-animation'
     | 'dict-methods-animation';
 
+export type Module8AnimationType =
+    | 'function-animation'
+    | 'function-parameters-animation'
+    | 'return-statement-animation'
+    | 'keyword-arguments-animation'
+    | 'scope-animation'
+    | 'kwargs-animation';
+
 export type PythonAnimationType =
     | Module1AnimationType
     | Module2AnimationType
@@ -65,6 +73,7 @@ export type PythonAnimationType =
     | Module5AnimationType
     | Module6AnimationType
     | Module7AnimationType
+    | Module8AnimationType
     | (string & {});
 
 export interface AnimationRendererProps {
