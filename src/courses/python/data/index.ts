@@ -7,6 +7,7 @@ import { PYTHON_MODULE5 } from './data_module5';
 import { PYTHON_MODULE6 } from './data_module6';
 import { PYTHON_MODULE7 } from './data_module7';
 import { PYTHON_MODULE8 } from './data_module8';
+import { PYTHON_MODULE9 } from './data_module9';
 
 
 export const PYTHON_COURSE_MODULES: Module[] = [
@@ -18,6 +19,7 @@ export const PYTHON_COURSE_MODULES: Module[] = [
     PYTHON_MODULE6,
     PYTHON_MODULE7,
     PYTHON_MODULE8,
+    PYTHON_MODULE9,
 ];
 
 export const PYTHON_COURSE_GOAL = PYTHON_MODULE1_GOAL;
