@@ -1,5 +1,6 @@
 import { Module } from '../../../types';
 import { PythonLesson } from '../types';
+import { module8Telugu } from './data_module8_telugu';
 
 const MODULE_TITLE = 'Module 8: Functions';
 
@@ -105,3 +106,8 @@ export const PYTHON_MODULE8: Module = {
     priority: 8,
     topics: module8Lessons
 };
+
+PYTHON_MODULE8.topics = PYTHON_MODULE8.topics.map(topic => ({
+    ...topic,
+    telugu: module8Telugu[topic.id]
+}));
