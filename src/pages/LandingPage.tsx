@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { COURSES } from '../courses/registry';
 import {
@@ -49,6 +49,12 @@ export default function LandingPage() {
     }, [searchQuery, allTopics]);
 
     const activeCourse = COURSES.find(c => c.id === activeCourseTab) || COURSES[0];
+
+    const [showBelowFold, setShowBelowFold] = useState(false);
+    useEffect(() => {
+        const id = requestAnimationFrame(() => setShowBelowFold(true));
+        return () => cancelAnimationFrame(id);
+    }, []);
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
@@ -139,6 +145,7 @@ export default function LandingPage() {
                 </div>
             </div>{/* end sticky wrapper */}
 
+            <main>
             {/* ══════════════ HERO (dark section) ══════════════ */}
             <div className="bg-[#0b1a2b] text-white">
                 <section className="relative overflow-hidden">
@@ -162,7 +169,7 @@ export default function LandingPage() {
                                 placeholder="Search topics... e.g. Normalization, Linked Lists"
                                 className="w-full px-5 py-3.5 pr-14 rounded-full bg-white text-slate-800 text-base outline-none shadow-lg border-2 border-transparent focus:border-[#04AA6D] transition-colors"
                             />
-                            <button type="submit" className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#04AA6D] hover:bg-[#028A58] text-white p-2.5 rounded-full transition-colors">
+                            <button type="submit" aria-label="Search" className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#047857] hover:bg-[#065f46] text-white p-2.5 rounded-full transition-colors">
                                 <Search size={20} />
                             </button>
 
@@ -174,7 +181,7 @@ export default function LandingPage() {
                                             to={`${r.basePath}/${r.slug}`}
                                             className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50 text-left transition-colors border-b border-slate-100 last:border-0"
                                         >
-                                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded text-white ${r.courseName === 'DBMS' ? 'bg-[#04AA6D]' : 'bg-[#FF5722]'}`}>
+                                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded text-white ${r.courseName === 'DBMS' ? 'bg-[#047857]' : 'bg-[#c2410c]'}`}>
                                                 {r.courseName}
                                             </span>
                                             <div className="min-w-0">
@@ -201,13 +208,15 @@ export default function LandingPage() {
                     </div>
                 </section>
             </div>{/* end hero dark section */}
+            </main>
 
+            {showBelowFold && (<>
             {/* ══════════════ DBMS COURSE SHOWCASE ══════════════ */}
-            <section className="bg-[#f0fdf9] py-16 md:py-24">
+            <section className="bg-[#f0fdf9] py-16 md:py-24" style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 700px' }}>
                 <div className="max-w-7xl mx-auto px-4">
                     <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
                         <div className="flex-1 text-center lg:text-left">
-                            <div className="inline-block bg-[#04AA6D] text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
+                            <div className="inline-block bg-[#047857] text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
                                 Course 1
                             </div>
                             <h2 className="text-5xl sm:text-6xl md:text-7xl font-black text-slate-900 mb-3">DBMS</h2>
@@ -223,7 +232,7 @@ export default function LandingPage() {
                                 <span className="flex items-center gap-1"><MonitorPlay size={14} /> Animations</span>
                             </div>
                             <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                                <Link to="/dbms/what-is-dbms" className="px-6 py-3 bg-[#04AA6D] hover:bg-[#028A58] text-white font-bold rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                                <Link to="/dbms/what-is-dbms" className="px-6 py-3 bg-[#047857] hover:bg-[#065f46] text-white font-bold rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2">
                                     Start Learning <ArrowRight size={16} />
                                 </Link>
                                 <Link to="/dbms/dbms-learning-roadmap" className="px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-lg border-2 border-slate-200 transition-all">
@@ -249,7 +258,7 @@ export default function LandingPage() {
                                 <div className="p-6">
                                     <div className="text-center mb-4">
                                         <div className="text-sm font-bold text-slate-500 mb-1">Legacy: File System Mode</div>
-                                        <div className="text-xs text-slate-400">Goal: Find 'Student: John' in the pile.</div>
+                                        <div className="text-xs text-slate-600">Goal: Find 'Student: John' in the pile.</div>
                                     </div>
                                     <div className="flex items-center justify-between gap-4">
                                         <div className="flex-1 bg-slate-50 rounded-xl p-4 border border-slate-200">
@@ -270,7 +279,7 @@ export default function LandingPage() {
                                             <div className="p-2.5 space-y-2">
                                                 <div className="flex items-center justify-between gap-2">
                                                     <span className="text-[10px] text-emerald-700 font-medium">Status</span>
-                                                    <span className="text-[10px] font-bold text-amber-600 font-mono">IDLE</span>
+                                                    <span className="text-[10px] font-bold text-amber-800 font-mono">IDLE</span>
                                                 </div>
                                                 <div className="flex items-center justify-between gap-2">
                                                     <Clock size={10} className="text-emerald-600 shrink-0" />
@@ -280,7 +289,7 @@ export default function LandingPage() {
                                         </div>
                                     </div>
                                     <div className="mt-4 flex justify-center gap-3">
-                                        <Link to="/dbms/what-is-dbms" className="px-4 py-2 bg-[#04AA6D] text-white text-sm font-bold rounded-lg hover:bg-[#028A58] transition-colors">
+                                        <Link to="/dbms/what-is-dbms" className="px-4 py-2 bg-[#047857] text-white text-sm font-bold rounded-lg hover:bg-[#065f46] transition-colors">
                                             Try Interactive Demo →
                                         </Link>
                                     </div>
@@ -292,19 +301,19 @@ export default function LandingPage() {
             </section>
 
             {/* ══════════════ DSA COURSE SHOWCASE ══════════════ */}
-            <section className="bg-[#fff7ed] py-16 md:py-24">
+            <section className="bg-[#fff7ed] py-16 md:py-24" style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 700px' }}>
                 <div className="max-w-7xl mx-auto px-4">
                     <div className="flex flex-col lg:flex-row-reverse items-center gap-10 lg:gap-16">
                         <div className="flex-1 text-center lg:text-left">
-                            <div className="inline-block bg-[#FF5722] text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
+                            <div className="inline-block bg-[#c2410c] text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
                                 Course 2
                             </div>
                             <h2 className="text-5xl sm:text-6xl md:text-7xl font-black text-slate-900 mb-3">DSA</h2>
                             <p className="text-xl text-slate-600 font-medium mb-2">Data Structures & Algorithms</p>
-                            <p className="text-slate-500 mb-6 max-w-md mx-auto lg:mx-0">
+                            <p className="text-slate-600 mb-6 max-w-md mx-auto lg:mx-0">
                                 Visual guides to arrays, linked lists, stacks, queues, trees, hashing, and searching with interactive code visualizations and quizzes.
                             </p>
-                            <div className="flex items-center gap-3 text-sm text-slate-500 mb-8 justify-center lg:justify-start">
+                            <div className="flex items-center gap-3 text-sm text-slate-600 mb-8 justify-center lg:justify-start">
                                 <span className="flex items-center gap-1"><BookOpen size={14} /> 9 Modules</span>
                                 <span className="text-slate-300">•</span>
                                 <span className="flex items-center gap-1"><Layers size={14} /> 60 Topics</span>
@@ -312,7 +321,7 @@ export default function LandingPage() {
                                 <span className="flex items-center gap-1"><Binary size={14} /> Code Visuals</span>
                             </div>
                             <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                                <Link to="/dsa/module-1-time-space-complexity-1-time-complexity" className="px-6 py-3 bg-[#FF5722] hover:bg-[#E64A19] text-white font-bold rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                                <Link to="/dsa/module-1-time-space-complexity-1-time-complexity" className="px-6 py-3 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2">
                                     Start Learning <ArrowRight size={16} />
                                 </Link>
                                 <Link to="/dsa/roadmap-learning-path-learning-roadmap" className="px-6 py-3 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-lg border-2 border-slate-200 transition-all">
@@ -337,25 +346,25 @@ export default function LandingPage() {
                                     <div className="flex items-end justify-center gap-8">
                                         {/* Stack visualization */}
                                         <div className="flex flex-col items-center gap-1">
-                                            <div className="text-xs font-bold text-green-600 mb-1">PUSH(50)</div>
+                                            <div className="text-xs font-bold text-green-800 mb-1">PUSH(50)</div>
                                             <div className="w-24 h-9 bg-green-100 border-2 border-green-400 rounded flex items-center justify-center text-sm font-bold text-green-700">50</div>
                                             <div className="text-green-500 text-lg">↓</div>
                                         </div>
                                         <div className="flex flex-col items-center gap-0.5">
-                                            <div className="w-28 h-9 bg-teal-500 rounded flex items-center justify-center text-sm font-bold text-white">Element 40</div>
-                                            <div className="w-28 h-9 bg-teal-500 rounded flex items-center justify-center text-sm font-bold text-white">Element 30</div>
-                                            <div className="w-28 h-9 bg-teal-500 rounded flex items-center justify-center text-sm font-bold text-white">Element 20</div>
+                                            <div className="w-28 h-9 bg-teal-700 rounded flex items-center justify-center text-sm font-bold text-white">Element 40</div>
+                                            <div className="w-28 h-9 bg-teal-700 rounded flex items-center justify-center text-sm font-bold text-white">Element 30</div>
+                                            <div className="w-28 h-9 bg-teal-700 rounded flex items-center justify-center text-sm font-bold text-white">Element 20</div>
                                             <div className="w-28 h-2 bg-slate-300 rounded-b mt-1" />
-                                            <div className="text-[10px] text-slate-400 mt-1">LIFO: Last-In, First-Out</div>
+                                            <div className="text-[10px] text-slate-600 mt-1">LIFO: Last-In, First-Out</div>
                                         </div>
                                         <div className="flex flex-col items-center gap-1">
-                                            <div className="text-xs font-bold text-red-500 mb-1">POP() → 40</div>
-                                            <div className="w-24 h-9 bg-red-100 border-2 border-red-300 rounded flex items-center justify-center text-sm font-bold text-red-600">40</div>
+                                            <div className="text-xs font-bold text-red-700 mb-1">POP() → 40</div>
+                                            <div className="w-24 h-9 bg-red-100 border-2 border-red-300 rounded flex items-center justify-center text-sm font-bold text-red-800">40</div>
                                             <div className="text-red-400 text-lg">↑</div>
                                         </div>
                                     </div>
                                     <div className="mt-5 flex justify-center">
-                                        <Link to="/dsa/module-5-stacks-1-intro-terms" className="px-4 py-2 bg-[#FF5722] text-white text-sm font-bold rounded-lg hover:bg-[#E64A19] transition-colors">
+                                        <Link to="/dsa/module-5-stacks-1-intro-terms" className="px-4 py-2 bg-[#c2410c] text-white text-sm font-bold rounded-lg hover:bg-[#9a3412] transition-colors">
                                             Try Interactive Demo →
                                         </Link>
                                     </div>
@@ -367,7 +376,7 @@ export default function LandingPage() {
             </section>
 
             {/* ══════════════ WHY STUDY THE SKILL ══════════════ */}
-            <section className="bg-[#282A35] text-white py-16 md:py-20">
+            <section className="bg-[#282A35] text-white py-16 md:py-20" style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 500px' }}>
                 <div className="max-w-6xl mx-auto px-4">
                     <h2 className="text-3xl md:text-4xl font-black text-center mb-3">Why StudyTheSkill?</h2>
                     <p className="text-slate-400 text-center mb-12 max-w-xl mx-auto">Built for CS students who learn better with visuals, not just text.</p>
@@ -392,7 +401,7 @@ export default function LandingPage() {
             </section>
 
             {/* ══════════════ EXPLORE TOPICS ══════════════ */}
-            <section className="py-16 md:py-20 bg-white">
+            <section className="py-16 md:py-20 bg-white" style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 800px' }}>
                 <div className="max-w-6xl mx-auto px-4">
                     <h2 className="text-3xl md:text-4xl font-black text-center text-slate-900 mb-3">Explore All Topics</h2>
                     <p className="text-slate-500 text-center mb-8">Pick a module and start learning</p>
@@ -402,13 +411,13 @@ export default function LandingPage() {
                         <div className="inline-flex bg-slate-100 rounded-lg p-1">
                             <button
                                 onClick={() => setActiveCourseTab('dbms')}
-                                className={`px-6 py-2.5 rounded-md text-sm font-bold transition-all ${activeCourseTab === 'dbms' ? 'bg-[#04AA6D] text-white shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
+                                className={`px-6 py-2.5 rounded-md text-sm font-bold transition-all ${activeCourseTab === 'dbms' ? 'bg-[#047857] text-white shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
                             >
                                 <Database size={14} className="inline mr-1.5 -mt-0.5" /> DBMS
                             </button>
                             <button
                                 onClick={() => setActiveCourseTab('dsa')}
-                                className={`px-6 py-2.5 rounded-md text-sm font-bold transition-all ${activeCourseTab === 'dsa' ? 'bg-[#FF5722] text-white shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
+                                className={`px-6 py-2.5 rounded-md text-sm font-bold transition-all ${activeCourseTab === 'dsa' ? 'bg-[#c2410c] text-white shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
                             >
                                 <Binary size={14} className="inline mr-1.5 -mt-0.5" /> DSA
                             </button>
@@ -432,7 +441,7 @@ export default function LandingPage() {
                                             <h3 className="font-black text-slate-800 text-lg leading-tight">{mod.title}</h3>
                                             <ChevronRight size={18} className="text-slate-400 group-hover:translate-x-1 transition-transform mt-1 shrink-0" />
                                         </div>
-                                        <div className="text-xs text-slate-500 font-medium mb-3">
+                                        <div className="text-xs text-slate-700 font-medium mb-3">
                                             {mod.topics.length} {mod.topics.length === 1 ? 'topic' : 'topics'}
                                         </div>
                                         <div className="flex flex-wrap gap-1.5">
@@ -440,7 +449,7 @@ export default function LandingPage() {
                                                 <span key={t.id} className="text-[11px] bg-white/70 text-slate-600 px-2 py-0.5 rounded-full">{t.title}</span>
                                             ))}
                                             {mod.topics.length > 3 && (
-                                                <span className="text-[11px] text-slate-400 px-2 py-0.5">+{mod.topics.length - 3} more</span>
+                                                <span className="text-[11px] text-slate-600 px-2 py-0.5">+{mod.topics.length - 3} more</span>
                                             )}
                                         </div>
                                     </Link>
@@ -476,10 +485,10 @@ export default function LandingPage() {
                     <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4">Ready to Start?</h2>
                     <p className="text-slate-500 mb-8">Pick a course and begin your journey. No sign-up required.</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link to="/dbms/what-is-dbms" className="px-8 py-4 bg-[#04AA6D] hover:bg-[#028A58] text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center gap-2">
+                        <Link to="/dbms/what-is-dbms" className="px-8 py-4 bg-[#047857] hover:bg-[#065f46] text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center gap-2">
                             <Database size={20} /> Start DBMS Course
                         </Link>
-                        <Link to="/dsa/module-1-time-space-complexity-1-time-complexity" className="px-8 py-4 bg-[#FF5722] hover:bg-[#E64A19] text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center gap-2">
+                        <Link to="/dsa/module-1-time-space-complexity-1-time-complexity" className="px-8 py-4 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center gap-2">
                             <Binary size={20} /> Start DSA Course
                         </Link>
                     </div>
@@ -500,7 +509,7 @@ export default function LandingPage() {
                             <p className="text-sm text-slate-400 leading-relaxed">Free, interactive CS learning platform. Master DBMS & DSA through visual animations and quizzes.</p>
                         </div>
                         <div>
-                            <h4 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">DBMS Topics</h4>
+                            <h3 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">DBMS Topics</h3>
                             <ul className="space-y-2 text-sm text-slate-400">
                                 {[
                                     { t: 'What is DBMS?', s: 'what-is-dbms' },
@@ -515,7 +524,7 @@ export default function LandingPage() {
                             </ul>
                         </div>
                         <div>
-                            <h4 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">DSA Topics</h4>
+                            <h3 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">DSA Topics</h3>
                             <ul className="space-y-2 text-sm text-slate-400">
                                 {[
                                     { t: 'Time Complexity', s: 'module-1-time-space-complexity-1-time-complexity' },
@@ -530,7 +539,7 @@ export default function LandingPage() {
                             </ul>
                         </div>
                         <div>
-                            <h4 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">Resources</h4>
+                            <h3 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">Resources</h3>
                             <ul className="space-y-2 text-sm text-slate-400">
                                 <li><Link to="/dbms/dbms-learning-roadmap" className="hover:text-white transition-colors">DBMS Roadmap</Link></li>
                                 <li><Link to="/dsa/roadmap-learning-path-learning-roadmap" className="hover:text-white transition-colors">DSA Roadmap</Link></li>
@@ -538,11 +547,12 @@ export default function LandingPage() {
                             </ul>
                         </div>
                     </div>
-                    <div className="border-t border-white/10 pt-6 text-center text-xs text-slate-500">
+                    <div className="border-t border-white/10 pt-6 text-center text-xs text-slate-400">
                         © {new Date().getFullYear()} StudyTheSkill — Free CS Learning Platform. All rights reserved.
                     </div>
                 </div>
             </footer>
+            </>)}
         </div>
     );
 }
