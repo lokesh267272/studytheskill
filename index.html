@@ -2,14 +2,6 @@
 <html lang="en">
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX3DQK3E7"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-HEX3DQK3E7');
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -42,12 +34,16 @@
   <meta name="twitter:description"
     content="Master DBMS and Data Structures & Algorithms through hand-drawn visuals, interactive animations, and quizzes." />
 
-  <!-- Fonts -->
+  <!-- Fonts: preconnect early, load stylesheet non-blocking -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;900&family=Patrick+Hand&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;900&family=Patrick+Hand&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;900&family=Patrick+Hand&display=swap" rel="stylesheet"></noscript>
+
   <style>
     body {
+      margin: 0;
       background-color: #f8f9fa;
       background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
       background-size: 20px 20px;
@@ -57,25 +53,92 @@
       border: 2px solid #000;
       border-radius: 2px 255px 3px 25px / 255px 5px 225px 5px;
     }
+
+    /* Static hero shell — visible until React mounts */
+    #static-hero {
+      background: #0b1a2b;
+      color: #fff;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+    #static-hero nav {
+      height: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    #static-hero .hero-brand {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.025em;
+      background: linear-gradient(to right, #04AA6D, #2ecc71);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    #static-hero .hero-inner {
+      text-align: center;
+      padding: 4rem 1rem 6rem;
+      max-width: 56rem;
+      margin: 0 auto;
+    }
+    #static-hero h1 {
+      font-size: clamp(2.25rem, 5vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin: 0 0 1rem;
+      line-height: 1.1;
+    }
+    #static-hero h1 span {
+      background: linear-gradient(to right, #04AA6D, #2ecc71);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    #static-hero p {
+      font-size: clamp(1.125rem, 2vw, 1.25rem);
+      color: #86efac;
+      font-weight: 600;
+      margin: 0 auto 2rem;
+      max-width: 42rem;
+      line-height: 1.5;
+    }
   </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
-    "recharts": "https://esm.sh/recharts@^3.6.0",
-    "framer-motion": "https://esm.sh/framer-motion@^12.23.26"
-  }
-}
-</script>
 
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <!-- Static hero shell: paints immediately before JS loads, eliminated by React mount -->
+    <div id="static-hero">
+      <nav><span class="hero-brand">Study The Skill</span></nav>
+      <div class="hero-inner">
+        <h1>Learn <span>CS</span> Visually</h1>
+        <p>Free interactive DBMS &amp; DSA tutorials with hand-drawn visuals, step-by-step animations, and quizzes.</p>
+      </div>
+    </div>
+  </div>
   <script type="module" src="/src/main.tsx"></script>
+
+  <!-- Deferred Google Analytics: loads after first paint to avoid blocking LCP/FCP -->
+  <script>
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        var s = document.createElement('script');
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-HEX3DQK3E7';
+        s.async = true;
+        document.head.appendChild(s);
+        s.onload = function() {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-HEX3DQK3E7');
+        };
+      }, 100);
+    });
+  </script>
 </body>
 
 </html>

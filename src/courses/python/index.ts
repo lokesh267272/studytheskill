@@ -1,6 +1,5 @@
 import React from 'react';
 import { CourseConfig } from '../../types';
-import { PYTHON_COURSE_GOAL, PYTHON_COURSE_MODULES } from './data';
 import { PYTHON_SIDEBAR_MODULES } from './sidebarMeta';
 
 const LazyPythonTopicPage = React.lazy(() =>
@@ -16,14 +15,5 @@ export const pythonCourse: CourseConfig = {
     modules: PYTHON_SIDEBAR_MODULES,
     TopicPageComponent: LazyPythonTopicPage
 };
-
-export const PYTHON_VISUAL_SERIES = {
-    id: pythonCourse.id,
-    name: pythonCourse.name,
-    basePath: pythonCourse.basePath,
-    goal: PYTHON_COURSE_GOAL,
-    modules: PYTHON_SIDEBAR_MODULES,
-    contentModules: PYTHON_COURSE_MODULES
-} as const;
 
 export * from './types';
