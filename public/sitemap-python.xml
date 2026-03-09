@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Module 1: Getting Started -->
+  <url><loc>https://studytheskill.com/python-visual-series/what-is-programming/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/what-is-python/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/installing-python/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/running-python-interactive-mode/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/running-a-py-file/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/first-program-print-hello/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/understanding-syntax-indentation-basics/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/comments/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/practice-exercises/</loc></url>
+
+  <!-- Module 2: Variables & Memory -->
+  <url><loc>https://studytheskill.com/python-visual-series/what-is-memory/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/bits-and-bytes-storage/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/what-is-a-variable/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/variable-assignment/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/reassigning-variables/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/naming-rules/</loc></url>
+
+  <!-- Module 3: Data Types & Input -->
+  <url><loc>https://studytheskill.com/python-visual-series/int-data-type/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/float-data-type/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/string-data-type/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/boolean-data-type/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/type-conversion/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/reading-input-with-input/</loc></url>
+
+  <!-- Module 4: Operators -->
+  <url><loc>https://studytheskill.com/python-visual-series/arithmetic-operators/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/assignment-operators/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/comparison-operators/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/logical-operators/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/bitwise-operators/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/bitwise-lab-interactive/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/logical-lab-interactive/</loc></url>
+
+  <!-- Module 5: Conditionals -->
+  <url><loc>https://studytheskill.com/python-visual-series/if-else-statement/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/elif-statement/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/nested-if-else/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/interactive-conditional-operators/</loc></url>
+
+  <!-- Module 6: Loops -->
+  <url><loc>https://studytheskill.com/python-visual-series/for-loop/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/while-loop/</loc></url>
+
+  <!-- Module 7: Collections -->
+  <url><loc>https://studytheskill.com/python-visual-series/introduction-to-lists/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/python-list-methods/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/introduction-to-tuples/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/python-tuple-methods/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/introduction-to-sets/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/python-set-methods/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/introduction-to-dictionaries/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/python-dictionary-methods/</loc></url>
+
+  <!-- Module 8: Functions -->
+  <url><loc>https://studytheskill.com/python-visual-series/introduction-to-functions/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/function-parameters-arguments/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/the-return-statement/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/default-keyword-arguments/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/local-vs-global-scope/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/args-and-kwargs/</loc></url>
+
+  <!-- Module 9: OOP -->
+  <url><loc>https://studytheskill.com/python-visual-series/what-is-a-class/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/what-is-an-object/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/init-constructor/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/instance-variables/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/methods/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/the-self-keyword/</loc></url>
+  <url><loc>https://studytheskill.com/python-visual-series/classes-full-example/</loc></url>
+</urlset>
