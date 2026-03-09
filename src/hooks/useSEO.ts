@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 
 const SITE_NAME = 'StudyTheSkill';
+const BASE_URL = 'https://studytheskill.com';
 const DEFAULT_TITLE = `${SITE_NAME} – Learn DBMS & DSA with Interactive Visuals`;
 const DEFAULT_DESCRIPTION =
     'Master DBMS and Data Structures & Algorithms through hand-drawn visuals, interactive animations, and quizzes. Free, beginner-friendly CS learning platform.';
+const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`;
 
 interface SEOProps {
     title?: string;
@@ -36,13 +38,15 @@ export function useSEO({ title, description, path }: SEOProps = {}) {
         // Open Graph
         setMeta('og:title', fullTitle, true);
         setMeta('og:description', desc, true);
+        setMeta('og:image', DEFAULT_OG_IMAGE, true);
         if (path) {
-            setMeta('og:url', `https://studytheskill.com${path}`, true);
+            setMeta('og:url', `${BASE_URL}${path}`, true);
         }
 
         // Twitter
         setMeta('twitter:title', fullTitle);
         setMeta('twitter:description', desc);
+        setMeta('twitter:image', DEFAULT_OG_IMAGE);
 
         // Canonical
         if (path) {
@@ -60,8 +64,10 @@ export function useSEO({ title, description, path }: SEOProps = {}) {
             setMeta('description', DEFAULT_DESCRIPTION);
             setMeta('og:title', DEFAULT_TITLE, true);
             setMeta('og:description', DEFAULT_DESCRIPTION, true);
+            setMeta('og:image', DEFAULT_OG_IMAGE, true);
             setMeta('twitter:title', DEFAULT_TITLE);
             setMeta('twitter:description', DEFAULT_DESCRIPTION);
+            setMeta('twitter:image', DEFAULT_OG_IMAGE);
         };
     }, [title, description, path]);
 }

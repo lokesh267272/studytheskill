@@ -40,7 +40,7 @@ export const Sidebar: React.FC<Props> = ({
                 `}
             >
                 <div className="p-6 border-b-2 border-black bg-yellow-300 sticky top-0 z-10">
-                    <h1 className="text-2xl font-bold font-sans tracking-tight uppercase">{title}</h1>
+                    <div className="text-2xl font-bold font-sans tracking-tight uppercase">{title}</div>
                     <p className="text-xs font-mono mt-2">{subtitle}</p>
                 </div>
 
