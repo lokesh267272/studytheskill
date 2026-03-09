@@ -49,6 +49,13 @@ import ReturnStatementAnimation from './module8/ReturnStatementAnimation';
 import KeywordArgumentsAnimation from './module8/KeywordArgumentsAnimation';
 import ScopeAnimation from './module8/ScopeAnimation';
 import KwargsAnimation from './module8/kwargsAnimation';
+import ClassBlueprintAnimation from './module9/ClassBlueprintAnimation';
+import ObjectCreationAnimation from './module9/ObjectCreationAnimation';
+import InitConstructorAnimation from './module9/InitConstructorAnimation';
+import InstanceVariablesAnimation from './module9/InstanceVariablesAnimation';
+import MethodsAnimation from './module9/MethodsAnimation';
+import SelfKeywordAnimation from './module9/SelfKeywordAnimation';
+import ClassFullExampleAnimation from './module9/ClassFullExampleAnimation';
 
 const ANIMATION_REGISTRY: AnimationRegistry = {
     'instruction-flow': InstructionFlowAnimation,
@@ -99,7 +106,14 @@ const ANIMATION_REGISTRY: AnimationRegistry = {
     'return-statement-animation': ReturnStatementAnimation,
     'keyword-arguments-animation': KeywordArgumentsAnimation,
     'scope-animation': ScopeAnimation,
-    'kwargs-animation': KwargsAnimation
+    'kwargs-animation': KwargsAnimation,
+    'class-blueprint-animation': ClassBlueprintAnimation,
+    'object-creation-animation': ObjectCreationAnimation,
+    'init-constructor-animation': InitConstructorAnimation,
+    'instance-variables-animation': InstanceVariablesAnimation,
+    'methods-animation': MethodsAnimation,
+    'self-keyword-animation': SelfKeywordAnimation,
+    'class-full-example-animation': ClassFullExampleAnimation
 };
 
 

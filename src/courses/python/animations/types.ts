@@ -65,6 +65,15 @@ export type Module8AnimationType =
     | 'scope-animation'
     | 'kwargs-animation';
 
+export type Module9AnimationType =
+    | 'class-blueprint-animation'
+    | 'object-creation-animation'
+    | 'init-constructor-animation'
+    | 'instance-variables-animation'
+    | 'methods-animation'
+    | 'self-keyword-animation'
+    | 'class-full-example-animation';
+
 export type PythonAnimationType =
     | Module1AnimationType
     | Module2AnimationType
@@ -74,6 +83,7 @@ export type PythonAnimationType =
     | Module6AnimationType
     | Module7AnimationType
     | Module8AnimationType
+    | Module9AnimationType
     | (string & {});
 
 export interface AnimationRendererProps {
