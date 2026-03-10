@@ -1,6 +1,0 @@
-{
-  "/dbms/[topicSlug]/page": "app/dbms/[topicSlug]/page.js",
-  "/dsa/[topicSlug]/page": "app/dsa/[topicSlug]/page.js",
-  "/page": "app/page.js",
-  "/python-visual-series/[topicSlug]/page": "app/python-visual-series/[topicSlug]/page.js"
-}
