@@ -11,7 +11,7 @@ R.c("server/chunks/ssr/[root-of-the-server]__bd6ce1ec._.js")
 R.c("server/chunks/ssr/a5dbb_next_dist_client_components_9b6fc015._.js")
 R.c("server/chunks/ssr/a5dbb_next_dist_client_components_builtin_forbidden_12115304.js")
 R.c("server/chunks/ssr/a5dbb_next_dist_client_components_builtin_unauthorized_eb2a9af3.js")
-R.c("server/chunks/ssr/studytheskill-next_src_bbdc42eb._.js")
+R.c("server/chunks/ssr/studytheskill-next_src_8f17e57d._.js")
 R.c("server/chunks/ssr/studytheskill-next__next-internal_server_app_dbms_page_actions_00d3ac84.js")
 R.m(80709)
 module.exports=R.m(80709).exports
