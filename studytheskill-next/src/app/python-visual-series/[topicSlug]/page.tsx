@@ -1,9 +1,26 @@
-export default function PythonTopicPage({ params }: { params: { topicSlug: string } }) {
-    return (
-        <div className="p-8">
-            <h1 className="text-2xl font-bold text-slate-800 mb-2">Python Topic</h1>
-            <p className="text-slate-500 font-mono text-sm">Slug: {params.topicSlug}</p>
-            <p className="text-slate-400 mt-4 text-sm">Topic content will be migrated in Phase 5.</p>
-        </div>
+import type { Metadata } from 'next';
+import { PYTHON_SIDEBAR_MODULES } from '@/courses/python/sidebarMeta';
+import { PythonTopicPage } from '@/courses/python/pages/TopicPage';
+
+export function generateStaticParams() {
+    return PYTHON_SIDEBAR_MODULES.flatMap(m =>
+        m.topics.map(t => ({ topicSlug: t.slug! }))
     );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ topicSlug: string }> }): Promise<Metadata> {
+    const { topicSlug } = await params;
+    const topic = PYTHON_SIDEBAR_MODULES
+        .flatMap(m => m.topics)
+        .find(t => t.slug === topicSlug);
+    if (!topic) return {};
+    return {
+        title: `${topic.title} – Python Visual Series`,
+        description: `Learn ${topic.title} in Python — interactive animations, code editor, and visual explanations.`,
+        openGraph: { title: topic.title, url: `/python-visual-series/${topic.slug}` },
+    };
+}
+
+export default function PythonTopicRoute() {
+    return <PythonTopicPage />;
 }

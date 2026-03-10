@@ -1,3 +1,0 @@
-module.exports=[77804,a=>{a.n(a.i(21224))},68300,a=>{a.n(a.i(48081))},90305,a=>{a.n(a.i(63561))},82933,a=>{a.n(a.i(95183))},5679,a=>{a.n(a.i(25312))},36144,a=>{a.n(a.i(97080))},39952,a=>{"use strict";a.i(39143);var b=a.i(25182),c=a.i(45538);function d(){(0,b.redirect)(`/dsa/${c.DSA_SIDEBAR_MODULES[0].topics[0].slug}`)}a.s(["default",()=>d])}];
-
-//# sourceMappingURL=studytheskill-next_d72652ab._.js.map
