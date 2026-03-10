@@ -1,3 +1,0 @@
-module.exports=[21224,a=>{"use strict";var b=a.i(58942);function c({children:a}){return(0,b.jsx)("html",{lang:"en",children:(0,b.jsx)("body",{children:a})})}a.s(["default",()=>c,"metadata",0,{title:"StudyTheSkill – Learn DBMS & DSA with Interactive Visuals",description:"Master DBMS and Data Structures & Algorithms through hand-drawn visuals, interactive animations, and quizzes. Free, beginner-friendly CS learning platform."}])}];
-
-//# sourceMappingURL=studytheskill-next_src_app_layout_tsx_3c722ea6._.js.map
