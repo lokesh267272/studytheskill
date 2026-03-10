@@ -36,10 +36,64 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 }
 
 
+// Validate ../../src/app/dbms/[topicSlug]/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/dbms/[topicSlug]">> = Specific
+  const handler = {} as typeof import("../../src/app/dbms/[topicSlug]/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/dbms/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/dbms">> = Specific
+  const handler = {} as typeof import("../../src/app/dbms/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/dsa/[topicSlug]/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/dsa/[topicSlug]">> = Specific
+  const handler = {} as typeof import("../../src/app/dsa/[topicSlug]/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/dsa/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/dsa">> = Specific
+  const handler = {} as typeof import("../../src/app/dsa/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/">> = Specific
   const handler = {} as typeof import("../../src/app/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/python-visual-series/[topicSlug]/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/python-visual-series/[topicSlug]">> = Specific
+  const handler = {} as typeof import("../../src/app/python-visual-series/[topicSlug]/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/python-visual-series/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/python-visual-series">> = Specific
+  const handler = {} as typeof import("../../src/app/python-visual-series/page.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check
@@ -51,10 +105,37 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 
 
 
+// Validate ../../src/app/dbms/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/dbms">> = Specific
+  const handler = {} as typeof import("../../src/app/dbms/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/dsa/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/dsa">> = Specific
+  const handler = {} as typeof import("../../src/app/dsa/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/layout.tsx
 {
   type __IsExpected<Specific extends LayoutConfig<"/">> = Specific
   const handler = {} as typeof import("../../src/app/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/python-visual-series/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/python-visual-series">> = Specific
+  const handler = {} as typeof import("../../src/app/python-visual-series/layout.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

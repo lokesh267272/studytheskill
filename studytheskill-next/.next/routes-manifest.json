@@ -20,7 +20,32 @@
     "afterFiles": [],
     "fallback": []
   },
-  "dynamicRoutes": [],
+  "dynamicRoutes": [
+    {
+      "page": "/dbms/[topicSlug]",
+      "regex": "^/dbms/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtopicSlug": "nxtPtopicSlug"
+      },
+      "namedRegex": "^/dbms/(?<nxtPtopicSlug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/dsa/[topicSlug]",
+      "regex": "^/dsa/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtopicSlug": "nxtPtopicSlug"
+      },
+      "namedRegex": "^/dsa/(?<nxtPtopicSlug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/python-visual-series/[topicSlug]",
+      "regex": "^/python\\-visual\\-series/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtopicSlug": "nxtPtopicSlug"
+      },
+      "namedRegex": "^/python\\-visual\\-series/(?<nxtPtopicSlug>[^/]+?)(?:/)?$"
+    }
+  ],
   "staticRoutes": [
     {
       "page": "/",
@@ -39,6 +64,24 @@
       "regex": "^/_not\\-found(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/dbms",
+      "regex": "^/dbms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dbms(?:/)?$"
+    },
+    {
+      "page": "/dsa",
+      "regex": "^/dsa(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dsa(?:/)?$"
+    },
+    {
+      "page": "/python-visual-series",
+      "regex": "^/python\\-visual\\-series(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/python\\-visual\\-series(?:/)?$"
     }
   ],
   "dataRoutes": [],

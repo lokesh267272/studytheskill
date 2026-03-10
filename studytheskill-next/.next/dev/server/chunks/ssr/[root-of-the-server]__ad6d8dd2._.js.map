@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 18, "column": 0}, "map": {"version":3,"sources":["file:///workspace/studytheskill-next/src/app/python-visual-series/page.tsx"],"sourcesContent":["import { redirect } from 'next/navigation';\nimport { PYTHON_SIDEBAR_MODULES } from '@/courses/python/sidebarMeta';\n\nexport default function PythonIndexPage() {\n    redirect(`/python-visual-series/${PYTHON_SIDEBAR_MODULES[0].topics[0].slug}`);\n}\n"],"names":[],"mappings":";;;;AAAA;AAAA;AACA;;;AAEe,SAAS;IACpB,IAAA,0NAAQ,EAAC,CAAC,sBAAsB,EAAE,0LAAsB,CAAC,EAAE,CAAC,MAAM,CAAC,EAAE,CAAC,IAAI,EAAE;AAChF"}}]
+}

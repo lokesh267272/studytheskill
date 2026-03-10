@@ -1,0 +1,3 @@
+module.exports=[77804,a=>{a.n(a.i(21224))},68300,a=>{a.n(a.i(48081))},90305,a=>{a.n(a.i(63561))},82933,a=>{a.n(a.i(95183))},5679,a=>{a.n(a.i(25312))},36144,a=>{a.n(a.i(97080))},45392,a=>{"use strict";var b=a.i(58942);function c({params:a}){return(0,b.jsxs)("div",{className:"p-8",children:[(0,b.jsx)("h1",{className:"text-2xl font-bold text-slate-800 mb-2",children:"DSA Topic"}),(0,b.jsxs)("p",{className:"text-slate-500 font-mono text-sm",children:["Slug: ",a.topicSlug]}),(0,b.jsx)("p",{className:"text-slate-400 mt-4 text-sm",children:"Topic content will be migrated in Phase 5."})]})}a.s(["default",()=>c])}];
+
+//# sourceMappingURL=studytheskill-next_ced1e0a9._.js.map

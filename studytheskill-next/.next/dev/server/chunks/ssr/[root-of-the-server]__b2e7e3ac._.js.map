@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 18, "column": 0}, "map": {"version":3,"sources":["file:///workspace/studytheskill-next/src/app/dsa/page.tsx"],"sourcesContent":["import { redirect } from 'next/navigation';\nimport { DSA_SIDEBAR_MODULES } from '@/courses/dsa/sidebarMeta';\n\nexport default function DSAIndexPage() {\n    redirect(`/dsa/${DSA_SIDEBAR_MODULES[0].topics[0].slug}`);\n}\n"],"names":[],"mappings":";;;;AAAA;AAAA;AACA;;;AAEe,SAAS;IACpB,IAAA,0NAAQ,EAAC,CAAC,KAAK,EAAE,oLAAmB,CAAC,EAAE,CAAC,MAAM,CAAC,EAAE,CAAC,IAAI,EAAE;AAC5D"}}]
+}

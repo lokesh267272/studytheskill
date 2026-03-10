@@ -1,5 +1,11 @@
 {
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
-  "/page": "/"
+  "/dbms/[topicSlug]/page": "/dbms/[topicSlug]",
+  "/dbms/page": "/dbms",
+  "/dsa/[topicSlug]/page": "/dsa/[topicSlug]",
+  "/dsa/page": "/dsa",
+  "/page": "/",
+  "/python-visual-series/[topicSlug]/page": "/python-visual-series/[topicSlug]",
+  "/python-visual-series/page": "/python-visual-series"
 }

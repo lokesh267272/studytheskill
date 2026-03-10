@@ -1,0 +1,3 @@
+module.exports=[77804,a=>{a.n(a.i(21224))},68300,a=>{a.n(a.i(48081))},90305,a=>{a.n(a.i(63561))},82933,a=>{a.n(a.i(95183))},5679,a=>{a.n(a.i(25312))},60897,a=>{a.n(a.i(22803))},17207,a=>{"use strict";a.i(39143);var b=a.i(25182),c=a.i(87637);function d(){(0,b.redirect)(`/python-visual-series/${c.PYTHON_SIDEBAR_MODULES[0].topics[0].slug}`)}a.s(["default",()=>d])}];
+
+//# sourceMappingURL=studytheskill-next_e8fb88b2._.js.map

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 18, "column": 0}, "map": {"version":3,"sources":["file:///workspace/studytheskill-next/src/app/dsa/%5BtopicSlug%5D/page.tsx"],"sourcesContent":["export default function DSATopicPage({ params }: { params: { topicSlug: string } }) {\n    return (\n        <div className=\"p-8\">\n            <h1 className=\"text-2xl font-bold text-slate-800 mb-2\">DSA Topic</h1>\n            <p className=\"text-slate-500 font-mono text-sm\">Slug: {params.topicSlug}</p>\n            <p className=\"text-slate-400 mt-4 text-sm\">Topic content will be migrated in Phase 5.</p>\n        </div>\n    );\n}\n"],"names":[],"mappings":";;;;;;AAAe,SAAS,aAAa,EAAE,MAAM,EAAqC;IAC9E,qBACI,uQAAC;QAAI,WAAU;;0BACX,uQAAC;gBAAG,WAAU;0BAAyC;;;;;;0BACvD,uQAAC;gBAAE,WAAU;;oBAAmC;oBAAO,OAAO,SAAS;;;;;;;0BACvE,uQAAC;gBAAE,WAAU;0BAA8B;;;;;;;;;;;;AAGvD"}}]
+}

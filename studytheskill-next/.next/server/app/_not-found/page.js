@@ -1,5 +1,5 @@
 var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/_not-found/page.js")
-R.c("server/chunks/ssr/studytheskill-next_2f6b5191._.js")
+R.c("server/chunks/ssr/studytheskill-next_83c9c9c5._.js")
 R.c("server/chunks/ssr/[root-of-the-server]__f2182507._.js")
 R.c("server/chunks/ssr/a5dbb_next_dist_esm_build_templates_app-page_30460337.js")
 R.c("server/chunks/ssr/[root-of-the-server]__ac97c508._.js")
