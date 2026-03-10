@@ -1,0 +1,10 @@
+var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/_global-error/page.js")
+R.c("server/chunks/ssr/a5dbb_cb946a22._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__f2182507._.js")
+R.c("server/chunks/ssr/a5dbb_next_dist_2df5a8a8._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__44aa826a._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__5092b61b._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__9614ad50._.js")
+R.c("server/chunks/ssr/studytheskill-next__next-internal_server_app__global-error_page_actions_83deb3c3.js")
+R.m(33246)
+module.exports=R.m(33246).exports

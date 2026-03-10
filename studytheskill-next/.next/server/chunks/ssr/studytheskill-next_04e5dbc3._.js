@@ -1,0 +1,3 @@
+module.exports=[77804,a=>{a.n(a.i(21224))},68300,a=>{a.n(a.i(48081))},90305,a=>{a.n(a.i(63561))},82933,a=>{a.n(a.i(95183))},47284,a=>{"use strict";var b=a.i(58942);function c(){return(0,b.jsx)("div",{style:{display:"flex",alignItems:"center",justifyContent:"center",minHeight:"100vh"},children:(0,b.jsx)("h1",{children:"StudyTheSkill — Next.js Migration (Phase 0 ✓)"})})}a.s(["default",()=>c])}];
+
+//# sourceMappingURL=studytheskill-next_04e5dbc3._.js.map
