@@ -1,9 +1,26 @@
-export default function DSATopicPage({ params }: { params: { topicSlug: string } }) {
-    return (
-        <div className="p-8">
-            <h1 className="text-2xl font-bold text-slate-800 mb-2">DSA Topic</h1>
-            <p className="text-slate-500 font-mono text-sm">Slug: {params.topicSlug}</p>
-            <p className="text-slate-400 mt-4 text-sm">Topic content will be migrated in Phase 5.</p>
-        </div>
+import type { Metadata } from 'next';
+import { DSA_SIDEBAR_MODULES } from '@/courses/dsa/sidebarMeta';
+import { DSATopicPage } from '@/courses/dsa/pages/TopicPage';
+
+export function generateStaticParams() {
+    return DSA_SIDEBAR_MODULES.flatMap(m =>
+        m.topics.map(t => ({ topicSlug: t.slug! }))
     );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ topicSlug: string }> }): Promise<Metadata> {
+    const { topicSlug } = await params;
+    const topic = DSA_SIDEBAR_MODULES
+        .flatMap(m => m.topics)
+        .find(t => t.slug === topicSlug);
+    if (!topic) return {};
+    return {
+        title: `${topic.title} – DSA`,
+        description: `Learn ${topic.title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`,
+        openGraph: { title: topic.title, url: `/dsa/${topic.slug}` },
+    };
+}
+
+export default function DSATopicRoute() {
+    return <DSATopicPage />;
 }
