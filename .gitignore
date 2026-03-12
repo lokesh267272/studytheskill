@@ -24,4 +24,5 @@ dist-ssr
 *.sw?
 
 # Next.js build output
-studytheskill-next/.next/
+.next
+out/

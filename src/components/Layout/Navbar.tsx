@@ -1,6 +1,9 @@
+'use client';
+
 import React from 'react';
 import { Search, Menu, Code } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { COURSES } from '../../courses/registry';
 
 interface NavbarProps {
@@ -17,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     setIsSidebarCollapsed
 }) => {
     const [searchOpen, setSearchOpen] = React.useState(false);
-    const location = useLocation();
+    const pathname = usePathname() ?? '/';
 
     return (
         <div className="flex flex-col w-full z-50 sticky top-0">
@@ -39,7 +42,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </div>
 
                     <nav className="hidden md:flex gap-1 ml-4 h-full items-center">
-                        {/* Focus button moved to TopicViewer/DSATopicPage */}
                     </nav>
                 </div>
 
@@ -78,10 +80,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <Menu size={24} />
                     </button>
                     {COURSES.map((course) => {
-                        const isActive = location.pathname.startsWith(course.basePath);
+                        const isActive = pathname.startsWith(course.basePath);
                         return (
                             <Link
-                                to={course.basePath}
+                                href={course.basePath}
                                 key={course.id}
                                 className={`px-4 py-3 text-sm transition-colors font-bold block !text-white`}
                                 style={{

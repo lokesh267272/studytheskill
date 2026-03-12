@@ -1,32 +1,33 @@
+"use client";
+
 import React, { useState } from 'react';
-import { useParams, Navigate, useNavigate, useOutletContext } from 'react-router-dom';
+import { useParams, useRouter } from 'next/navigation';
 import { contentData } from '../data/data';
 import { SectionType } from '../types';
-import { LayoutContextType } from '../../../types';
+import { useLayoutContext } from '../../../components/CourseLayout';
 import { QuizComponent } from '../components/Quiz';
 import { motion } from 'framer-motion';
 import { SketchyButton, SketchyBox, TeacherNote } from '../../../components/Controls/SketchyComponents';
 import { TopicHeadingBar } from '../../../components/TopicHeadingBar';
 import { ConceptDefinitionSection } from '../../../components/ConceptDefinitionSection';
-import { useSEO } from '../../../hooks/useSEO';
 import {
     PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, ChevronRight,
     Lightbulb, AlertTriangle, CheckCircle2, Languages
 } from 'lucide-react';
 
-// Helper to slugify text (must match dsaMeta.ts logic)
 const slugify = (text: string) => {
     return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 };
 
 export const DSATopicPage = () => {
-    const { topicSlug } = useParams();
-    const navigate = useNavigate();
-    const { isSidebarCollapsed, setIsSidebarCollapsed, sidebarOpen, setSidebarOpen } = useOutletContext<LayoutContextType>();
-    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+    const params = useParams();
+    const topicSlug = params?.topicSlug as string | undefined;
+    const router = useRouter();
+    const { isSidebarCollapsed, setIsSidebarCollapsed, sidebarOpen, setSidebarOpen } = useLayoutContext();
+    const [isMobile, setIsMobile] = useState(false);
 
-    // Update mobile state on resize
     React.useEffect(() => {
+        setIsMobile(window.innerWidth < 768);
         const handleResize = () => {
             setIsMobile(window.innerWidth < 768);
         };
@@ -34,26 +35,18 @@ export const DSATopicPage = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // Find section index by slug
     const currentSectionIndex = contentData.findIndex(section =>
         slugify(section.module + '-' + (section.shortTitle || section.title)) === topicSlug
     );
     const currentSection = contentData[currentSectionIndex];
 
-    // Dynamic SEO
-    const currentSlug = currentSection
-        ? slugify(currentSection.module + '-' + (currentSection.shortTitle || currentSection.title))
-        : '';
-    useSEO(currentSection ? {
-        title: `${currentSection.title} – ${currentSection.module}`,
-        description: `Learn ${currentSection.title} in ${currentSection.module}. Interactive visuals, code examples, and quizzes on StudyTheSkill.`,
-        path: `/dsa/${currentSlug}/`,
-    } : {});
-
     if (!currentSection && !topicSlug) {
         const firstSection = contentData[0];
         const firstSlug = slugify(firstSection.module + '-' + (firstSection.shortTitle || firstSection.title));
-        return <Navigate to={`/dsa/${firstSlug}`} replace />;
+        if (typeof window !== 'undefined') {
+            window.location.href = `/dsa/${firstSlug}`;
+        }
+        return null;
     }
 
     const prevSection = currentSectionIndex > 0 ? contentData[currentSectionIndex - 1] : null;
@@ -61,7 +54,7 @@ export const DSATopicPage = () => {
 
     const navigateToSection = (section: typeof contentData[0]) => {
         const slug = slugify(section.module + '-' + (section.shortTitle || section.title));
-        navigate(`/dsa/${slug}`);
+        router.push(`/dsa/${slug}`);
         window.scrollTo(0, 0);
     };
 
@@ -70,7 +63,7 @@ export const DSATopicPage = () => {
             navigateToSection(nextSection);
         } else {
             alert("Congratulations! You have completed the entire DSA course!");
-            navigate('/dsa');
+            router.push('/dsa');
         }
     };
 
@@ -92,7 +85,6 @@ export const DSATopicPage = () => {
         const el = componentRef.current;
         if (!el) return;
 
-        // iOS Safari doesn't support the Fullscreen API — use CSS fallback
         const supportsFullscreen = !!(document.fullscreenEnabled ||
             (document as any).webkitFullscreenEnabled);
 
@@ -105,20 +97,17 @@ export const DSATopicPage = () => {
                     (el as any).webkitRequestFullscreen?.();
                 if (req) {
                     req.catch(() => {
-                        // Fallback to CSS if native fails
                         setIsFullscreen(true);
                     });
                     return;
                 }
             }
-            // CSS fallback (iOS)
             setIsFullscreen(true);
         } else {
             if (document.fullscreenElement || (document as any).webkitFullscreenElement) {
                 (document.exitFullscreen?.() ??
                     (document as any).webkitExitFullscreen?.());
             } else {
-                // CSS fallback exit
                 setIsFullscreen(false);
                 setIsSidebarCollapsed(previousSidebarState.current);
             }
@@ -142,14 +131,12 @@ export const DSATopicPage = () => {
         };
     }, []);
 
-    // Scroll to top when section changes while in Focus Mode
     React.useEffect(() => {
         if (isFullscreen && componentRef.current) {
             componentRef.current.scrollTo(0, 0);
         }
     }, [currentSection?.id, isFullscreen]);
 
-    // Render 404
     if (!currentSection) {
         return (
             <div className="p-8 text-center">
@@ -170,7 +157,6 @@ export const DSATopicPage = () => {
             ref={componentRef}
             className={isFullscreen ? 'bg-white overflow-y-auto fixed inset-0 z-[9999] h-screen w-screen' : ''}
         >
-            {/* Focus Mode Header */}
             {isFullscreen && (
                 <div className="bg-white/90 backdrop-blur-sm border-b border-slate-100 p-4 sticky top-0 z-50 shadow-sm">
                     <div className="max-w-7xl mx-auto pr-4 md:pr-48 text-center md:text-left">
@@ -184,11 +170,9 @@ export const DSATopicPage = () => {
                 </div>
             )}
 
-            {/* Floating Focus Mode Controls - Direct child of fullscreen element */}
             {isFullscreen && (
                 <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:top-6 md:right-6 md:left-auto md:translate-x-0 md:bottom-auto z-[100] flex items-center gap-3 bg-black/90 md:bg-white/10 p-2 rounded-full backdrop-blur-md border border-white/20 shadow-2xl animate-in fade-in zoom-in duration-300">
 
-                    {/* Previous Topic Button */}
                     {prevSection && (
                         <button
                             onClick={(e) => { e.stopPropagation(); navigateToSection(prevSection); }}
@@ -199,7 +183,6 @@ export const DSATopicPage = () => {
                         </button>
                     )}
 
-                    {/* Next Topic Button */}
                     {nextSection && (
                         <button
                             onClick={(e) => { e.stopPropagation(); navigateToSection(nextSection); }}
@@ -240,14 +223,11 @@ export const DSATopicPage = () => {
                 className={`max-w-7xl mx-auto p-3 md:p-8 lg:p-12 ${isFullscreen ? 'max-w-none pb-24 md:pb-12' : ''}`}
             >
 
-                {/* Top Navigation - Hidden in Focus Mode */}
                 {!isFullscreen && (
                     <div className="flex justify-between items-center mb-4 md:mb-6 flex-wrap gap-2">
                         <div className="flex items-center gap-2 md:gap-3 flex-wrap">
                             <SketchyButton
                                 onClick={() => {
-                                    // On mobile: toggle sidebar visibility
-                                    // On desktop: toggle sidebar collapse
                                     if (isMobile) {
                                         setSidebarOpen?.(!sidebarOpen);
                                     } else {
@@ -286,8 +266,6 @@ export const DSATopicPage = () => {
                     </div>
                 )}
 
-
-                {/* Title Header - Hidden in Focus Mode */}
                 {!isFullscreen && (
                     <TopicHeadingBar
                         moduleLabel={currentSection.module}
@@ -306,13 +284,10 @@ export const DSATopicPage = () => {
                     />
                 )}
 
-                {/* Main Content Area */}
                 {(!currentSection.definition && !currentSection.story) ? (
-                    /* Legacy / Simple Layout for old modules */
                     <div className="text-xl leading-relaxed text-slate-800 space-y-6">
                         {currentSection.content}
 
-                        {/* Legacy Quiz Render */}
                         {currentSection.mcqs && currentSection.mcqs.length > 0 && (
                             <div className="mt-12 pt-8 border-t-2 border-dashed border-gray-400">
                                 <h3 className="text-2xl font-bold mb-6 flex items-center">
@@ -324,19 +299,14 @@ export const DSATopicPage = () => {
                         )}
                     </div>
                 ) : (
-                    /* Single-Column Sequential Study Flow
-                       Order: Definition → Example → Whiteboard → Deep Dive → Why → Breakdown → Confusion → Exam → Hook → Quiz
-                       Rationale: visual before theory creates curiosity; deep dive then fills the gaps with full understanding */
                     <div className="max-w-4xl mx-auto space-y-6 md:space-y-10 lg:space-y-14">
 
-                        {/* ── 1. The Concept (Definition) ── */}
                         {displayDefinition && (
                             <ConceptDefinitionSection>
                                 {displayDefinition}
                             </ConceptDefinitionSection>
                         )}
 
-                        {/* ── 2. Quick Example ── */}
                         {displayExample && (
                             <section className="flex items-start gap-2 md:gap-3 bg-green-50 p-4 md:p-5 lg:p-6 rounded-lg md:rounded-xl border-2 border-dashed border-green-200">
                                 <Lightbulb className="text-green-600 shrink-0 mt-0.5 w-4 h-4 md:w-5 md:h-5" size={18} />
@@ -347,7 +317,6 @@ export const DSATopicPage = () => {
                             </section>
                         )}
 
-                        {/* ── 3. Interactive Whiteboard (visuals, animations, code) ── */}
                         {currentSection.content && (
                             <section>
                                 <div className="flex justify-between items-center mb-3 md:mb-5 flex-wrap gap-2">
@@ -360,11 +329,8 @@ export const DSATopicPage = () => {
                             </section>
                         )}
 
-                        {/* ── 4. Deep Dive / Story ── */}
                         {displayStory && (() => {
-                            // Parse story content: code blocks, inline code, bold, italic, bullet lists
                             const renderInline = (text: string) => {
-                                // Split by inline code, bold, italic — order matters
                                 return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((seg, j) => {
                                     if (seg.startsWith('`') && seg.endsWith('`')) {
                                         return <code key={j} className="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-sm font-mono">{seg.slice(1, -1)}</code>;
@@ -377,7 +343,6 @@ export const DSATopicPage = () => {
                                 });
                             };
 
-                            // Split by code blocks first
                             const blocks = displayStory.split(/(```[\s\S]*?```)/g);
 
                             return (
@@ -385,7 +350,6 @@ export const DSATopicPage = () => {
                                     <h3 className="text-[10px] md:text-xs font-black uppercase text-blue-500 mb-3 md:mb-4 tracking-[0.2em]">Deep Dive</h3>
                                     <div className="text-slate-700 text-sm md:text-base lg:text-lg leading-relaxed font-medium space-y-2 md:space-y-3">
                                         {blocks.map((block, bi) => {
-                                            // Code block
                                             if (block.startsWith('```') && block.endsWith('```')) {
                                                 const code = block.slice(3, -3).replace(/^\n/, '');
                                                 return (
@@ -394,7 +358,6 @@ export const DSATopicPage = () => {
                                                     </pre>
                                                 );
                                             }
-                                            // Regular text: split into lines and handle bullets + markdown tables
                                             const lines = block.split('\n');
                                             const elements: React.ReactNode[] = [];
                                             let bulletBuffer: string[] = [];
@@ -487,7 +450,6 @@ export const DSATopicPage = () => {
                             );
                         })()}
 
-                        {/* ── 5. Why It Matters ── */}
                         {displayWhy && (
                             <section className="bg-slate-50 p-4 md:p-5 lg:p-6 rounded-lg md:rounded-xl border border-slate-200">
                                 <h3 className="text-[10px] md:text-xs font-black uppercase text-slate-400 mb-2 md:mb-3 tracking-[0.2em]">Why It Matters</h3>
@@ -495,12 +457,11 @@ export const DSATopicPage = () => {
                             </section>
                         )}
 
-                        {/* ── 6. Breakdown (if any) ── */}
                         {currentSection.breakdown && (
                             <section>
                                 <h3 className="text-[10px] md:text-xs font-black uppercase text-slate-400 mb-3 md:mb-4 tracking-[0.2em]">Breakdown</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-                                    {currentSection.breakdown.map((item, idx) => (
+                                    {currentSection.breakdown.map((item: { label: string; text: string }, idx: number) => (
                                         <div key={idx} className="bg-white p-4 md:p-5 rounded-lg md:rounded-xl border border-slate-200 shadow-sm">
                                             <div className="font-bold text-slate-800 mb-1 text-sm md:text-base">{item.label}</div>
                                             <div className="text-slate-600 text-sm md:text-base leading-relaxed">{item.text}</div>
@@ -510,20 +471,18 @@ export const DSATopicPage = () => {
                             </section>
                         )}
 
-                        {/* ── 7. Don't Get Confused ── */}
                         {displayBelAngle && displayBelAngle.confusion && (
                             <TeacherNote>
                                 <div className="flex items-start gap-2 md:gap-4">
                                     <AlertTriangle className="w-5 h-5 md:w-7 md:h-7 text-blue-400 shrink-0 mt-0.5" />
                                     <div className="text-sm md:text-base lg:text-lg min-w-0 flex-1">
-                                        <span className="font-black block text-[10px] md:text-xs uppercase mb-1 tracking-widest opacity-60">Don't Get Confused!</span>
+                                        <span className="font-black block text-[10px] md:text-xs uppercase mb-1 tracking-widest opacity-60">Don&apos;t Get Confused!</span>
                                         {displayBelAngle.confusion}
                                     </div>
                                 </div>
                             </TeacherNote>
                         )}
 
-                        {/* ── 8. Exam Angle ── */}
                         {displayBelAngle && displayBelAngle.questionStyle && (
                             <SketchyBox className="!bg-yellow-50 !border-yellow-600 !p-4 md:!p-5 lg:!p-8">
                                 <div className="flex items-center gap-2 md:gap-3 mb-3 md:mb-5 border-b-2 border-yellow-200 pb-2 md:pb-3">
@@ -533,7 +492,7 @@ export const DSATopicPage = () => {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                                     <div>
                                         <div className="text-[9px] md:text-[10px] font-black text-yellow-800 uppercase mb-1.5 md:mb-2 tracking-widest">Typical Question:</div>
-                                        <p className="font-serif text-sm md:text-base lg:text-lg italic text-slate-800 leading-snug">"{displayBelAngle.questionStyle}"</p>
+                                        <p className="font-serif text-sm md:text-base lg:text-lg italic text-slate-800 leading-snug">&quot;{displayBelAngle.questionStyle}&quot;</p>
                                     </div>
                                     <div className="bg-white/60 p-3 md:p-4 rounded-lg border border-yellow-200 shadow-sm">
                                         <div className="text-[9px] md:text-[10px] font-black text-green-800 uppercase mb-1.5 md:mb-2 tracking-widest">Winning Answer:</div>
@@ -543,7 +502,6 @@ export const DSATopicPage = () => {
                             </SketchyBox>
                         )}
 
-                        {/* ── 9. Revision Hook ── */}
                         {displayRevisionHook && (
                             <div className="text-center px-2">
                                 <div className="inline-block border-2 border-dashed border-slate-300 p-4 md:p-5 lg:p-8 rounded-xl md:rounded-2xl bg-slate-50 shadow-inner max-w-full w-full">
@@ -555,7 +513,6 @@ export const DSATopicPage = () => {
                             </div>
                         )}
 
-                        {/* ── 10. Quiz ── */}
                         {currentSection.mcqs && currentSection.mcqs.length > 0 && (
                             <div className="pt-6 md:pt-8 border-t-4 border-black/10">
                                 <div className="flex items-center gap-2 md:gap-3 mb-4 md:mb-6 flex-wrap">

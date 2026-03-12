@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * LogicFlowLabInteractive
  * Interactive conditional logic visualizer — flow-diagram based execution

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, Lock, Zap, RefreshCcw, ArrowRight, Banknote, Database, AlertOctagon } from 'lucide-react';
@@ -86,17 +88,19 @@ const AtomicityDemo = ({ active }: { active: boolean }) => {
 
     useEffect(() => {
         if (!active) return;
-        let timeout: NodeJS.Timeout;
+        let cancelled = false;
+        const timers: NodeJS.Timeout[] = [];
 
         const cycle = () => {
+            if (cancelled) return;
             setStatus('start');
-            setTimeout(() => setStatus('transferring'), 1000);
-            setTimeout(() => setStatus('failed'), 2500); // Fail halfway
-            setTimeout(() => setStatus('rollback'), 3500); // Revert
-            setTimeout(cycle, 5000); // Loop
+            timers.push(setTimeout(() => setStatus('transferring'), 1000));
+            timers.push(setTimeout(() => setStatus('failed'), 2500));
+            timers.push(setTimeout(() => setStatus('rollback'), 3500));
+            timers.push(setTimeout(cycle, 5000));
         };
         cycle();
-        return () => clearTimeout(timeout);
+        return () => { cancelled = true; timers.forEach(clearTimeout); };
     }, [active]);
 
     return (

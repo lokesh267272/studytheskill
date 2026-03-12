@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * NestedIfElseAnimation — React component converted from standalone HTML.
  * 24-second animated cycle showing 3 scenarios through a code editor,

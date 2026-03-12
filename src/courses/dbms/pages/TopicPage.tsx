@@ -1,34 +1,31 @@
+"use client";
+
 import React from 'react';
-import { useParams, Navigate } from 'react-router-dom';
+import { useParams } from 'next/navigation';
 import { COURSE_MODULES } from '../data';
 import { TopicViewer } from './TopicViewer';
 import { RevisionView } from './RevisionView';
-import { useSEO } from '../../../hooks/useSEO';
 import { ErrorBoundary } from '../../../components/ErrorBoundary';
 
 export const TopicPage = () => {
-    const { topicSlug } = useParams();
+    const params = useParams();
+    const topicSlug = params?.topicSlug as string | undefined;
 
     if (topicSlug === 'revision') {
         return <RevisionView />;
     }
 
-    // Flatten topics to find the one matching the slug
     const allTopics = COURSE_MODULES.flatMap(m => m.topics);
     const foundTopic = allTopics.find(t => t.slug === topicSlug);
 
-    // Dynamic SEO
-    useSEO(foundTopic ? {
-        title: `${foundTopic.title} – DBMS`,
-        description: foundTopic.definition?.slice(0, 160),
-        path: `/dbms/${foundTopic.slug!}/`,
-    } : {});
-
     if (!foundTopic) {
-        // Fallback or 404. For now, redirect to first topic.
         const firstTopic = COURSE_MODULES[0].topics[0];
-        // Prevent infinite loop if URL is bad but valid
-        if (!topicSlug) return <Navigate to={`/dbms/${firstTopic.slug!}`} replace />;
+        if (!topicSlug) {
+            if (typeof window !== 'undefined') {
+                window.location.href = `/dbms/${firstTopic.slug!}`;
+            }
+            return null;
+        }
 
         return (
             <div className="p-8 text-center text-red-500">

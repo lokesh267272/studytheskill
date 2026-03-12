@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from 'framer-motion';
 import type { AnimationRegistry, AnimationRendererProps } from './types';
 import InstructionFlowAnimation from './module1/InstructionFlowAnimations';

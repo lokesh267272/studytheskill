@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, RefreshCcw } from 'lucide-react';
 import { SketchyButton } from '../../../../components/Controls/SketchyComponents';
