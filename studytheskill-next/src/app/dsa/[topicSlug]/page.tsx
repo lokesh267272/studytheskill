@@ -14,10 +14,28 @@ export async function generateMetadata({ params }: { params: Promise<{ topicSlug
         .flatMap(m => m.topics)
         .find(t => t.slug === topicSlug);
     if (!topic) return {};
+    
+    const url = `https://studytheskill.com/dsa/${topic.slug}`;
+    
     return {
         title: `${topic.title} – DSA`,
         description: `Learn ${topic.title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`,
-        openGraph: { title: topic.title, url: `/dsa/${topic.slug}` },
+        keywords: ['DSA', 'Data Structures', 'Algorithms', topic.title, 'Computer Science', 'Visualizations', 'Interview Prep'],
+        alternates: {
+            canonical: url
+        },
+        openGraph: {
+            title: `${topic.title} – DSA | StudyTheSkill`,
+            description: `Learn ${topic.title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`,
+            url: url,
+            type: 'article',
+            siteName: 'StudyTheSkill'
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: `${topic.title} – DSA`,
+            description: `Learn ${topic.title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`
+        }
     };
 }
 

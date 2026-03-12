@@ -386,51 +386,51 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
 ---
 
-### Phase 7 — Clean Up & Remove Old Dependencies
-
-**Goal:** Remove all Vite / react-router artifacts.
-
-| Step | Action | Details |
-|------|--------|---------|
-| 7.1 | Uninstall `react-router-dom` | `npm uninstall react-router-dom` |
-| 7.2 | Uninstall Vite deps | `npm uninstall vite @vitejs/plugin-react @tailwindcss/vite` |
-| 7.3 | Delete old files | `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx` |
-| 7.4 | Delete `src/components/MainLayout.tsx` | Replaced by `CourseLayout.tsx` + course-specific `layout.tsx` files |
-| 7.5 | Remove course `index.tsx` lazy wrappers | `src/courses/dbms/index.tsx`, `dsa/index.tsx`, `python/index.ts` — replace with simple `config.ts` exports (no `React.lazy`, no `TopicPageComponent`) |
-| 7.6 | Update `CourseConfig` type | Remove `TopicPageComponent` field — each course's page component is now referenced directly in its `[topicSlug]/page.tsx` |
-| 7.7 | Global search for `react-router` | Ensure zero remaining imports from `react-router-dom` |
-| 7.8 | Global search for `useSEO` | Ensure zero remaining calls |
-| 7.9 | Verify | `npm run build` succeeds with zero errors |
-
----
-
-### Phase 8 — Optimizations & Polish
+### Phase 7 — Optimizations & Polish
 
 **Goal:** Leverage Next.js features for performance.
 
 | Step | Action | Details |
 |------|--------|---------|
-| 8.1 | Add `next/image` | Replace any `<img>` tags with `<Image>` for automatic optimization (if applicable) |
-| 8.2 | Add `loading.tsx` files | Per-course loading skeletons in `src/app/dbms/[topicSlug]/loading.tsx` etc. |
-| 8.3 | Use `next/dynamic` for heavy components | Monaco editor, Pyodide, Recharts, XYFlow — load client-only with `{ ssr: false }` |
-| 8.4 | Add `not-found.tsx` | Custom 404 page at `src/app/not-found.tsx` |
-| 8.5 | Verify build output | `npm run build` — check page sizes, confirm static generation of topic pages |
-| 8.6 | Test SSR output | `curl -s http://localhost:3000/dbms/roadmap-to-dbms | head -100` — confirm content in HTML source |
+| 7.1 | Add `next/image` | Replace any `<img>` tags with `<Image>` for automatic optimization (if applicable) |
+| 7.2 | Add `loading.tsx` files | Per-course loading skeletons in `src/app/dbms/[topicSlug]/loading.tsx` etc. |
+| 7.3 | Use `next/dynamic` for heavy components | Monaco editor, Pyodide, Recharts, XYFlow — load client-only with `{ ssr: false }` |
+| 7.4 | Add `not-found.tsx` | Custom 404 page at `src/app/not-found.tsx` |
+| 7.5 | Verify build output | `npm run build` — check page sizes, confirm static generation of topic pages |
+| 7.6 | Test SSR output | `curl -s http://localhost:3000/dbms/roadmap-to-dbms | head -100` — confirm content in HTML source |
 
 ---
 
-### Phase 9 — Testing & Validation
+### Phase 8 — Testing & Validation
 
 | Step | Action | Details |
 |------|--------|---------|
-| 9.1 | Functional test | Every route from the old app works in the new app |
-| 9.2 | SSR verification | View source on topic pages — content appears in initial HTML |
-| 9.3 | SEO verification | Meta tags (title, description, OG, Twitter, canonical) correct per page |
-| 9.4 | Navigation test | Sidebar links, topic navigation, course switching all work |
-| 9.5 | Mobile test | Responsive sidebar, mobile viewport, touch interactions |
-| 9.6 | Performance test | Lighthouse score comparison (before/after) |
-| 9.7 | Build test | `npm run build` completes, `npm start` serves correctly |
-| 9.8 | Type check | `npx tsc --noEmit` passes |
+| 8.1 | Functional test | Every route from the old app works in the new app |
+| 8.2 | SSR verification | View source on topic pages — content appears in initial HTML |
+| 8.3 | SEO verification | Meta tags (title, description, OG, Twitter, canonical) correct per page |
+| 8.4 | Navigation test | Sidebar links, topic navigation, course switching all work |
+| 8.5 | Mobile test | Responsive sidebar, mobile viewport, touch interactions |
+| 8.6 | Performance test | Lighthouse score comparison (before/after) |
+| 8.7 | Build test | `npm run build` completes, `npm start` serves correctly |
+| 8.8 | Type check | `npx tsc --noEmit` passes |
+
+---
+
+### Phase 9 — Clean Up & Remove Old Dependencies
+
+**Goal:** Remove all Vite / react-router artifacts.
+
+| Step | Action | Details |
+|------|--------|---------|
+| 9.1 | Uninstall `react-router-dom` | `npm uninstall react-router-dom` |
+| 9.2 | Uninstall Vite deps | `npm uninstall vite @vitejs/plugin-react @tailwindcss/vite` |
+| 9.3 | Delete old files | `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx` |
+| 9.4 | Delete `src/components/MainLayout.tsx` | Replaced by `CourseLayout.tsx` + course-specific `layout.tsx` files |
+| 9.5 | Remove course `index.tsx` lazy wrappers | `src/courses/dbms/index.tsx`, `dsa/index.tsx`, `python/index.ts` — replace with simple `config.ts` exports (no `React.lazy`, no `TopicPageComponent`) |
+| 9.6 | Update `CourseConfig` type | Remove `TopicPageComponent` field — each course's page component is now referenced directly in its `[topicSlug]/page.tsx` |
+| 9.7 | Global search for `react-router` | Ensure zero remaining imports from `react-router-dom` |
+| 9.8 | Global search for `useSEO` | Ensure zero remaining calls |
+| 9.9 | Verify | `npm run build` succeeds with zero errors |
 
 ---
 
@@ -514,9 +514,9 @@ document.title = ...      →  (handled by metadata)
 | Phase 4 — Course Redirects | ~15 min | Three small files |
 | Phase 5 — Topic Pages | ~2 hours | Three courses × (page wrapper + component migration) |
 | Phase 6 — SEO Upgrades | ~30 min | Metadata exports, sitemap, robots |
-| Phase 7 — Cleanup | ~30 min | Remove old files, search for leftover imports |
-| Phase 8 — Optimizations | ~45 min | next/dynamic, next/image, loading states |
-| Phase 9 — Testing | ~1 hour | Thorough functional + SSR + SEO verification |
+| Phase 7 — Optimizations | ~45 min | next/dynamic, next/image, loading states |
+| Phase 8 — Testing | ~1 hour | Thorough functional + SSR + SEO verification |
+| Phase 9 — Cleanup | ~30 min | Remove all old code and Vite dependencies |
 | **Total** | **~7-8 hours** | |
 
 ---
@@ -547,13 +547,13 @@ Phase 5 (Topic Pages)        ← all content pages work with SSR
 Phase 6 (SEO)                ← metadata, sitemap, robots
     │
     ▼
-Phase 7 (Cleanup)            ← remove all old code
+Phase 7 (Optimizations)      ← polish
     │
     ▼
-Phase 8 (Optimizations)      ← polish
+Phase 8 (Testing)            ← verify everything
     │
     ▼
-Phase 9 (Testing)            ← verify everything
+Phase 9 (Cleanup)            ← remove all old code and Vite dependencies
 ```
 
 ---

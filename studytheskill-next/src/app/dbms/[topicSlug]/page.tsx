@@ -15,6 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ topicSlug
         return {
             title: 'DBMS Exam Revision – Flashcards & Checklist',
             description: 'Quick revision flashcards and confidence checklist for DBMS exam preparation.',
+            alternates: {
+                canonical: `https://studytheskill.com/dbms/revision`
+            }
         };
     }
 
@@ -22,10 +25,28 @@ export async function generateMetadata({ params }: { params: Promise<{ topicSlug
         .flatMap(m => m.topics)
         .find(t => t.slug === topicSlug);
     if (!topic) return {};
+    
+    const url = `https://studytheskill.com/dbms/${topic.slug}`;
+    
     return {
         title: `${topic.title} – DBMS`,
         description: `Learn ${topic.title} in DBMS — interactive visuals, animations, and quizzes.`,
-        openGraph: { title: topic.title, url: `/dbms/${topic.slug}` },
+        keywords: ['DBMS', 'Database Management Systems', topic.title, 'Computer Science', 'Interactive Learning', 'Visuals', 'Tutorial'],
+        alternates: {
+            canonical: url
+        },
+        openGraph: { 
+            title: `${topic.title} – DBMS | StudyTheSkill`, 
+            description: `Learn ${topic.title} in DBMS — interactive visuals, animations, and quizzes.`,
+            url: url,
+            type: 'article',
+            siteName: 'StudyTheSkill'
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: `${topic.title} – DBMS`,
+            description: `Learn ${topic.title} in DBMS — interactive visuals, animations, and quizzes.`
+        }
     };
 }
 
