@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex items-center justify-between bg-[#0b1a2b] h-[60px] px-4 text-white relative border-b border-white/15">
                 <div className="flex items-center gap-4">
 
-                    <div className="flex items-center gap-2 cursor-pointer group">
+                    <Link href="/" className="flex items-center gap-2 cursor-pointer group">
                         {/* Logo Placeholder */}
                         <div className="bg-gradient-to-br from-[#04AA6D] to-[#028A58] p-2 rounded-lg shadow-md group-hover:scale-110 transition-transform duration-300">
                             <Code size={28} className="text-white" />
@@ -137,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <span className="font-extrabold text-2xl tracking-wide sm:hidden bg-gradient-to-r from-[#04AA6D] to-[#2ecc71] bg-clip-text text-transparent font-sans">
                             STS
                         </span>
-                    </div>
+                    </Link>
 
                     <nav className="hidden md:flex gap-1 ml-4 h-full items-center">
                     </nav>

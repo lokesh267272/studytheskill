@@ -22,7 +22,7 @@ export default function LandingPage() {
     const pathname = usePathname() ?? '/';
     const [searchQuery, setSearchQuery] = useState('');
     const [searchFocused, setSearchFocused] = useState(false);
-    const [activeCourseTab, setActiveCourseTab] = useState<'dbms' | 'dsa'>('dbms');
+    const [activeCourseTab, setActiveCourseTab] = useState<'dbms' | 'dsa' | 'python'>('dbms');
     const [menuOpen, setMenuOpen] = useState(false);
 
     const allTopics = useMemo(() => {
@@ -378,6 +378,65 @@ export default function LandingPage() {
                 </div>
             </section>
 
+            {/* ══════════════ PYTHON COURSE SHOWCASE ══════════════ */}
+            <section className="bg-[#f0f4ff] py-16 md:py-24" style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 700px' }}>
+                <div className="max-w-7xl mx-auto px-4">
+                    <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+                        <div className="flex-1 text-center lg:text-left">
+                            <div className="inline-block bg-[#3776AB] text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
+                                Course 3
+                            </div>
+                            <h2 className="text-5xl sm:text-6xl md:text-7xl font-black text-slate-900 mb-3">Python</h2>
+                            <p className="text-xl text-slate-600 font-medium mb-2">Python Visual Series</p>
+                            <p className="text-slate-600 mb-6 max-w-md mx-auto lg:mx-0">
+                                Learn Python from scratch with interactive code editors, step-by-step visual animations, and hands-on practice exercises for every lesson.
+                            </p>
+                            <div className="flex items-center gap-3 text-sm text-slate-600 mb-8 justify-center lg:justify-start">
+                                <span className="flex items-center gap-1"><BookOpen size={14} /> 9 Modules</span>
+                                <span className="text-slate-300">•</span>
+                                <span className="flex items-center gap-1"><Code size={14} /> Live Editor</span>
+                                <span className="text-slate-300">•</span>
+                                <span className="flex items-center gap-1"><MonitorPlay size={14} /> Animations</span>
+                            </div>
+                            <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
+                                <Link href="/python-visual-series/what-is-programming" className="px-6 py-3 bg-[#3776AB] hover:bg-[#2b5f8e] text-white font-bold rounded-lg shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+                                    Start Learning <ArrowRight size={16} />
+                                </Link>
+                            </div>
+                        </div>
+
+                        {/* Python Preview Card */}
+                        <div className="flex-1 max-w-lg w-full">
+                            <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                                <div className="bg-slate-800 px-4 py-2.5 flex items-center gap-2">
+                                    <div className="flex gap-1.5">
+                                        <div className="w-3 h-3 rounded-full bg-red-400" />
+                                        <div className="w-3 h-3 rounded-full bg-yellow-400" />
+                                        <div className="w-3 h-3 rounded-full bg-green-400" />
+                                    </div>
+                                    <span className="text-xs text-slate-400 ml-2 font-mono">Python Live Editor</span>
+                                </div>
+                                <div className="p-6">
+                                    <div className="text-center font-bold text-lg text-slate-800 mb-4">Interactive Code Editor</div>
+                                    <div className="bg-slate-900 rounded-xl p-4 font-mono text-sm mb-4">
+                                        <div className="text-slate-500 text-xs mb-2"># Your first Python program</div>
+                                        <div><span className="text-blue-400">name</span><span className="text-white"> = </span><span className="text-green-400">&quot;World&quot;</span></div>
+                                        <div><span className="text-yellow-400">print</span><span className="text-white">(</span><span className="text-green-400">f&quot;Hello, </span><span className="text-blue-300">{'{name}'}</span><span className="text-green-400">!&quot;</span><span className="text-white">)</span></div>
+                                        <div className="mt-3 pt-3 border-t border-slate-700 text-slate-400 text-xs">Output:</div>
+                                        <div className="text-green-400">Hello, World!</div>
+                                    </div>
+                                    <div className="mt-2 flex justify-center">
+                                        <Link href="/python-visual-series/what-is-programming" className="px-4 py-2 bg-[#3776AB] text-white text-sm font-bold rounded-lg hover:bg-[#2b5f8e] transition-colors">
+                                            Try Interactive Demo →
+                                        </Link>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* ══════════════ WHY STUDY THE SKILL ══════════════ */}
             <section className="bg-[#282A35] text-white py-16 md:py-20" style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 500px' }}>
                 <div className="max-w-6xl mx-auto px-4">
@@ -423,6 +482,12 @@ export default function LandingPage() {
                                 className={`px-6 py-2.5 rounded-md text-sm font-bold transition-all ${activeCourseTab === 'dsa' ? 'bg-[#c2410c] text-white shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
                             >
                                 <Binary size={14} className="inline mr-1.5 -mt-0.5" /> DSA
+                            </button>
+                            <button
+                                onClick={() => setActiveCourseTab('python')}
+                                className={`px-6 py-2.5 rounded-md text-sm font-bold transition-all ${activeCourseTab === 'python' ? 'bg-[#3776AB] text-white shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
+                            >
+                                <Code size={14} className="inline mr-1.5 -mt-0.5" /> Python
                             </button>
                         </div>
                     </div>
@@ -494,6 +559,9 @@ export default function LandingPage() {
                         <Link href="/dsa/module-1-time-space-complexity-1-time-complexity" className="px-8 py-4 bg-[#c2410c] hover:bg-[#9a3412] text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center gap-2">
                             <Binary size={20} /> Start DSA Course
                         </Link>
+                        <Link href="/python-visual-series/what-is-programming" className="px-8 py-4 bg-[#3776AB] hover:bg-[#2b5f8e] text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center gap-2">
+                            <Code size={20} /> Start Python Course
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -538,6 +606,20 @@ export default function LandingPage() {
                                     { t: 'Hashing', s: 'module-8-hashing-1-introduction' },
                                 ].map(link => (
                                     <li key={link.s}><Link href={`/dsa/${link.s}`} className="hover:text-white transition-colors">{link.t}</Link></li>
+                                ))}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">Python Topics</h3>
+                            <ul className="space-y-2 text-sm text-slate-400">
+                                {[
+                                    { t: 'What is Programming?', s: 'what-is-programming' },
+                                    { t: 'What is Python?', s: 'what-is-python' },
+                                    { t: 'Variables & Memory', s: 'variables-and-memory' },
+                                    { t: 'Functions', s: 'functions-defining-calling' },
+                                    { t: 'Lists & Indexing', s: 'lists-and-indexing' },
+                                ].map(link => (
+                                    <li key={link.s}><Link href={`/python-visual-series/${link.s}`} className="hover:text-white transition-colors">{link.t}</Link></li>
                                 ))}
                             </ul>
                         </div>
