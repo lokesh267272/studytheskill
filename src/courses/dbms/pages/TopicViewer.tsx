@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useLayoutContext } from '../../../components/CourseLayout';
 import { Topic } from '../../../types';
 import { AnimationCanvas } from '../components/AnimationEngine/AnimationCanvas';
@@ -149,23 +150,25 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:top-6 md:right-6 md:left-auto md:translate-x-0 md:bottom-auto z-[100] flex items-center gap-3 bg-black/90 md:bg-white/10 p-2 rounded-full backdrop-blur-md border border-white/20 shadow-2xl animate-in fade-in zoom-in duration-300">
 
           {prevTopic && (
-            <button
-              onClick={(e) => { e.stopPropagation(); navigateToTopic(prevTopic.slug!); }}
+            <Link
+              onClick={(e) => { e.stopPropagation(); }}
+              href={`/dbms/${prevTopic.slug}`}
               className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
               title="Previous Topic"
             >
               <ChevronLeft size={24} />
-            </button>
+            </Link>
           )}
 
           {nextTopic && (
-            <button
-              onClick={(e) => { e.stopPropagation(); navigateToTopic(nextTopic.slug!); }}
+            <Link
+              onClick={(e) => { e.stopPropagation(); }}
+              href={`/dbms/${nextTopic.slug}`}
               className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
               title="Next Topic"
             >
               <ChevronRight size={24} />
-            </button>
+            </Link>
           )}
 
           {topic.telugu && (
@@ -203,7 +206,7 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
                     setIsSidebarCollapsed(!isSidebarCollapsed);
                   }
                 }}
-                className={`text-sm px-3 py-2 flex items-center gap-2 ${(isMobile ? sidebarOpen : isSidebarCollapsed) ? '!bg-blue-100' : ''}`}
+                className={`text-sm px-3 py-2 !inline-flex flex-row items-center whitespace-nowrap gap-2 ${(isMobile ? sidebarOpen : isSidebarCollapsed) ? '!bg-blue-100' : ''}`}
               >
                 {(isMobile ? sidebarOpen : isSidebarCollapsed) ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
                 <span className="hidden sm:inline">{(isMobile ? (sidebarOpen ? "Hide Contents" : "Show Contents") : (isSidebarCollapsed ? "Show Contents" : "Collapse Contents"))}</span>
@@ -211,21 +214,21 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
 
               <SketchyButton
                 onClick={toggleFullscreen}
-                className={`text-sm px-3 py-2 flex items-center gap-2 ${isFullscreen ? '!bg-blue-100' : ''}`}
+                className={`text-sm px-3 py-2 !inline-flex flex-row items-center whitespace-nowrap gap-2 ${isFullscreen ? '!bg-blue-100' : ''}`}
               >
                 {isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
                 <span className="hidden sm:inline">{isFullscreen ? "Exit Focus" : "Focus Mode"}</span>
               </SketchyButton>
 
               {prevTopic && (
-                <SketchyButton onClick={() => navigateToTopic(prevTopic.slug!)} className="text-sm px-4 py-2">
+                <SketchyButton href={`/dbms/${prevTopic.slug}`} className="text-sm px-4 py-2">
                   &lt;- Prev Topic
                 </SketchyButton>
               )}
             </div>
             <div>
               {nextTopic ? (
-                <SketchyButton onClick={() => navigateToTopic(nextTopic.slug!)} className="text-sm px-4 py-2">
+                <SketchyButton href={`/dbms/${nextTopic.slug}`} className="text-sm px-4 py-2">
                   Next Topic -&gt;
                 </SketchyButton>
               ) : <div />}

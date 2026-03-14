@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { contentData } from '../data/data';
 import { SectionType } from '../types';
 import { useLayoutContext } from '../../../components/CourseLayout';
@@ -52,9 +53,13 @@ export const DSATopicPage = () => {
     const prevSection = currentSectionIndex > 0 ? contentData[currentSectionIndex - 1] : null;
     const nextSection = currentSectionIndex < contentData.length - 1 ? contentData[currentSectionIndex + 1] : null;
 
-    const navigateToSection = (section: typeof contentData[0]) => {
+    const getSectionUrl = (section: typeof contentData[0]) => {
         const slug = slugify(section.module + '-' + (section.shortTitle || section.title));
-        router.push(`/dsa/${slug}`);
+        return `/dsa/${slug}`;
+    };
+
+    const navigateToSection = (section: typeof contentData[0]) => {
+        router.push(getSectionUrl(section));
         window.scrollTo(0, 0);
     };
 
@@ -174,23 +179,25 @@ export const DSATopicPage = () => {
                 <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:top-6 md:right-6 md:left-auto md:translate-x-0 md:bottom-auto z-[100] flex items-center gap-3 bg-black/90 md:bg-white/10 p-2 rounded-full backdrop-blur-md border border-white/20 shadow-2xl animate-in fade-in zoom-in duration-300">
 
                     {prevSection && (
-                        <button
-                            onClick={(e) => { e.stopPropagation(); navigateToSection(prevSection); }}
+                        <Link
+                            onClick={(e) => { e.stopPropagation(); }}
+                            href={getSectionUrl(prevSection)}
                             className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
                             title="Previous Topic"
                         >
                             <ChevronLeft size={24} />
-                        </button>
+                        </Link>
                     )}
 
                     {nextSection && (
-                        <button
-                            onClick={(e) => { e.stopPropagation(); navigateToSection(nextSection); }}
+                        <Link
+                            onClick={(e) => { e.stopPropagation(); }}
+                            href={getSectionUrl(nextSection)}
                             className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
                             title="Next Topic"
                         >
                             <ChevronRight size={24} />
-                        </button>
+                        </Link>
                     )}
 
                     {telugu && (
@@ -234,7 +241,7 @@ export const DSATopicPage = () => {
                                         setIsSidebarCollapsed(!isSidebarCollapsed);
                                     }
                                 }}
-                                className={`text-xs md:text-sm px-2 md:px-3 py-1.5 md:py-2 flex items-center gap-1 md:gap-2 ${(isMobile ? sidebarOpen : isSidebarCollapsed) ? '!bg-blue-100' : ''}`}
+                                className={`text-xs md:text-sm px-2 md:px-3 py-1.5 md:py-2 !inline-flex flex-row items-center whitespace-nowrap gap-1 md:gap-2 ${(isMobile ? sidebarOpen : isSidebarCollapsed) ? '!bg-blue-100' : ''}`}
                             >
                                 {(isMobile ? sidebarOpen : isSidebarCollapsed) ? <PanelLeftOpen size={14} className="md:w-4 md:h-4" /> : <PanelLeftClose size={14} className="md:w-4 md:h-4" />}
                                 <span className="hidden sm:inline">{(isMobile ? (sidebarOpen ? "Hide Contents" : "Show Contents") : (isSidebarCollapsed ? "Show Contents" : "Collapse Contents"))}</span>
@@ -242,14 +249,14 @@ export const DSATopicPage = () => {
 
                             <SketchyButton
                                 onClick={toggleFullscreen}
-                                className={`text-xs md:text-sm px-2 md:px-3 py-1.5 md:py-2 flex items-center gap-1 md:gap-2 ${isFullscreen ? '!bg-blue-100' : ''}`}
+                                className={`text-xs md:text-sm px-2 md:px-3 py-1.5 md:py-2 !inline-flex flex-row items-center whitespace-nowrap gap-1 md:gap-2 ${isFullscreen ? '!bg-blue-100' : ''}`}
                             >
                                 {isFullscreen ? <Minimize size={14} className="md:w-4 md:h-4" /> : <Maximize size={14} className="md:w-4 md:h-4" />}
                                 <span className="hidden sm:inline">{isFullscreen ? "Exit Focus" : "Focus Mode"}</span>
                             </SketchyButton>
 
                             {prevSection && (
-                                <SketchyButton onClick={() => navigateToSection(prevSection)} className="text-xs md:text-sm px-2 md:px-4 py-1.5 md:py-2">
+                                <SketchyButton href={getSectionUrl(prevSection)} className="text-xs md:text-sm px-2 md:px-4 py-1.5 md:py-2">
                                     <span className="hidden sm:inline">&lt;- Prev Topic</span>
                                     <span className="sm:hidden">&lt;-</span>
                                 </SketchyButton>
@@ -257,7 +264,7 @@ export const DSATopicPage = () => {
                         </div>
                         <div>
                             {nextSection ? (
-                                <SketchyButton onClick={() => navigateToSection(nextSection)} className="text-xs md:text-sm px-2 md:px-4 py-1.5 md:py-2">
+                                <SketchyButton href={getSectionUrl(nextSection)} className="text-xs md:text-sm px-2 md:px-4 py-1.5 md:py-2">
                                     <span className="hidden sm:inline">Next Topic -&gt;</span>
                                     <span className="sm:hidden">-&gt;</span>
                                 </SketchyButton>
