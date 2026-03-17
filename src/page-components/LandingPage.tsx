@@ -22,7 +22,7 @@ export default function LandingPage() {
     const pathname = usePathname() ?? '/';
     const [searchQuery, setSearchQuery] = useState('');
     const [searchFocused, setSearchFocused] = useState(false);
-    const [activeCourseTab, setActiveCourseTab] = useState<'dbms' | 'dsa' | 'python'>('dbms');
+    const [activeCourseTab, setActiveCourseTab] = useState<'dbms' | 'dsa' | 'python' | 'html'>('dbms');
     const [menuOpen, setMenuOpen] = useState(false);
 
     const allTopics = useMemo(() => {
@@ -506,6 +506,12 @@ export default function LandingPage() {
                                 >
                                     <Code size={14} className="inline mr-1.5 -mt-0.5" /> Python
                                 </button>
+                                <button
+                                    onClick={() => setActiveCourseTab('html')}
+                                    className={`px-6 py-2.5 rounded-md text-sm font-bold transition-all ${activeCourseTab === 'html' ? 'bg-[#E34F26] text-white shadow-md' : 'text-slate-600 hover:text-slate-900'}`}
+                                >
+                                    <Code size={14} className="inline mr-1.5 -mt-0.5" /> HTML
+                                </button>
                             </div>
                         </div>
 
@@ -579,6 +585,9 @@ export default function LandingPage() {
                             <Link href="/python-visual-series/what-is-programming" className="px-8 py-4 bg-[#3776AB] hover:bg-[#2b5f8e] text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center gap-2">
                                 <Code size={20} /> Start Python Course
                             </Link>
+                            <Link href="/html/introduction-to-html" className="px-8 py-4 bg-[#E34F26] hover:bg-[#c23a1a] text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center gap-2">
+                                <Code size={20} /> Start HTML Course
+                            </Link>
                         </div>
                     </div>
                 </section>
@@ -586,8 +595,8 @@ export default function LandingPage() {
                 {/* ══════════════ FOOTER ══════════════ */}
                 <footer className="bg-[#282A35] text-white">
                     <div className="max-w-6xl mx-auto px-4 py-12">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
-                            <div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-10">
+                            <div className="lg:col-span-2">
                                 <div className="flex items-center gap-2 mb-4">
                                     <div className="bg-gradient-to-br from-[#04AA6D] to-[#028A58] p-1.5 rounded-lg">
                                         <Code size={18} className="text-white" />
@@ -637,6 +646,18 @@ export default function LandingPage() {
                                         { t: 'Lists & Indexing', s: 'lists-and-indexing' },
                                     ].map(link => (
                                         <li key={link.s}><Link href={`/python-visual-series/${link.s}`} className="hover:text-white transition-colors">{link.t}</Link></li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">HTML Topics</h3>
+                                <ul className="space-y-2 text-sm text-slate-400">
+                                    {[
+                                        { t: 'Introduction to HTML', s: 'introduction-to-html' },
+                                        { t: 'The Skeleton: Mandatory Tags', s: 'the-skeleton-mandatory-tags' },
+                                        { t: 'Tags & Attributes', s: 'tags-and-attributes' },
+                                    ].map(link => (
+                                        <li key={link.s}><Link href={`/html/${link.s}`} className="hover:text-white transition-colors">{link.t}</Link></li>
                                     ))}
                                 </ul>
                             </div>
