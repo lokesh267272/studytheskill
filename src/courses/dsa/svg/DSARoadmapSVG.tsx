@@ -1,5 +1,5 @@
 import React from 'react';
-import DSARoadmapJSX from './dsaroadmap.tsx';
+import DSARoadmapJSX from './dsaroadmap';
 
 export const DSARoadmapSVG: React.FC = () => (
     <div className="w-full overflow-auto rounded-xl border-2 border-slate-200 bg-slate-50 shadow-inner">

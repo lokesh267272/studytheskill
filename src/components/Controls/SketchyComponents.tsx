@@ -1,10 +1,12 @@
 import React from 'react';
+import Link from 'next/link';
 
 interface Props {
   children: React.ReactNode;
   className?: string;
-  onClick?: () => void;
+  onClick?: (e?: any) => void;
   active?: boolean;
+  href?: string;
 }
 
 export const SketchyBox: React.FC<Props> = ({ children, className = '', onClick }) => (
@@ -16,19 +18,31 @@ export const SketchyBox: React.FC<Props> = ({ children, className = '', onClick 
   </div>
 );
 
-export const SketchyButton: React.FC<Props> = ({ children, className = '', onClick, active }) => (
-  <button
-    onClick={onClick}
-    className={`
+export const SketchyButton: React.FC<Props> = ({ children, className = '', onClick, active, href }) => {
+  const commonClasses = `
       px-4 py-2 font-bold transition-all duration-200
-      border-2 border-black rounded-sm
+      border-2 border-black rounded-sm inline-block
       ${active ? 'bg-yellow-200 shadow-none translate-y-1 translate-x-1' : 'bg-white shadow-sketch hover:-translate-y-0.5 hover:bg-slate-50'}
       ${className}
-    `}
-  >
-    {children}
-  </button>
-);
+    `;
+
+  if (href) {
+    return (
+      <Link href={href} className={commonClasses} onClick={onClick}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      onClick={onClick}
+      className={commonClasses}
+    >
+      {children}
+    </button>
+  );
+};
 
 export const SketchyHighlight: React.FC<{children: React.ReactNode, color?: string}> = ({ children, color = 'bg-yellow-200' }) => (
   <span className={`${color} px-1 mx-1 skew-x-[-10deg] inline-block border-b-2 border-black/10`}>

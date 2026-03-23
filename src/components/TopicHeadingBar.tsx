@@ -39,4 +39,3 @@ export const TopicHeadingBar: React.FC<TopicHeadingBarProps> = ({
         </div>
     );
 };
-

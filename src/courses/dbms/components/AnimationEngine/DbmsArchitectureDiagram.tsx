@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { Database, User, Server, ShieldCheck, Soup, Monitor } from 'lucide-react';
 import { motion } from 'framer-motion';

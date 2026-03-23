@@ -20,4 +20,3 @@ export const ConceptDefinitionSection: React.FC<ConceptDefinitionSectionProps> =
         </section>
     );
 };
-

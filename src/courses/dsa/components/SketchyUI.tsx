@@ -1,7 +1,8 @@
+"use client";
+
 import React from 'react';
 import { motion } from 'framer-motion';
 
-// A container that looks like a card with hand-drawn borders
 export const SketchCard: React.FC<{ children: React.ReactNode; className?: string; title?: string }> = ({ children, className = "", title }) => (
     <div className={`bg-white border-2 border-ink rounded-lg shadow-sketch p-3 sm:p-4 md:p-6 ${className}`}>
         {title && (
@@ -13,7 +14,6 @@ export const SketchCard: React.FC<{ children: React.ReactNode; className?: strin
     </div>
 );
 
-// A clickable button with press animation
 export const SketchButton: React.FC<{ onClick: () => void; children: React.ReactNode; variant?: 'primary' | 'danger' | 'neutral'; disabled?: boolean; className?: string }> = ({ onClick, children, variant = 'primary', disabled = false, className = "" }) => {
     let bgClass = 'bg-accent';
     if (variant === 'danger') bgClass = 'bg-danger';
@@ -33,7 +33,6 @@ export const SketchButton: React.FC<{ onClick: () => void; children: React.React
     );
 };
 
-// A badge for keywords
 export const Highlight: React.FC<{ children: React.ReactNode; color?: 'yellow' | 'red' | 'blue' }> = ({ children, color = 'yellow' }) => {
     const colors = {
         yellow: 'bg-highlight',

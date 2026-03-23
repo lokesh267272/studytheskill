@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * LogicalOperatorsLabInteractive
  * Interactive logical operator visualizer — and, or, not with boolean toggles,

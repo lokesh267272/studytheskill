@@ -1,10 +1,22 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FileText, Database, Search, X, Check, FolderOpen } from 'lucide-react';
 import { SketchyButton } from '../../../../components/Controls/SketchyComponents';
 
+function seededRandom(seed: number) {
+    const x = Math.sin(seed * 9301 + 49297) * 49979;
+    return x - Math.floor(x);
+}
+
+const FILE_POSITIONS = Array.from({ length: 12 }, (_, i) => ({
+    x: seededRandom(i * 3) * 200,
+    y: seededRandom(i * 3 + 1) * 200,
+    rotate: seededRandom(i * 3 + 2) * 40 - 20,
+}));
+
 export const DbmsVsFilesDiagram = ({ step }: { step: number }) => {
-    // Local state for the interactive demo within the diagram
     const [searchState, setSearchState] = useState<'idle' | 'searching' | 'found' | 'failed'>('idle');
     const [timer, setTimer] = useState(0);
 
@@ -67,14 +79,14 @@ export const DbmsVsFilesDiagram = ({ step }: { step: number }) => {
                                 className="absolute inset-0 p-4"
                             >
                                 {/* Scattered Files */}
-                                {[...Array(12)].map((_, i) => (
+                                {FILE_POSITIONS.map((pos, i) => (
                                     <motion.div
                                         key={i}
                                         className="absolute text-slate-400"
                                         initial={{
-                                            x: Math.random() * 200,
-                                            y: Math.random() * 200,
-                                            rotate: Math.random() * 40 - 20
+                                            x: pos.x,
+                                            y: pos.y,
+                                            rotate: pos.rotate,
                                         }}
                                         animate={searchState === 'searching' ? {
                                             scale: [1, 1.1, 1],

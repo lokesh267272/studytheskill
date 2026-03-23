@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * BitwiseLabInteractive
  * Interactive bitwise operator visualizer — bit toggling, 6 operators,

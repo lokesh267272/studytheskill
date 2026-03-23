@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from 'framer-motion';
 
 const TASKS = ['Print your name', 'Use a variable', 'Write an if block', 'Add a comment'];

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SketchButton } from './SketchyUI';
@@ -317,7 +319,7 @@ export const ArrayOperationsVisualizer: React.FC = () => {
         
         // 1. Identify elements to shift
         if (targetIndex < arr.length) {
-            const indicesToShift = [];
+            const indicesToShift: number[] = [];
             for(let i=targetIndex; i<arr.length; i++) indicesToShift.push(i);
             setShiftingIndices(indicesToShift);
             setMessage("Shifting elements right to make space... O(n)");
