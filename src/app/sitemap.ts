@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { COURSES } from '@/courses/registry';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://studytheskill.com';
 
