@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 
 /* ─── Desktop SVG (original zigzag layout: 900×1150) ─── */

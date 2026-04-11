@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { FLASHCARDS } from '../data';
 import { SketchyBox, SketchyButton } from '../../../components/Controls/SketchyComponents';

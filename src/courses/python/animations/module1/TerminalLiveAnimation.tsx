@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 
 /* ─── Desktop SVG (original: 950×600, wide terminal) ─── */

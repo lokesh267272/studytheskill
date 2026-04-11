@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 
 /* ─── Desktop SVG (original layout: 900×700, triangular flow) ─── */

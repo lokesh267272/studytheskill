@@ -1,5 +1,8 @@
+'use client';
+
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { Module, Topic } from '../../types';
 import { CheckSquare } from 'lucide-react';
 
@@ -10,8 +13,8 @@ interface Props {
     modules: Module[];
     title: React.ReactNode;
     subtitle?: string;
-    basePath: string; // e.g. /dbms or /dsa
-    revisionPath?: string; // Optional revision link
+    basePath: string;
+    revisionPath?: string;
 }
 
 export const Sidebar: React.FC<Props> = ({
@@ -24,7 +27,8 @@ export const Sidebar: React.FC<Props> = ({
     basePath,
     revisionPath
 }) => {
-    const { topicSlug } = useParams();
+    const params = useParams();
+    const topicSlug = params?.topicSlug as string | undefined;
 
     return (
         <>
@@ -55,7 +59,7 @@ export const Sidebar: React.FC<Props> = ({
                                 {module.topics.map((topic: Topic) => (
                                     <li key={topic.id}>
                                         <Link
-                                            to={`${basePath}/${topic.slug}`}
+                                            href={`${basePath}/${topic.slug}`}
                                             onClick={() => {
                                                 if (window.innerWidth < 768) onToggle();
                                             }}
@@ -77,7 +81,7 @@ export const Sidebar: React.FC<Props> = ({
                     {revisionPath && (
                         <div className="pt-4 border-t-2 border-dashed border-slate-300">
                             <Link
-                                to={revisionPath}
+                                href={revisionPath}
                                 onClick={() => {
                                     if (window.innerWidth < 768) onToggle();
                                 }}

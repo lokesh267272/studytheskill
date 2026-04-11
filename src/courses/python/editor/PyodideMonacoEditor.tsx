@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useCallback } from 'react';
 import Editor, { type OnMount } from '@monaco-editor/react';
 import { getPyodide } from './pyodideLoader';

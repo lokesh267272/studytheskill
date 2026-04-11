@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { MCQ } from '../types';
 import { SketchButton, SketchCard } from './SketchyUI';
@@ -8,13 +10,11 @@ export const QuizComponent: React.FC<{ mcqs: MCQ[], onComplete?: () => void }> =
     const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedOption, setSelectedOption] = useState<number | null>(null);
     const [showExplanation, setShowExplanation] = useState(false);
-    // Removed score state
 
     const handleOptionSelect = (index: number) => {
         if (selectedOption !== null) return;
         setSelectedOption(index);
         setShowExplanation(true);
-        // Removed score update logic
     };
 
     const nextQuestion = () => {

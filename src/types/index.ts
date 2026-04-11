@@ -27,7 +27,7 @@ export interface Topic {
     definition?: string;
     why?: string;
     example?: string;
-    story?: string; // New: Narrative deep dive
+    story?: string;
     revisionHook?: string;
     breakdown?: {
         label: string;
@@ -35,7 +35,6 @@ export interface Topic {
         icon?: string;
     }[];
     mcqs?: MCQ[];
-    // Allow course-specific extensions
     [key: string]: any;
 }
 
@@ -59,6 +58,5 @@ export interface CourseConfig {
     color: string;
     sidebarTitle: React.ReactNode;
     modules: Module[];
-    TopicPageComponent: React.ComponentType;
     revisionPath?: string;
 }

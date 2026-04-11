@@ -1,5 +1,5 @@
 import * as React from "react";
-const SVGComponent = (props) => (
+const SVGComponent = (props: React.SVGProps<SVGSVGElement>) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 2000 2300"
@@ -119,7 +119,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Choose a Language"}
+      {"Phase 1: Choose a Language"}
     </text>
     <rect
       x={120}
@@ -301,7 +301,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Programming Fundamentals"}
+      {"Phase 2: Programming Fundamentals"}
     </text>
     <rect
       x={120}
@@ -423,7 +423,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Basic Understanding"}
+      {"Phase 3: Basic Understanding"}
     </text>
     <rect
       x={120}
@@ -485,7 +485,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Basic Data Structures"}
+      {"Phase 4: Basic Data Structures"}
     </text>
     <rect
       x={120}
@@ -607,7 +607,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Algorithmic Complexity"}
+      {"Phase 5: Algorithmic Complexity"}
     </text>
     <rect
       x={120}
@@ -889,7 +889,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Sorting Algorithms"}
+      {"Phase 6: Sorting Algorithms"}
     </text>
     <rect
       x={120}
@@ -1031,7 +1031,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Search Algorithms"}
+      {"Phase 7: Search Algorithms"}
     </text>
     <rect
       x={120}
@@ -1093,7 +1093,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Graph Data Structures"}
+      {"Phase 8: Graph Data Structures"}
     </text>
     <rect
       x={1660}
@@ -1355,7 +1355,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Tree Data Structures"}
+      {"Phase 9: Tree Data Structures"}
     </text>
     <rect
       x={1660}
@@ -1617,7 +1617,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Advanced Data Structures"}
+      {"Phase 10: Advanced Data Structures"}
     </text>
     <rect
       x={1660}
@@ -1739,7 +1739,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Complex Data Structures"}
+      {"Phase 11: Complex Data Structures"}
     </text>
     <rect
       x={1660}
@@ -1841,7 +1841,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Indexing"}
+      {"Phase 12: Indexing"}
     </text>
     <rect
       x={1660}
@@ -1903,7 +1903,7 @@ const SVGComponent = (props) => (
       fill="#1e293b"
       textAnchor="middle"
     >
-      {"Problem Solving Techniques"}
+      {"Phase 13: Problem Solving Techniques"}
     </text>
     <rect
       x={1660}

@@ -1,6 +1,10 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
-import { useOutletContext, useNavigate } from 'react-router-dom';
-import { Topic, LayoutContextType } from '../../../types';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useLayoutContext } from '../../../components/CourseLayout';
+import { Topic } from '../../../types';
 import { AnimationCanvas } from '../components/AnimationEngine/AnimationCanvas';
 import { TeacherNote, SketchyHighlight, SketchyBox, SketchyButton } from '../../../components/Controls/SketchyComponents';
 import { Lightbulb, AlertTriangle, CheckCircle2, Languages, PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -13,15 +17,15 @@ interface Props {
 
 export const TopicViewer: React.FC<Props> = ({ topic }) => {
   const componentRef = React.useRef<HTMLDivElement>(null);
-  const navigate = useNavigate();
-  const { isSidebarCollapsed, setIsSidebarCollapsed, sidebarOpen, setSidebarOpen } = useOutletContext<LayoutContextType>();
+  const router = useRouter();
+  const { isSidebarCollapsed, setIsSidebarCollapsed, sidebarOpen, setSidebarOpen } = useLayoutContext();
   const [isTranslated, setIsTranslated] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [isMobile, setIsMobile] = useState(false);
   const isModule1 = topic.id.startsWith('t1-');
   const isModule2 = topic.id.startsWith('t2-');
 
-  // Update mobile state on resize
   useEffect(() => {
+    setIsMobile(window.innerWidth < 768);
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
     };
@@ -29,7 +33,6 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Reset translation when topic changes
   useEffect(() => {
     setIsTranslated(false);
   }, [topic.id]);
@@ -41,7 +44,6 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
     const el = componentRef.current;
     if (!el) return;
 
-    // iOS Safari doesn't support the Fullscreen API — use CSS fallback
     const supportsFullscreen = !!(document.fullscreenEnabled ||
       (document as any).webkitFullscreenEnabled);
 
@@ -54,20 +56,17 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
           (el as any).webkitRequestFullscreen?.();
         if (req) {
           req.catch(() => {
-            // Fallback to CSS if native fails
             setIsFullscreen(true);
           });
           return;
         }
       }
-      // CSS fallback (iOS)
       setIsFullscreen(true);
     } else {
       if (document.fullscreenElement || (document as any).webkitFullscreenElement) {
         (document.exitFullscreen?.() ??
           (document as any).webkitExitFullscreen?.());
       } else {
-        // CSS fallback exit
         setIsFullscreen(false);
         setIsSidebarCollapsed(previousSidebarState.current);
       }
@@ -91,7 +90,6 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
     };
   }, []);
 
-  // Scroll to top when topic changes while in Focus Mode
   useEffect(() => {
     if (isFullscreen && componentRef.current) {
       componentRef.current.scrollTo(0, 0);
@@ -99,30 +97,26 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
   }, [topic.id, isFullscreen]);
 
   const handleQuizComplete = () => {
-    // Find current topic index
     const allTopics = COURSE_MODULES.flatMap(m => m.topics);
     const currentIndex = allTopics.findIndex(t => t.id === topic.id);
 
-    // Navigate to next topic if exists
     if (currentIndex < allTopics.length - 1) {
       const nextTopic = allTopics[currentIndex + 1];
-      navigate(`/dbms/${nextTopic.slug}`);
+      router.push(`/dbms/${nextTopic.slug}`);
       window.scrollTo(0, 0);
     } else {
-      // End of course - maybe go back to home or show completion
       alert("Congratulations! You have completed the entire DBMS course!");
-      navigate('/dbms');
+      router.push('/dbms');
     }
   };
 
-  // Calculate Next/Prev Topics
   const allTopics = COURSE_MODULES.flatMap(m => m.topics);
   const currentIndex = allTopics.findIndex(t => t.id === topic.id);
   const prevTopic = currentIndex > 0 ? allTopics[currentIndex - 1] : null;
   const nextTopic = currentIndex < allTopics.length - 1 ? allTopics[currentIndex + 1] : null;
 
   const navigateToTopic = (slug: string) => {
-    navigate(`/dbms/${slug}`);
+    router.push(`/dbms/${slug}`);
     window.scrollTo(0, 0);
   };
 
@@ -140,7 +134,6 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
   return (
     <div ref={componentRef} className={isFullscreen ? 'bg-white overflow-y-auto fixed inset-0 z-[9999] h-screen w-screen' : ''}>
 
-      {/* Focus Mode Header */}
       {isFullscreen && (
         <div className="bg-white/90 backdrop-blur-sm border-b border-slate-100 p-4 sticky top-0 z-50 shadow-sm">
           <div className="max-w-7xl mx-auto pr-4 md:pr-48 text-center md:text-left">
@@ -153,33 +146,31 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
           </div>
         </div>
       )}
-      {/* Floating Focus Mode Controls - Direct child of fullscreen element */}
       {isFullscreen && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 md:top-6 md:right-6 md:left-auto md:translate-x-0 md:bottom-auto z-[100] flex items-center gap-3 bg-black/90 md:bg-white/10 p-2 rounded-full backdrop-blur-md border border-white/20 shadow-2xl animate-in fade-in zoom-in duration-300">
 
-          {/* Previous Topic Button */}
           {prevTopic && (
-            <button
-              onClick={(e) => { e.stopPropagation(); navigateToTopic(prevTopic.slug); }}
+            <Link
+              onClick={(e) => { e.stopPropagation(); }}
+              href={`/dbms/${prevTopic.slug}`}
               className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
               title="Previous Topic"
             >
               <ChevronLeft size={24} />
-            </button>
+            </Link>
           )}
 
-          {/* Next Topic Button */}
           {nextTopic && (
-            <button
-              onClick={(e) => { e.stopPropagation(); navigateToTopic(nextTopic.slug); }}
+            <Link
+              onClick={(e) => { e.stopPropagation(); }}
+              href={`/dbms/${nextTopic.slug}`}
               className="bg-white/10 md:bg-black/80 hover:bg-black text-white p-3 rounded-full flex items-center justify-center transition-all shadow-lg hover:scale-110 active:scale-95"
               title="Next Topic"
             >
               <ChevronRight size={24} />
-            </button>
+            </Link>
           )}
 
-          {/* Translate Button */}
           {topic.telugu && (
             <button
               onClick={(e) => { e.stopPropagation(); setIsTranslated(!isTranslated); }}
@@ -202,24 +193,20 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
         </div>
       )}
 
-      {/* Add padding bottom on mobile fullscreen to prevent content hidden behind controls */}
       <div className={`max-w-7xl mx-auto p-4 md:p-8 lg:p-12 ${isFullscreen ? 'max-w-none pb-24 md:pb-12' : ''}`}>
 
-        {/* Top Navigation - Hidden in Focus Mode */}
         {!isFullscreen && (
           <div className="flex justify-between items-center mb-6">
             <div className="flex items-center gap-3">
               <SketchyButton
                 onClick={() => {
-                  // On mobile: toggle sidebar visibility
-                  // On desktop: toggle sidebar collapse
                   if (isMobile) {
                     setSidebarOpen?.(!sidebarOpen);
                   } else {
                     setIsSidebarCollapsed(!isSidebarCollapsed);
                   }
                 }}
-                className={`text-sm px-3 py-2 flex items-center gap-2 ${(isMobile ? sidebarOpen : isSidebarCollapsed) ? '!bg-blue-100' : ''}`}
+                className={`text-sm px-3 py-2 !inline-flex flex-row items-center whitespace-nowrap gap-2 ${(isMobile ? sidebarOpen : isSidebarCollapsed) ? '!bg-blue-100' : ''}`}
               >
                 {(isMobile ? sidebarOpen : isSidebarCollapsed) ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
                 <span className="hidden sm:inline">{(isMobile ? (sidebarOpen ? "Hide Contents" : "Show Contents") : (isSidebarCollapsed ? "Show Contents" : "Collapse Contents"))}</span>
@@ -227,21 +214,21 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
 
               <SketchyButton
                 onClick={toggleFullscreen}
-                className={`text-sm px-3 py-2 flex items-center gap-2 ${isFullscreen ? '!bg-blue-100' : ''}`}
+                className={`text-sm px-3 py-2 !inline-flex flex-row items-center whitespace-nowrap gap-2 ${isFullscreen ? '!bg-blue-100' : ''}`}
               >
                 {isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
                 <span className="hidden sm:inline">{isFullscreen ? "Exit Focus" : "Focus Mode"}</span>
               </SketchyButton>
 
               {prevTopic && (
-                <SketchyButton onClick={() => navigateToTopic(prevTopic.slug)} className="text-sm px-4 py-2">
+                <SketchyButton href={`/dbms/${prevTopic.slug}`} className="text-sm px-4 py-2">
                   &lt;- Prev Topic
                 </SketchyButton>
               )}
             </div>
             <div>
               {nextTopic ? (
-                <SketchyButton onClick={() => navigateToTopic(nextTopic.slug)} className="text-sm px-4 py-2">
+                <SketchyButton href={`/dbms/${nextTopic.slug}`} className="text-sm px-4 py-2">
                   Next Topic -&gt;
                 </SketchyButton>
               ) : <div />}
@@ -249,7 +236,6 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
           </div>
         )}
 
-        {/* Title Header - Hidden in Focus Mode */}
         {!isFullscreen && (
           <div className="mb-10 border-b-4 border-black/10 pb-6 pr-12 md:pr-0 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
@@ -267,7 +253,6 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
               </div>
             </div>
 
-            {/* Translate Button for Module 1, 2, 3, 4, 5, 6 */}
             {topic.telugu && (
               <SketchyButton
                 onClick={() => setIsTranslated(!isTranslated)}
@@ -281,10 +266,8 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
           </div>
         )}
 
-        {/* Main Grid - Asymmetrical on Large Screens */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.8fr] gap-8 md:gap-12 items-start">
 
-          {/* Left Col: Theory - Sticky on large screens */}
           <div className="space-y-6 md:space-y-8 lg:sticky lg:top-8">
             <section className="bg-white p-4 md:p-6 rounded-xl border-2 border-slate-100 shadow-sm">
               <h3 className="text-sm font-black uppercase text-blue-500 mb-3 tracking-[0.2em]">The Concept</h3>
@@ -296,9 +279,7 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
               </div>
             </section>
 
-            {/* NEW: Story/Theory Section */}
             {displayStory && (() => {
-              // Parse story content: code blocks, inline code, bold, italic, bullet lists
               const renderInline = (text: string) => {
                 return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*)/g).map((seg, j) => {
                   if (seg.startsWith('`') && seg.endsWith('`')) {
@@ -382,12 +363,11 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
               </div>
             </section>
 
-            {/* Breakdown Section (for ACID etc) */}
             {topic.breakdown && (
               <section>
                 <h3 className="text-xs font-black uppercase text-slate-400 mb-2 tracking-[0.2em]">Breakdown</h3>
                 <div className="grid grid-cols-1 gap-3">
-                  {topic.breakdown.map((item, idx) => (
+                  {topic.breakdown.map((item: { label: string; text: string }, idx: number) => (
                     <div key={idx} className="bg-slate-50 p-4 rounded-lg border border-slate-200">
                       <div className="font-bold text-slate-800 mb-1">{item.label}</div>
                       <div className="text-slate-600 text-sm leading-snug">{item.text}</div>
@@ -398,20 +378,17 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
             )}
           </div>
 
-          {/* Right Col: Whiteboard - THE FOCUS AREA */}
           <div className="space-y-4 w-full min-w-0">
             <div className="flex justify-between items-center px-2">
               <h3 className="text-xs font-black uppercase text-slate-500 tracking-[0.3em]">Interactive Whiteboard</h3>
-              <span className="hidden md:inline text-[10px] font-mono text-slate-400 uppercase tracking-tighter">Click "Next" to build the model</span>
+              <span className="hidden md:inline text-[10px] font-mono text-slate-400 uppercase tracking-tighter">Click &quot;Next&quot; to build the model</span>
             </div>
             <AnimationCanvas type={topic.animationType} />
           </div>
         </div>
 
-        {/* Exam Section */}
         <div className="mt-16 space-y-10">
 
-          {/* Hide Exam Angle specifically for Module 1 topics */}
           {!isModule1 && (
             <SketchyBox className="!bg-yellow-50 !border-yellow-600 !p-6 md:!p-10">
               <div className="flex items-center gap-3 mb-6 border-b-2 border-yellow-200 pb-4">
@@ -422,7 +399,7 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div>
                   <div className="text-[10px] font-black text-yellow-800 uppercase mb-2 tracking-widest">Typical Question Pattern:</div>
-                  <p className="font-serif text-lg md:text-xl italic text-slate-800 leading-tight">"{topic.belAngle.questionStyle}"</p>
+                  <p className="font-serif text-lg md:text-xl italic text-slate-800 leading-tight">&quot;{topic.belAngle.questionStyle}&quot;</p>
                 </div>
                 <div className="bg-white/60 p-5 rounded-lg border border-yellow-200 shadow-sm">
                   <div className="text-[10px] font-black text-green-800 uppercase mb-2 tracking-widest">The Winning Answer:</div>
@@ -436,7 +413,7 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
             <div className="flex items-start gap-4">
               <AlertTriangle className="w-8 h-8 text-blue-400 shrink-0" />
               <div className="text-sm md:text-lg">
-                <span className="font-black block text-xs uppercase mb-1 tracking-widest opacity-60">Don't Get Confused!</span>
+                <span className="font-black block text-xs uppercase mb-1 tracking-widest opacity-60">Don&apos;t Get Confused!</span>
                 {topic.belAngle.confusion}
               </div>
             </div>
@@ -451,7 +428,6 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
             </div>
           </div>
 
-          {/* Topic Quiz Section */}
           {topic.mcqs && topic.mcqs.length > 0 && (
             <div className="mt-16 pt-8 border-t-4 border-black/10">
               <div className="flex items-center gap-3 mb-8">

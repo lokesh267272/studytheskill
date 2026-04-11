@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SketchButton } from './SketchyUI';
@@ -250,7 +252,7 @@ export const BinarySearchDemo: React.FC = () => {
                     else if (mid === i) state = 'checking';
                     else if (low !== null && high !== null && (i < low || i > high)) state = 'eliminated';
 
-                    let label = undefined;
+                    let label: string | undefined = undefined;
                     let labelColor: string | undefined = undefined;
                     if (i === mid) { label = 'Mid'; labelColor = 'text-purple-600'; }
                     else if (i === low) { label = 'L'; labelColor = 'text-green-600'; }

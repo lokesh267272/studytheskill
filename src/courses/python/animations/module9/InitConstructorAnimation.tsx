@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import FunctionStepVisualizer from '../module8/shared/FunctionStepVisualizer';
 import type { VisualizerConfig } from '../module8/shared/FunctionStepVisualizer';
