@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { Code, ArrowLeft, Shield, FileText, Lock } from 'lucide-react';
@@ -35,7 +33,7 @@ export default function PrivacyPolicyPage() {
                         Privacy Policy & Terms
                     </h1>
                     <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                        We believe in keeping things simple. We don't collect your data, and our educational content is free for everyone to use.
+                        You can read the lessons and use the practice tools without creating an account. This policy explains what happens to your information when you visit.
                     </p>
                 </section>
 
@@ -45,7 +43,7 @@ export default function PrivacyPolicyPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
                         <div className="flex items-center gap-3 bg-slate-900/40 p-4 rounded-xl border border-slate-700/50 text-left">
                             <div className="min-w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0">✓</div>
-                            <p className="text-sm text-slate-300 font-medium">We don't collect your personal information.</p>
+                            <p className="text-sm text-slate-300 font-medium">We use Google Analytics to understand how readers use the lessons.</p>
                         </div>
                         <div className="flex items-center gap-3 bg-slate-900/40 p-4 rounded-xl border border-slate-700/50 text-left">
                             <div className="min-w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0">✓</div>
@@ -53,7 +51,7 @@ export default function PrivacyPolicyPage() {
                         </div>
                         <div className="flex items-center gap-3 bg-slate-900/40 p-4 rounded-xl border border-slate-700/50 text-left">
                             <div className="min-w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0">✓</div>
-                            <p className="text-sm text-slate-300 font-medium">No intrusive ad trackers.</p>
+                            <p className="text-sm text-slate-300 font-medium">You can manage analytics and advertising preferences using the controls below.</p>
                         </div>
                         <div className="flex items-center gap-3 bg-slate-900/40 p-4 rounded-xl border border-slate-700/50 text-left">
                             <div className="min-w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0">✓</div>
@@ -75,28 +73,44 @@ export default function PrivacyPolicyPage() {
                         <div className="space-y-8">
                             <div className="space-y-3">
                                 <h3 className="text-xl font-bold text-slate-200 flex items-center gap-2">
-                                    <span className="text-[#04AA6D]">1.</span> Data Collection
+                                    <span className="text-[#04AA6D]">1.</span> Site delivery and security
                                 </h3>
                                 <p className="text-slate-400 leading-relaxed pl-6 border-l-2 border-slate-700/50">
-                                    At StudyTheSkill, your privacy is our priority. <strong className="text-white">We do not ask for, collect, or store any personal data.</strong> You don't need to create an account, provide an email address, or log in to use our platform.
+                                    When you open a lesson, your browser sends a request through Cloudflare. Cloudflare processes information such as your IP address, the requested page and your browser type to deliver the page, protect the site and report traffic to us.
+                                    When you run Python examples, your browser downloads the Python runtime from jsDelivr. That service receives your IP address as part of the download request.
                                 </p>
                             </div>
 
                             <div className="space-y-3">
                                 <h3 className="text-xl font-bold text-slate-200 flex items-center gap-2">
-                                    <span className="text-[#04AA6D]">2.</span> Cookies and Tracking
+                                    <span className="text-[#04AA6D]">2.</span> Google Analytics
                                 </h3>
                                 <p className="text-slate-400 leading-relaxed pl-6 border-l-2 border-slate-700/50">
-                                    We do not use tracking cookies or targeted advertising. Any local storage used by the website is strictly for functional purposes (like saving your progress locally on your own device, or remembering UI preferences like dark mode). This data never leaves your browser.
+                                    We use Google Analytics 4 to see which lessons people visit and how they use them. Your browser sends Google information such as the page address, referring site and device information. Google can use your IP address to estimate your general location. Analytics cookies help distinguish browsers and visits. Learn more about{' '}
+                                    <a className="text-emerald-300 underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a>.
                                 </p>
                             </div>
 
                             <div className="space-y-3">
                                 <h3 className="text-xl font-bold text-slate-200 flex items-center gap-2">
-                                    <span className="text-[#04AA6D]">3.</span> Third-Party Services
+                                    <span className="text-[#04AA6D]">3.</span> Advertising
                                 </h3>
                                 <p className="text-slate-400 leading-relaxed pl-6 border-l-2 border-slate-700/50">
-                                    We may use standard web hosting analytics to monitor server health and track overall traffic and performance. These tools collect anonymous, aggregated data (like page views) but do not identify individual users.
+                                    If we enable Google AdSense, Google and its advertising partners may place or read cookies, use web beacons and process IP addresses to deliver and measure ads. Where personalized ads are enabled, Google and other vendors may use your previous visits to this site and other websites to choose ads for you.
+                                </p>
+                            </div>
+
+                            <div className="space-y-3">
+                                <h3 className="text-xl font-bold text-slate-200 flex items-center gap-2">
+                                    <span className="text-[#04AA6D]">4.</span> Your choices
+                                </h3>
+                                <p className="text-slate-400 leading-relaxed pl-6 border-l-2 border-slate-700/50">
+                                    You can block or delete cookies in your browser settings. Google also offers a{' '}
+                                    <a className="text-emerald-300 underline" href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>.
+                                    To turn off personalized ads from Google, visit{' '}
+                                    <a className="text-emerald-300 underline" href="https://myadcenter.google.com/">My Ad Center</a>.
+                                    For choices offered by other participating ad companies, visit{' '}
+                                    <a className="text-emerald-300 underline" href="https://optout.aboutads.info/">WebChoices</a>.
                                 </p>
                             </div>
                         </div>
@@ -144,7 +158,7 @@ export default function PrivacyPolicyPage() {
 
                 <div className="text-center pt-8 border-t border-slate-800">
                     <p className="text-sm font-medium text-slate-500 bg-slate-900/50 inline-block px-4 py-2 rounded-full border border-slate-800">
-                        Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                        Last updated <time dateTime="2026-12-05">December 5, 2026</time>
                     </p>
                 </div>
             </main>

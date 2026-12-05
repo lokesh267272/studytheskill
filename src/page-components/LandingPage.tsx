@@ -632,9 +632,9 @@ export default function LandingPage() {
                                     {[
                                         { t: 'What is Programming?', s: 'what-is-programming' },
                                         { t: 'What is Python?', s: 'what-is-python' },
-                                        { t: 'Variables & Memory', s: 'variables-and-memory' },
-                                        { t: 'Functions', s: 'functions-defining-calling' },
-                                        { t: 'Lists & Indexing', s: 'lists-and-indexing' },
+                                        { t: 'Variables', s: 'what-is-a-variable' },
+                                        { t: 'Functions', s: 'introduction-to-functions' },
+                                        { t: 'Lists', s: 'introduction-to-lists' },
                                     ].map(link => (
                                         <li key={link.s}><Link href={`/python-visual-series/${link.s}`} className="hover:text-white transition-colors">{link.t}</Link></li>
                                     ))}

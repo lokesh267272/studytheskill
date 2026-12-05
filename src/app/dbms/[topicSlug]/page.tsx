@@ -3,9 +3,10 @@ import { DBMS_SIDEBAR_MODULES } from '@/courses/dbms/sidebarMeta';
 import { TopicPage } from '@/courses/dbms/pages/TopicPage';
 
 export function generateStaticParams() {
-    return DBMS_SIDEBAR_MODULES.flatMap(m =>
+    const topics = DBMS_SIDEBAR_MODULES.flatMap(m =>
         m.topics.map(t => ({ topicSlug: t.slug! }))
     );
+    return [...topics, { topicSlug: 'revision' }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ topicSlug: string }> }): Promise<Metadata> {
