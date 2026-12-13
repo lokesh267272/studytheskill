@@ -175,9 +175,10 @@ export default function BitwiseLabInteractive() {
         { symbol: '^', name: 'XOR', desc: 'Sets each bit to 1 if only one of two bits is 1', python: 'a ^ b' },
         { symbol: '~', name: 'NOT', desc: 'Inverts all the bits', python: '(~a) & 0xFF' },
         { symbol: '<<', name: 'Left Shift', desc: 'Shift left by pushing zeros in from the right', python: '(a << n) & 0xFF' },
-        { symbol: '>>', name: 'Right Shift', desc: 'Shift right by pushing copies of the leftmost bit', python: 'a >> n' },
+        { symbol: '>>', name: 'Right Shift', desc: 'Shift right and fill the high bits with zeros for these nonnegative inputs', python: 'a >> n' },
     ];
 
+    const isShift = operator === '<<' || operator === '>>';
     const currentOp = operators.find(o => o.symbol === operator);
 
     const getStepExplanation = () => {
@@ -191,8 +192,14 @@ export default function BitwiseLabInteractive() {
             case '|': return `Bit ${bitPos}: ${bitA} OR ${bitB} = ${bitRes}. At least one must be 1 for result to be 1.`;
             case '^': return `Bit ${bitPos}: ${bitA} XOR ${bitB} = ${bitRes}. Exactly one must be 1 for result to be 1.`;
             case '~': return `Bit ${bitPos}: NOT ${bitA} = ${bitRes}. The bit is flipped.`;
-            case '<<': return `Bit ${bitPos}: Value at position ${bitPos - shiftAmount} moves here.`;
-            case '>>': return `Bit ${bitPos}: Value at position ${bitPos + shiftAmount} moves here.`;
+            case '<<':
+            case '>>': {
+                const source = operator === '<<' ? bitPos - shiftAmount : bitPos + shiftAmount;
+                if (source < 0 || source > 7) {
+                    return `Bit ${bitPos}: The shift opens this position, so it fills with zero.`;
+                }
+                return `Bit ${bitPos}: The value from input bit ${source} moves here.`;
+            }
             default: return '';
         }
     };
@@ -302,7 +309,7 @@ export default function BitwiseLabInteractive() {
                                 className="bg-zinc-950 border border-zinc-800 rounded px-3 py-1 w-24 font-mono text-emerald-400 focus:outline-none focus:border-emerald-500"
                             />
                         </div>
-                        <div className={`bg-zinc-900/50 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between transition-opacity ${operator === '~' || operator.includes('<') || operator.includes('>') ? 'opacity-30 pointer-events-none' : ''}`}>
+                        <div className={`bg-zinc-900/50 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between transition-opacity ${operator === '~' || isShift ? 'opacity-30 pointer-events-none' : ''}`}>
                             <label className="text-xs font-mono text-zinc-500 uppercase">Decimal B</label>
                             <input
                                 type="number"
@@ -387,7 +394,7 @@ export default function BitwiseLabInteractive() {
                                 color="emerald"
                             />
 
-                            {operator !== '~' && !operator.includes('<') && !operator.includes('>') && (
+                            {operator !== '~' && !isShift && (
                                 <BinaryRow
                                     label="Input B"
                                     bits={valB}
@@ -397,11 +404,12 @@ export default function BitwiseLabInteractive() {
                                 />
                             )}
 
-                            {(operator === '<<' || operator === '>>') && (
+                            {isShift && (
                                 <div className="flex items-center gap-4 pl-0 sm:pl-20">
                                     <span className="text-[9px] sm:text-xs font-mono text-zinc-500 uppercase">Shift By</span>
                                     <input
                                         type="range"
+                                        aria-label="Shift by"
                                         min="1"
                                         max="7"
                                         value={shiftAmount}
@@ -458,10 +466,10 @@ export default function BitwiseLabInteractive() {
                             <div className="space-y-1">
                                 <p className="text-zinc-500"># Define inputs</p>
                                 <p><span className="text-emerald-400">a</span> = {parseInt(valA.join(''), 2)}</p>
-                                {operator !== '~' && !operator.includes('<') && !operator.includes('>') && (
+                                {operator !== '~' && !isShift && (
                                     <p><span className="text-blue-400">b</span> = {parseInt(valB.join(''), 2)}</p>
                                 )}
-                                {operator.includes('<') || operator.includes('>') ? (
+                                {isShift ? (
                                     <p><span className="text-purple-400">n</span> = {shiftAmount}</p>
                                 ) : null}
                             </div>
@@ -469,12 +477,7 @@ export default function BitwiseLabInteractive() {
                             <div className="space-y-1">
                                 <p className="text-zinc-500"># Perform bitwise {currentOp?.name}</p>
                                 <p>
-                                    <span className="text-amber-400">result</span> = {
-                                        operator === '~' ? '(~a) & 0xFF' :
-                                            operator === '<<' ? '(a << n) & 0xFF' :
-                                                operator === '>>' ? `a >> n` :
-                                                    `a ${operator} b`
-                                    }
+                                    <span className="text-amber-400">result</span> = {currentOp?.python}
                                 </p>
                             </div>
 
@@ -498,50 +501,58 @@ export default function BitwiseLabInteractive() {
                         </div>
                     </section>
 
-                    {/* Truth Table */}
-                    <section className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6">
-                        <h2 className="text-sm font-mono text-zinc-500 uppercase mb-4 flex items-center gap-2">
-                            <HelpCircle size={14} /> Truth Table: {operator}
-                        </h2>
-                        <div className="overflow-hidden rounded-lg border border-zinc-800">
-                            <table className="w-full text-xs font-mono">
-                                <thead className="bg-zinc-800/50 text-zinc-400">
-                                    <tr>
-                                        <th className="p-2 text-left border-b border-zinc-800">A</th>
-                                        {operator !== '~' && !operator.includes('<') && !operator.includes('>') && <th className="p-2 text-left border-b border-zinc-800">B</th>}
-                                        <th className="p-2 text-left border-b border-zinc-800">RES</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="text-zinc-300">
-                                    {[
-                                        [0, 0], [0, 1], [1, 0], [1, 1]
-                                    ].map(([a, b], i) => {
-                                        let res = 0;
-                                        if (operator === '&') res = a & b;
-                                        else if (operator === '|') res = a | b;
-                                        else if (operator === '^') res = a ^ b;
-                                        else if (operator === '~') {
-                                            if (b === 1) return null; // Only show 0 and 1 for NOT
-                                            res = a === 0 ? 1 : 0;
-                                        }
-                                        else return null;
+                    {isShift ? (
+                        <section className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 text-sm leading-6">
+                            <h2 className="mb-2 font-semibold">Where do the bits go?</h2>
+                            <p>{operator === '<<'
+                                ? 'A left shift multiplies by a power of two. Here the mask drops bits above position 7. Shifting 128 left once gives 256, whose low byte is 0.'
+                                : 'For these nonnegative numbers, shifting right divides by a power of two and rounds down. Shifting 7 right once gives 3. The low bit falls away.'}</p>
+                        </section>
+                    ) : (
+                        <section className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6">
+                            <h2 className="text-sm font-mono text-zinc-500 uppercase mb-4 flex items-center gap-2">
+                                <HelpCircle size={14} /> Truth Table: {operator}
+                            </h2>
+                            <div className="overflow-hidden rounded-lg border border-zinc-800">
+                                <table className="w-full text-xs font-mono">
+                                    <thead className="bg-zinc-800/50 text-zinc-400">
+                                        <tr>
+                                            <th className="p-2 text-left border-b border-zinc-800">A</th>
+                                            {operator !== '~' && !isShift && <th className="p-2 text-left border-b border-zinc-800">B</th>}
+                                            <th className="p-2 text-left border-b border-zinc-800">RES</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="text-zinc-300">
+                                        {[
+                                            [0, 0], [0, 1], [1, 0], [1, 1]
+                                        ].map(([a, b], i) => {
+                                            let res = 0;
+                                            if (operator === '&') res = a & b;
+                                            else if (operator === '|') res = a | b;
+                                            else if (operator === '^') res = a ^ b;
+                                            else if (operator === '~') {
+                                                if (b === 1) return null; // Only show 0 and 1 for NOT
+                                                res = a === 0 ? 1 : 0;
+                                            }
+                                            else return null;
 
-                                        const isCurrent = (operator === '~' ? (valA[stepIndex] === a) : (valA[stepIndex] === a && valB[stepIndex] === b));
+                                            const isCurrent = (operator === '~' ? (valA[stepIndex] === a) : (valA[stepIndex] === a && valB[stepIndex] === b));
 
-                                        return (
-                                            <tr key={i} className={`transition-colors ${isCurrent ? 'bg-amber-500/20' : 'hover:bg-zinc-800/30'}`}>
-                                                <td className="p-2 border-b border-zinc-800">{a}</td>
-                                                {operator !== '~' && !operator.includes('<') && !operator.includes('>') && <td className="p-2 border-b border-zinc-800">{b}</td>}
-                                                <td className={`p-2 border-b border-zinc-800 font-bold ${res === 1 ? 'text-emerald-400' : 'text-zinc-600'}`}>
-                                                    {res}
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
+                                            return (
+                                                <tr key={i} className={`transition-colors ${isCurrent ? 'bg-amber-500/20' : 'hover:bg-zinc-800/30'}`}>
+                                                    <td className="p-2 border-b border-zinc-800">{a}</td>
+                                                    {operator !== '~' && !isShift && <td className="p-2 border-b border-zinc-800">{b}</td>}
+                                                    <td className={`p-2 border-b border-zinc-800 font-bold ${res === 1 ? 'text-emerald-400' : 'text-zinc-600'}`}>
+                                                        {res}
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    )}
                 </div>
             </main>
         </div>
