@@ -2,6 +2,12 @@ import React from 'react';
 import Link from 'next/link';
 import { Code, ArrowLeft, Shield, FileText, Lock } from 'lucide-react';
 
+export const metadata = {
+    title: 'Privacy Policy and Terms of Use',
+    description: 'How StudyTheSkill uses analytics, advertising and browser-based tools, and how to manage your preferences.',
+    alternates: { canonical: '/privacy' },
+};
+
 export default function PrivacyPolicyPage() {
     return (
         <div className="min-h-screen bg-[#0b1a2b] text-slate-300 selection:bg-[#04AA6D] selection:text-white pb-20">
@@ -77,7 +83,7 @@ export default function PrivacyPolicyPage() {
                                 </h3>
                                 <p className="text-slate-400 leading-relaxed pl-6 border-l-2 border-slate-700/50">
                                     When you open a lesson, your browser sends a request through Cloudflare. Cloudflare processes information such as your IP address, the requested page and your browser type to deliver the page, protect the site and report traffic to us.
-                                    When you run Python examples, your browser downloads the Python runtime from jsDelivr. That service receives your IP address as part of the download request.
+                                    When a Python editor loads, your browser can download the editor and Python runtime from jsDelivr before you press Run. The download sends your IP address and browser information to the delivery service. The examples run in your browser.
                                 </p>
                             </div>
 
@@ -96,7 +102,13 @@ export default function PrivacyPolicyPage() {
                                     <span className="text-[#04AA6D]">3.</span> Advertising
                                 </h3>
                                 <p className="text-slate-400 leading-relaxed pl-6 border-l-2 border-slate-700/50">
-                                    If we enable Google AdSense, Google and its advertising partners may place or read cookies, use web beacons and process IP addresses to deliver and measure ads. Where personalized ads are enabled, Google and other vendors may use your previous visits to this site and other websites to choose ads for you.
+                                    Our homepage and courses load Google AdSense. Whether ads appear depends on site approval, eligibility and applicable consent choices.
+                                    Your browser may send Google your IP address, the page address and device information when it requests the script.
+                                    Google and third-party ad networks may use cookies and web beacons to deliver and measure ads.
+                                    Where permitted, Google and other vendors use advertising cookies to personalize ads based on visits to this and other websites.
+                                    See{' '}
+                                    <a className="text-emerald-300 underline" href="https://support.google.com/adsense/answer/94149?hl=en">Google’s information about certified advertising vendors</a> and{' '}
+                                    <a className="text-emerald-300 underline" href="https://policies.google.com/technologies/ads">how Google uses advertising data</a>.
                                 </p>
                             </div>
 
@@ -105,7 +117,7 @@ export default function PrivacyPolicyPage() {
                                     <span className="text-[#04AA6D]">4.</span> Your choices
                                 </h3>
                                 <p className="text-slate-400 leading-relaxed pl-6 border-l-2 border-slate-700/50">
-                                    You can block or delete cookies in your browser settings. Google also offers a{' '}
+                                    For visitors in the European Economic Area, the UK and Switzerland, our Google tag defaults to denying analytics and advertising storage, ad user data and ad personalization. Google may still receive cookieless measurement signals. You can block or delete cookies in your browser settings. Google also offers a{' '}
                                     <a className="text-emerald-300 underline" href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>.
                                     To turn off personalized ads from Google, visit{' '}
                                     <a className="text-emerald-300 underline" href="https://myadcenter.google.com/">My Ad Center</a>.
@@ -158,7 +170,7 @@ export default function PrivacyPolicyPage() {
 
                 <div className="text-center pt-8 border-t border-slate-800">
                     <p className="text-sm font-medium text-slate-500 bg-slate-900/50 inline-block px-4 py-2 rounded-full border border-slate-800">
-                        Last updated <time dateTime="2026-12-05">December 5, 2026</time>
+                        Last updated <time dateTime="2026-12-13">December 13, 2026</time>
                     </p>
                 </div>
             </main>

@@ -21,8 +21,8 @@ export const module1Telugu: Record<string, any> = {
         explanation:
             'Python ni official website nundi install chesi, terminal nundi verify cheyandi. Ee one-time setup mee machine ni upcoming lessons anni ki ready chestundi.',
         keyPoints: [
-            'python.org nundi matrame download cheyandi.',
-            'Windows lo installation cheseppudu "Add Python to PATH" enable cheyandi.',
+            'python.org leka system package manager vaadandi.',
+            'Windows installer lo PATH option unte enable cheyandi.',
             'Verify cheyyadaaniki: python --version (leda python3 --version) use cheyandi.'
         ]
     },
@@ -31,8 +31,8 @@ export const module1Telugu: Record<string, any> = {
             'Interactive mode (REPL) lo meeru Python oka line type chesi instant results chudochu. Idi quick experiments ki mariyu basics nerchukovaadaaniki chala baguntundi, files create cheyalsina avasaram ledu.',
         keyPoints: [
             'Terminal lo python leda python3 type chesi REPL start cheyandi.',
-            'Prathi Enter press chesthe oka statement immediately run avtundi.',
-            'REPL nundi bayataki ravaadaaniki exit() leda Ctrl+D/Ctrl+Z use cheyandi.'
+            'Prompt lo expression viluva kanipistundi. Script lo print() vaadandi.',
+            'REPL nundi bayataki ravaadaaniki exit() vaadandi.'
         ]
     },
     'py-m1-l5': {

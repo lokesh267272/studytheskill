@@ -75,13 +75,13 @@ const module7Lessons: PythonLesson[] = [
         slug: 'introduction-to-sets',
         explanation: 'A set in Python is an unordered collection of unique elements. Sets automatically remove duplicate values and do not record element position or order of insertion. You cannot access items in a set using an index.',
         keyPoints: [
-            'Sets are created using curly braces {}.',
+            'Use {1, 2} for a nonempty set and set() for an empty set. Empty braces {} create a dictionary. Printed order can vary.',
             'Sets automatically remove duplicates.',
             'Elements in a set are unordered, meaning you cannot use index numbers (like my_set[0]) to access them.'
         ],
         hasEditor: true,
-        starterCode: 'my_set = {42, "apple", 42}\nprint(my_set)\n# print(my_set[0]) # Uncommenting this line causes a TypeError',
-        expectedOutput: "{42, 'apple'}",
+        starterCode: 'my_set = {42, "apple", 42}\nprint(len(my_set))\nprint(42 in my_set)\n# print(my_set[0]) # Uncommenting this line causes a TypeError',
+        expectedOutput: '2\nTrue',
         animationType: 'set-animation'
     },
     {
@@ -95,8 +95,8 @@ const module7Lessons: PythonLesson[] = [
             '.clear(): Instantly empties the entire set, removing all elements at once.'
         ],
         hasEditor: true,
-        starterCode: 'my_set = {10, 20}\nmy_set.add(30)\nmy_set.add(10) # Duplicate, won\'t be added\nmy_set.remove(20)\nprint("Modified set:", my_set)\nmy_set.clear()\nprint("After clear:", my_set)',
-        expectedOutput: 'Modified set: {10, 30}\nAfter clear: set()',
+        starterCode: 'my_set = {10, 20}\nmy_set.add(30)\nmy_set.add(10) # Duplicate, won\'t be added\nmy_set.remove(20)\nprint("Remaining values:", sorted(my_set))\nmy_set.clear()\nprint("After clear:", my_set)',
+        expectedOutput: 'Remaining values: [10, 30]\nAfter clear: set()',
         animationType: 'set-methods-animation'
     },
     {

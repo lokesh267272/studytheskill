@@ -4,6 +4,8 @@ import { PythonAnimationType } from './animations/types';
 export interface PythonPracticeExercise {
     id: string;
     prompt: string;
+    solution: string;
+    explanation: string;
     starterCode: string;
     expectedOutput?: string;
     hint?: string;

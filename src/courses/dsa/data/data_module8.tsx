@@ -276,8 +276,9 @@ We need O(n) space for the n items. We often use a table bigger than n (extra em
         title: 'Hashing vs Other Structures',
         shortTitle: '6. Comparison',
         type: SectionType.VISUALIZATION,
-        definition: "A hash table gives the fastest average search (O(1)) compared to an array (O(n) for search) or a BST (O(log n)). The main downside is that hashing does not keep data in sorted order. Use a BST if you need order.",
-        why: "When you only need fast find and insert by key and do not care about order, hashing is a great choice. When you need range queries or sorted order, use a tree instead.",
+        definition: "A hash table supports exact key lookup in O(1) on average. Searching an unsorted array by value takes O(n) in the worst case. A balanced search tree takes O(log n) and also keeps keys in order.",
+        why: "Choose the structure by the question you need to answer. A point lookup and a range query have different costs.",
+        story: "**One set of orders, two questions**\nThe order IDs arrive as 42, 17, 63, 28, 51. To find 28, a linear scan checks four IDs. A hash table computes a bucket from 28 and checks the keys there. Collisions can add work, with O(n) worst case.\n\n**Which orders have IDs from 25 through 55?**\nIn a balanced BST, find the first key at least 25, then visit 28, 42 and 51 in order. Stop at 63. With an efficient traversal this costs O(log n + k) for k matches. A plain hash table has to inspect all keys. For data that rarely changes, a sorted array also supports a binary search followed by a short scan.",
         content: (
             <div className="space-y-4 sm:space-y-6 w-full min-w-0">
                 <HashingComparison />

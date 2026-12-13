@@ -11,7 +11,7 @@ export const FLASHCARDS: FlashCard[] = [
     { category: 'Normal Forms', front: '1NF', back: 'Atomic Values only (No lists in cells).' },
     { category: 'Normal Forms', front: '2NF', back: '1NF + No Partial Dependency.' },
     { category: 'Normal Forms', front: '3NF', back: '2NF + No Transitive Dependency.' },
-    { category: 'Normal Forms', front: 'BCNF', back: '3NF + LHS of every dependency is a Super Key.' },
+    { category: 'Normal Forms', front: 'BCNF', back: 'Every nontrivial functional dependency has a superkey on the left.' },
     { category: 'Normal Forms', front: '4NF', back: 'BCNF + No Multi-valued Dependencies (Independent Lists).' },
     { category: 'Normal Forms', front: '5NF', back: '4NF + No Join Dependency (Lossless 3-way split).' },
     { category: 'Joins', front: 'Left Outer Join', back: 'Returns ALL rows from Left table + Matches from Right.' },

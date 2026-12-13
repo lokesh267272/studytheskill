@@ -87,10 +87,10 @@ const DesktopSVG = (props) => (
       <circle cx={42} cy={18} r={6} fill="#eab308" />
       <circle cx={64} cy={18} r={6} fill="#22c55e" />
       <text x={220} y={23} textAnchor="middle" fontFamily="system-ui" fontSize={12} fontWeight={600} fill="#64748b">{"script.py"}</text>
-      <text x={30} y={70} className="code-comment-d">{'\"\"\"'}</text>
-      <text x={30} y={95} className="code-comment-d">{"This is a multi-line comment."}</text>
-      <text x={30} y={120} className="code-comment-d">{"We use it for long explanations."}</text>
-      <text x={30} y={145} className="code-comment-d">{'\"\"\"'}</text>
+      <text x={30} y={70} className="code-comment-d">{"# A note for the next reader"}</text>
+      <text x={30} y={95} className="code-comment-d">{"# Each line starts with #."}</text>
+      <text x={30} y={120} className="code-comment-d">{"# Python skips these notes."}</text>
+      <text x={30} y={145} className="code-comment-d">{"# Leave the greeting below."}</text>
       <text x={30} y={180} className="code-comment-d">{"# this line is a comment"}</text>
       <g className="code-glow-1-d">
         <text x={30} y={215} className="code-text-d">
@@ -204,7 +204,7 @@ const MobileSVG = (props) => (
         }
         .anim-scanner-m { animation: scanMoveM 14s ease-in-out infinite; }
 
-        /* Badge 1: multi-line comment (active ~1.2s–3.0s = 9%–21%) */
+        /* Badge 1: consecutive comments (active ~1.2s–3.0s = 9%–21%) */
         @keyframes badge1M {
             0%, 8% { opacity: 0; transform: translateX(-10px); }
             9%, 20% { opacity: 1; transform: translateX(0); }
@@ -297,10 +297,10 @@ const MobileSVG = (props) => (
       <circle cx={58} cy={18} r={6} fill="#22c55e" />
       <text x={185} y={23} textAnchor="middle" fontFamily="system-ui" fontSize={12} fontWeight={600} fill="#64748b">{"script.py"}</text>
 
-      <text x={22} y={60} className="m-comment">{'\"\"\"'}</text>
-      <text x={22} y={82} className="m-comment">{"This is a multi-line comment."}</text>
-      <text x={22} y={104} className="m-comment">{"We use it for explanations."}</text>
-      <text x={22} y={126} className="m-comment">{'\"\"\"'}</text>
+      <text x={22} y={60} className="m-comment">{"# A note for the next reader"}</text>
+      <text x={22} y={82} className="m-comment">{"# Each line starts with #."}</text>
+      <text x={22} y={104} className="m-comment">{"# Python skips these notes."}</text>
+      <text x={22} y={126} className="m-comment">{"# Leave the greeting below."}</text>
       <text x={22} y={155} className="m-comment">{"# this line is a comment"}</text>
       <g className="code-glow-1-m">
         <text x={22} y={185} className="m-code">
@@ -328,7 +328,7 @@ const MobileSVG = (props) => (
     <g className="badge-m badge-1-m" transform="translate(30, 448)">
       <rect x={0} y={0} width={340} height={26} rx={6} fill="#f8fafc" stroke="#cbd5e0" strokeWidth={2} filter="url(#shadow-sm-m)" />
       <circle cx={14} cy={13} r={5} fill="#94a3b8" />
-      <text x={30} y={18} className="m-badge-text" fill="#64748b">{'\"\"\" Multi-line → Skipped (Ignored)'}</text>
+      <text x={30} y={18} className="m-badge-text" fill="#64748b">{'# lines → Skipped (Ignored)'}</text>
     </g>
     <g className="badge-m badge-2-m" transform="translate(30, 480)">
       <rect x={0} y={0} width={340} height={26} rx={6} fill="#f8fafc" stroke="#cbd5e0" strokeWidth={2} filter="url(#shadow-sm-m)" />

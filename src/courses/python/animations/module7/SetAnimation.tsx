@@ -106,7 +106,7 @@ const SetAnimation: React.FC = () => {
 
                 {/* Header */}
                 <text x="400" y="50" className="font-ui" fontSize="28" fill="#FFFFFF" fontWeight="700" textAnchor="middle" letterSpacing="1">Understanding Python Sets</text>
-                <text x="400" y="80" className="font-ui" fontSize="15" fill="#8B92A5" textAnchor="middle">An <tspan fill="#E06C75" fontWeight="700">unordered</tspan> collection of <tspan fill="#E5C07B" fontWeight="700">unique</tspan> elements defined by braces.</text>
+                <text x="400" y="80" className="font-ui" fontSize="15" fill="#8B92A5" textAnchor="middle">An <tspan fill="#E06C75" fontWeight="700">unordered</tspan> collection of <tspan fill="#E5C07B" fontWeight="700">unique</tspan> elements. Use set() for an empty set.</text>
 
                 {/* Master Scene Group */}
                 <g className="scene">

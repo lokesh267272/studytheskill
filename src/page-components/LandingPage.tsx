@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { COURSES } from '../courses/registry';
@@ -16,6 +16,15 @@ const MODULE_COLORS = [
     'bg-violet-100', 'bg-teal-100', 'bg-orange-100', 'bg-cyan-100',
     'bg-lime-100', 'bg-pink-100',
 ];
+
+const courseCounts = Object.fromEntries(COURSES.map(course => [
+    course.id,
+    {
+        modules: course.modules.filter(module => !module.title.toLowerCase().includes('roadmap')).length,
+        topics: course.modules.reduce((sum, module) => sum + module.topics.length, 0),
+    },
+]));
+const moduleCount = Object.values(courseCounts).reduce((sum, course) => sum + course.modules, 0);
 
 export default function LandingPage() {
     const router = useRouter();
@@ -52,12 +61,6 @@ export default function LandingPage() {
     }, [searchQuery, allTopics]);
 
     const activeCourse = COURSES.find(c => c.id === activeCourseTab) || COURSES[0];
-
-    const [showBelowFold, setShowBelowFold] = useState(false);
-    useEffect(() => {
-        const id = requestAnimationFrame(() => setShowBelowFold(true));
-        return () => cancelAnimationFrame(id);
-    }, []);
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
@@ -175,7 +178,7 @@ export default function LandingPage() {
                                 Learn <span className="bg-gradient-to-r from-[#04AA6D] to-[#2ecc71] bg-clip-text text-transparent">CS</span> Visually
                             </h1>
                             <p className="text-lg sm:text-xl text-green-300 font-semibold mb-8 max-w-2xl mx-auto">
-                                Free interactive DBMS & DSA tutorials with hand-drawn visuals, step-by-step animations, and quizzes.
+                                Free interactive DBMS, DSA & Python tutorials with hand-drawn visuals, step-by-step animations, and quizzes.
                             </p>
 
                             {/* Search */}
@@ -230,7 +233,6 @@ export default function LandingPage() {
                 </div>{/* end hero dark section */}
             </main>
 
-            {showBelowFold && (<>
                 {/* ══════════════ DBMS COURSE SHOWCASE ══════════════ */}
                 <section className="bg-[#f0fdf9] py-16 md:py-24" style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 700px' }}>
                     <div className="max-w-7xl mx-auto px-4">
@@ -245,9 +247,9 @@ export default function LandingPage() {
                                     Master ER diagrams, normalization (1NF–5NF), SQL, ACID properties, indexing, and more through interactive whiteboard animations.
                                 </p>
                                 <div className="flex items-center gap-3 text-sm text-slate-500 mb-8 justify-center lg:justify-start">
-                                    <span className="flex items-center gap-1"><BookOpen size={14} /> 10 Modules</span>
+                                    <span className="flex items-center gap-1"><BookOpen size={14} /> {courseCounts.dbms.modules} Modules</span>
                                     <span className="text-slate-300">•</span>
-                                    <span className="flex items-center gap-1"><Layers size={14} /> 26 Topics</span>
+                                    <span className="flex items-center gap-1"><Layers size={14} /> {courseCounts.dbms.topics} Topics</span>
                                     <span className="text-slate-300">•</span>
                                     <span className="flex items-center gap-1"><MonitorPlay size={14} /> Animations</span>
                                 </div>
@@ -334,9 +336,9 @@ export default function LandingPage() {
                                     Visual guides to arrays, linked lists, stacks, queues, trees, hashing, and searching with interactive code visualizations and quizzes.
                                 </p>
                                 <div className="flex items-center gap-3 text-sm text-slate-600 mb-8 justify-center lg:justify-start">
-                                    <span className="flex items-center gap-1"><BookOpen size={14} /> 9 Modules</span>
+                                    <span className="flex items-center gap-1"><BookOpen size={14} /> {courseCounts.dsa.modules} Modules</span>
                                     <span className="text-slate-300">•</span>
-                                    <span className="flex items-center gap-1"><Layers size={14} /> 60 Topics</span>
+                                    <span className="flex items-center gap-1"><Layers size={14} /> {courseCounts.dsa.topics} Topics</span>
                                     <span className="text-slate-300">•</span>
                                     <span className="flex items-center gap-1"><Binary size={14} /> Code Visuals</span>
                                 </div>
@@ -406,10 +408,10 @@ export default function LandingPage() {
                                 <h2 className="text-5xl sm:text-6xl md:text-7xl font-black text-slate-900 mb-3">Python</h2>
                                 <p className="text-xl text-slate-600 font-medium mb-2">Python Visual Series</p>
                                 <p className="text-slate-600 mb-6 max-w-md mx-auto lg:mx-0">
-                                    Learn Python from scratch with interactive code editors, step-by-step visual animations, and hands-on practice exercises for every lesson.
+                                    Learn Python from scratch with interactive code editors, step-by-step visual animations, and hands-on practice in selected lessons.
                                 </p>
                                 <div className="flex items-center gap-3 text-sm text-slate-600 mb-8 justify-center lg:justify-start">
-                                    <span className="flex items-center gap-1"><BookOpen size={14} /> 9 Modules</span>
+                                    <span className="flex items-center gap-1"><BookOpen size={14} /> {courseCounts.python.modules} Modules</span>
                                     <span className="text-slate-300">•</span>
                                     <span className="flex items-center gap-1"><Code size={14} /> Live Editor</span>
                                     <span className="text-slate-300">•</span>
@@ -443,7 +445,7 @@ export default function LandingPage() {
                                             <div className="text-green-400">Hello, World!</div>
                                         </div>
                                         <div className="mt-2 flex justify-center">
-                                            <Link href="/python-visual-series/what-is-programming" className="px-4 py-2 bg-[#3776AB] text-white text-sm font-bold rounded-lg hover:bg-[#2b5f8e] transition-colors">
+                                            <Link href="/python-visual-series/first-program-print-hello" className="px-4 py-2 bg-[#3776AB] text-white text-sm font-bold rounded-lg hover:bg-[#2b5f8e] transition-colors">
                                                 Try Interactive Demo →
                                             </Link>
                                         </div>
@@ -549,8 +551,8 @@ export default function LandingPage() {
                     <div className="max-w-5xl mx-auto px-4">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                             {[
-                                { value: '87', label: 'Interactive Lessons', icon: <BookOpen size={20} className="text-emerald-500" /> },
-                                { value: '19', label: 'Course Modules', icon: <Layers size={20} className="text-blue-500" /> },
+                                { value: allTopics.length, label: 'Topics including roadmaps', icon: <BookOpen size={20} className="text-emerald-500" /> },
+                                { value: moduleCount, label: 'Course Modules', icon: <Layers size={20} className="text-blue-500" /> },
                                 { value: '40+', label: 'Animations', icon: <Zap size={20} className="text-amber-500" /> },
                                 { value: '100%', label: 'Free Forever', icon: <Trophy size={20} className="text-rose-500" /> },
                             ].map((stat, i) => (
@@ -594,7 +596,7 @@ export default function LandingPage() {
                                     </div>
                                     <span className="font-bold text-lg">StudyTheSkill</span>
                                 </div>
-                                <p className="text-sm text-slate-400 leading-relaxed">Free, interactive CS learning platform. Master DBMS & DSA through visual animations and quizzes.</p>
+                                <p className="text-sm text-slate-400 leading-relaxed">Free, interactive CS learning platform. Master DBMS, DSA & Python through visual animations and quizzes.</p>
                             </div>
                             <div>
                                 <h3 className="font-bold text-sm uppercase tracking-wider text-slate-300 mb-4">DBMS Topics</h3>
@@ -660,7 +662,6 @@ export default function LandingPage() {
                         </div>
                     </div>
                 </footer>
-            </>)}
         </div>
     );
 }

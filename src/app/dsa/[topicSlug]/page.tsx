@@ -10,31 +10,32 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ topicSlug: string }> }): Promise<Metadata> {
     const { topicSlug } = await params;
-    const topic = DSA_SIDEBAR_MODULES
-        .flatMap(m => m.topics)
-        .find(t => t.slug === topicSlug);
-    if (!topic) return {};
+    const moduleInfo = DSA_SIDEBAR_MODULES.find(m => m.topics.some(t => t.slug === topicSlug));
+    const topic = moduleInfo?.topics.find(t => t.slug === topicSlug);
+    if (!moduleInfo || !topic) return {};
+    const subject = moduleInfo.title.replace(/^Module \d+: /, '');
+    const title = subject + ' – ' + topic.title.replace(/^\d+\. /, '');
     
     const url = `https://studytheskill.com/dsa/${topic.slug}`;
     
     return {
-        title: `${topic.title} – DSA`,
-        description: `Learn ${topic.title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`,
+        title: `${title} – DSA`,
+        description: `Learn ${title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`,
         keywords: ['DSA', 'Data Structures', 'Algorithms', topic.title, 'Computer Science', 'Visualizations', 'Interview Prep'],
         alternates: {
             canonical: url
         },
         openGraph: {
-            title: `${topic.title} – DSA | StudyTheSkill`,
-            description: `Learn ${topic.title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`,
+            title: `${title} – DSA | StudyTheSkill`,
+            description: `Learn ${title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`,
             url: url,
             type: 'article',
             siteName: 'StudyTheSkill'
         },
         twitter: {
             card: 'summary_large_image',
-            title: `${topic.title} – DSA`,
-            description: `Learn ${topic.title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`
+            title: `${title} – DSA`,
+            description: `Learn ${title} in Data Structures & Algorithms — interactive visuals, code examples, and quizzes.`
         }
     };
 }

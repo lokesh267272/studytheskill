@@ -25,20 +25,20 @@ const patrickHand = Patrick_Hand({
 
 export const metadata: Metadata = {
   title: {
-    default: 'StudyTheSkill – Learn DBMS & DSA with Interactive Visuals',
+    default: 'StudyTheSkill – Learn DBMS, DSA & Python with Interactive Visuals',
     template: '%s | StudyTheSkill',
   },
   description:
-    'Master DBMS and Data Structures & Algorithms through hand-drawn visuals, interactive animations, and quizzes. Free, beginner-friendly CS learning platform.',
+    'Learn Python, DBMS and Data Structures & Algorithms through hand-drawn visuals, interactive animations, and quizzes. Free, beginner-friendly CS learning platform.',
   metadataBase: new URL('https://studytheskill.com'),
   authors: [{ name: 'StudyTheSkill' }],
   robots: { index: true, follow: true },
   openGraph: {
     type: 'website',
     siteName: 'StudyTheSkill',
-    title: 'StudyTheSkill – Learn DBMS & DSA with Interactive Visuals',
+    title: 'StudyTheSkill – Learn DBMS, DSA & Python with Interactive Visuals',
     description:
-      'Master DBMS and Data Structures & Algorithms through hand-drawn visuals, interactive animations, and quizzes.',
+      'Learn Python, DBMS and Data Structures & Algorithms through hand-drawn visuals, interactive animations, and quizzes.',
     url: 'https://studytheskill.com',
     images: [
       {
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'StudyTheSkill – Learn DBMS & DSA with Interactive Visuals',
+    title: 'StudyTheSkill – Learn DBMS, DSA & Python with Interactive Visuals',
     description:
-      'Master DBMS and Data Structures & Algorithms through hand-drawn visuals, interactive animations, and quizzes.',
+      'Learn Python, DBMS and Data Structures & Algorithms through hand-drawn visuals, interactive animations, and quizzes.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -71,9 +71,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${inter.variable} ${firaCode.variable} ${patrickHand.variable}`} suppressHydrationWarning>
       <head>
         <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6435345827965097"
-          crossOrigin="anonymous"
+          id="regional-consent-defaults"
+          dangerouslySetInnerHTML={{ __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              region: [
+                'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+                'DE', 'GR', 'HU', 'IS', 'IE', 'IT', 'LV', 'LI', 'LT', 'LU',
+                'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+                'GB', 'CH'
+              ],
+              analytics_storage: 'denied',
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied'
+            });
+          ` }}
         />
       </head>
       <body>
@@ -85,8 +99,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Script id="ga-init" strategy="afterInteractive">
           {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-HEX3DQK3E7');
           `}

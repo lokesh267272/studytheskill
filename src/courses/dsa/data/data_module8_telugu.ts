@@ -95,18 +95,9 @@ n items kosam O(n) space kaavaali. Collisions reduce cheyadaniki n kanna bigger 
     },
     '806': {
         title: 'Hashing vs Other Structures',
-        definition: "Hash table fastest average search isthundi (O(1)), array (search kosam O(n)) leda BST (O(log n)) tho compare chesthe. Main downside enti ante hashing data ni sorted order lo pettudu. Order kaavaalante BST use cheyandi.",
-        why: "Key tho fast find mariyu insert maatrame kaavaalante, order pattinchukokunda, hashing great choice. Range queries leda sorted order kaavaalante, tree use cheyandi.",
-        story: `**Comparison: Hash Table vs Array vs BST**
-
-- **Array:** Search O(n) (one by one check cheyaali). Insert (end lo) O(1). Access by index O(1). Data order lo untundi kani search slow.
-- **BST (Binary Search Tree):** Search O(log n). Insert O(log n). Data sorted order lo untundi. Range queries cheyochu.
-- **Hash Table:** Search O(1) average. Insert O(1) average. Fastest search. Kani data sorted order lo undadu.
-
-**Eppudu edi use cheyaali?**
-- Fast lookups maatrame kaavaalante → Hash Table
-- Sorted data leda range queries kaavaalante → BST
-- Index tho direct access kaavaalante → Array`,
+        definition: "Key tho exact value kosam hash table lo average O(1). Unsorted array lo O(n). Balanced BST lo O(log n).",
+        why: "Range kosam sorted keys upayogapadutayi.",
+        story: "**Oke data tho rendu prashnalu**\nOrder IDs 42, 17, 63, 28, 51 teesukondi. 28 kosam unsorted array lo naalugu polikalu. Hash table lo 28 bucket ki velli key saripolindo chudandi. Collisions unte inka polikalu avasaram.\n\n25 nundi 55 varaku IDs kaavalante balanced BST lo 28 daggara modalu petti 42, 51 teesukoni 63 daggara aapandi. Hash table lo mottham keys chudali. Sorted array lo binary search tho modati ID kanugonavachu.",
         revisionHook: "Hash Table = fastest average search O(1). Kani sorted order undadu. Order kaavaalante BST use cheyandi.",
         belAngle: {
             questionStyle: "Hash table ki BST kanna ye advantage undi?",

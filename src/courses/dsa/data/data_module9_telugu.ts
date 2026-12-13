@@ -102,15 +102,9 @@ Prathi saari function call cheshinappudu, computer ekkada unnamo save chesthundi
     },
     '906': {
         title: 'Pitfalls mariyu Cheat Sheet',
-        definition: "Unsorted data meeda binary search use cheyakandi. Result wrong avvochu leda value undi kuda 'not found' raavochu. Summary: Linear = any order, O(n). Binary = sorted maatrame, O(log n). Linked list = linear maatrame.",
-        story: `**Main pitfall**
-Unsorted list meeda binary search use cheyadam. Algorithm order assume chesthundi. List sorted lekapoyithe, value undi kuda "not found" anochi, leda wrong answer ivvochu. Unsorted data ki eppudu linear search use cheyandi, leda first sort chesi tarvata binary use cheyandi.
-
-**Cheat sheet**
-- **Linear search:** Any list lo work avutundi. One by one check. Best O(1), worst O(n).
-- **Binary search:** Sorted list maatrame. Prathi saari half lo cut. Best O(1), worst O(log n).
-- **Linked list:** Linear search maatrame use cheyandi; middle ki jump cheyaleru.`,
-        revisionHook: "Linear = any order, O(n). Binary = sorted maatrame, O(log n). Linked list = linear maatrame. Pitfall: unsorted meeda binary use cheyakandi!",
+        definition: "Unsorted data meeda binary search use cheyakandi. Result wrong avvochu leda value undi kuda 'not found' raavochu. Summary: Linear = any order, O(n). Binary = sorted maatrame, O(log n). Linked list lo linear scan sulabham.",
+        story: "**4 kosam vetakandi**\n[7, 2, 9, 4, 6] lo madhya viluva 9. 4 kosam vetikithe 9 daggara kudi bhaagam motham vadilestam. Migilina [7, 2] lo 7 tho polchi 4 ledu ani tappuga anukuntam. Kani 4 index 3 lo undi.\n\n**Sort chesaka**\n[2, 4, 6, 7, 9] lo 4 kosam 6, 2, 4 ni polustam. Okkasari maatrame vetikithe linear scan sulabham. Chaala saarlu vetikithe sort cheyadam upayogapadutundi.",
+        revisionHook: "Linear = any order, O(n). Binary = sorted maatrame, O(log n). Linked list lo linear scan sulabham. Pitfall: unsorted meeda binary use cheyakandi!",
         belAngle: {
             questionStyle: "Binary search tho most common mistake enti?",
             answer: "Unsorted list meeda binary search use cheyadam. Algorithm order assume chesthundi — sorted lekapoyithe wrong results leda missed values vasthayi.",

@@ -33,7 +33,9 @@ const module1Lessons: PythonLesson[] = [
             'It works on Windows, macOS, and Linux.',
             'One language can be used in many career paths.'
         ],
-        hasEditor: false,
+        hasEditor: true,
+        starterCode: 'minutes = 3\nprint(minutes * 60)',
+        expectedOutput: '180',
         animationType: 'what-is-python'
     },
     {
@@ -43,8 +45,8 @@ const module1Lessons: PythonLesson[] = [
         explanation:
             'Install Python from the official website and verify installation from the terminal. This one-time setup prepares your machine for all upcoming lessons.',
         keyPoints: [
-            'Download from python.org only.',
-            'Enable "Add Python to PATH" during installation on Windows.',
+            'Use python.org or your system package manager.',
+            'On Windows, enable the PATH option if the installer offers it.',
             'Verify with: python --version (or python3 --version).'
         ],
         hasEditor: false,
@@ -58,11 +60,11 @@ const module1Lessons: PythonLesson[] = [
             'Interactive mode (REPL) lets you type Python one line at a time and see instant results. It is perfect for quick experiments and learning basics without creating files.',
         keyPoints: [
             'Start REPL using python or python3 in terminal.',
-            'Each Enter runs one statement immediately.',
-            'Use exit() or Ctrl+D/Ctrl+Z to quit REPL.'
+            'A complete expression echoes its value at the prompt. In a script, use print() to display it.',
+            'Type exit() at the prompt to leave the REPL.'
         ],
         hasEditor: true,
-        starterCode: '2 + 3\nprint("Welcome to Python!")',
+        starterCode: 'print(2 + 3)\nprint("Welcome to Python!")',
         expectedOutput: '5\nWelcome to Python!',
         animationType: 'terminal-live'
     },
@@ -143,11 +145,7 @@ const module1Lessons: PythonLesson[] = [
             'Run often and fix errors calmly.',
             'Confidence grows through repetition.'
         ],
-        hasEditor: true,
-        starterCode:
-            '# Practice one task at a time.\n# Task 1: print your name\n# Task 2: add two numbers and print result\n# Task 3: write an if block with proper indentation',
-        expectedOutput:
-            'Expected output depends on your task answers.',
+        hasEditor: false,
         practice: {
             title: 'Module 1 Practice Set',
             instructions:
@@ -155,29 +153,37 @@ const module1Lessons: PythonLesson[] = [
             exercises: [
                 {
                     id: 'py-m1-p1',
-                    prompt: 'Print your name using print().',
-                    starterCode: 'print("Your Name Here")',
+                    prompt: 'Print "Your Name Here" first. Then replace it with your own name.',
+                    starterCode: "# Display your name here",
+                    explanation: "Quotes tell Python to use the characters as text. Replace the sample name with your own.",
+                    solution: 'print("Your Name Here")',
                     expectedOutput: 'Your Name Here',
                     hint: 'Replace the text inside quotes with your name.'
                 },
                 {
                     id: 'py-m1-p2',
                     prompt: 'Create a variable called language with value "Python" and print it.',
-                    starterCode: 'language = "Python"\nprint(language)',
+                    starterCode: "language = \"Python\"\n# Display the value stored in language",
+                    explanation: "Printing the variable reads its value. Quoting its name would display the word language.",
+                    solution: 'language = "Python"\nprint(language)',
                     expectedOutput: 'Python',
                     hint: 'Variables store values without quotes around variable names.'
                 },
                 {
                     id: 'py-m1-p3',
                     prompt: 'Add 7 and 5, store in total, then print total.',
-                    starterCode: 'total = 7 + 5\nprint(total)',
+                    starterCode: "total = 7 + 5\n# Display the total",
+                    explanation: "The addition happens before assignment. Printing total displays 12.",
+                    solution: 'total = 7 + 5\nprint(total)',
                     expectedOutput: '12',
                     hint: 'Use + for addition.'
                 },
                 {
                     id: 'py-m1-p4',
                     prompt: 'If score is at least 50, print "Pass"; otherwise print "Try Again".',
-                    starterCode:
+                    starterCode: "score = 60\n# Choose a message using the threshold 50",
+                    explanation: "The >= test includes 50. Try 49 to exercise the other branch, then check 50 and 51.",
+                    solution:
                         'score = 60\nif score >= 50:\n    print("Pass")\nelse:\n    print("Try Again")',
                     expectedOutput: 'Pass',
                     hint: 'Keep indentation consistent inside if and else blocks.'

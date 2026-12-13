@@ -173,8 +173,8 @@ export default function BitwiseLabInteractive() {
         { symbol: '&', name: 'AND', desc: 'Sets each bit to 1 if both bits are 1', python: 'a & b' },
         { symbol: '|', name: 'OR', desc: 'Sets each bit to 1 if one of two bits is 1', python: 'a | b' },
         { symbol: '^', name: 'XOR', desc: 'Sets each bit to 1 if only one of two bits is 1', python: 'a ^ b' },
-        { symbol: '~', name: 'NOT', desc: 'Inverts all the bits', python: '~a' },
-        { symbol: '<<', name: 'Left Shift', desc: 'Shift left by pushing zeros in from the right', python: 'a << n' },
+        { symbol: '~', name: 'NOT', desc: 'Inverts all the bits', python: '(~a) & 0xFF' },
+        { symbol: '<<', name: 'Left Shift', desc: 'Shift left by pushing zeros in from the right', python: '(a << n) & 0xFF' },
         { symbol: '>>', name: 'Right Shift', desc: 'Shift right by pushing copies of the leftmost bit', python: 'a >> n' },
     ];
 
@@ -266,7 +266,7 @@ export default function BitwiseLabInteractive() {
                     </div>
                     <h1 className="text-4xl md:text-5xl font-bold tracking-tighter">BITWISE<span className="text-emerald-500">_</span>LAB</h1>
                     <p className="text-zinc-500 mt-2 max-w-md text-sm">
-                        Understand bitwise logic step-by-step. Toggle bits, input decimals, and watch the CPU process each bit.
+                        This lab shows the low eight bits of each result. Python integers can use more bits. The mask 0xFF keeps only the last eight, so ~0 is −1 in Python and (~0) &amp; 0xFF is 255 here.
                     </p>
                 </div>
                 <div className="flex gap-2">
@@ -470,8 +470,8 @@ export default function BitwiseLabInteractive() {
                                 <p className="text-zinc-500"># Perform bitwise {currentOp?.name}</p>
                                 <p>
                                     <span className="text-amber-400">result</span> = {
-                                        operator === '~' ? `~a` :
-                                            operator === '<<' ? `a << n` :
+                                        operator === '~' ? '(~a) & 0xFF' :
+                                            operator === '<<' ? '(a << n) & 0xFF' :
                                                 operator === '>>' ? `a >> n` :
                                                     `a ${operator} b`
                                     }

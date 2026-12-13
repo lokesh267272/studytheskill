@@ -2,7 +2,7 @@
 
 import React, { useState, useCallback } from 'react';
 import Editor, { type OnMount } from '@monaco-editor/react';
-import { getPyodide } from './pyodideLoader';
+import { getPyodide, runExample } from './pyodideLoader';
 
 const MIN_EDITOR_HEIGHT = 120;
 const MAX_EDITOR_HEIGHT = 600;
@@ -61,19 +61,7 @@ export function PyodideMonacoEditor({ starterCode, expectedOutput }: PyodideMona
     setOutput('');
     setIsRunning(true);
     try {
-      const pyodide = await getPyodide();
-      const lines: string[] = [];
-      const flush = (text: string) => { lines.push(text); };
-
-      if (pyodide.setStdout) {
-        pyodide.setStdout({ batched: flush });
-      }
-      if (pyodide.setStderr) {
-        pyodide.setStderr({ batched: flush });
-      }
-
-      await pyodide.runPythonAsync(code);
-      setOutput(lines.length > 0 ? lines.join('\n') : '(no output)');
+      setOutput(await runExample(code));
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       setOutput(`Error: ${message}`);

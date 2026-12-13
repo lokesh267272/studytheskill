@@ -1,8 +1,12 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { Code, BookOpen, Layers, MonitorPlay, Zap, ArrowLeft } from 'lucide-react';
+
+export const metadata = {
+    title: 'About StudyTheSkill and lesson corrections',
+    description: 'Meet the maintainer, see how we check course material and report a correction.',
+    alternates: { canonical: '/about' },
+};
 
 export default function AboutPage() {
     return (
@@ -82,12 +86,23 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                {/* Future plans */}
-                <section className="bg-gradient-to-br from-[#047857]/20 to-transparent border border-[#047857]/30 rounded-3xl p-8 md:p-12 text-center space-y-6">
-                    <h2 className="text-3xl font-bold text-white">Looking Ahead</h2>
-                    <p className="text-slate-300 max-w-2xl mx-auto leading-relaxed text-lg">
-                        We are continuously expanding our library. Currently featuring deep-dives into <strong className="text-emerald-400">DBMS</strong>, <strong className="text-orange-400">DSA</strong>, and <strong className="text-blue-400">Python</strong>, we plan to cover Operating Systems, Computer Networks, and more in the near future.
+                <section id="corrections" className="scroll-mt-20 space-y-5 rounded-3xl border border-emerald-600/40 bg-emerald-950/30 p-8 md:p-12">
+                    <h2 className="text-3xl font-bold">Who maintains the lessons?</h2>
+                    <p className="leading-relaxed text-slate-300">
+                        <a className="text-emerald-300 underline" href="https://github.com/lokesh267272">Lokesh Sunkara</a> maintains StudyTheSkill.
+                        The lessons, diagrams and quiz answers live together in our public repository.
+                        When checking a lesson, we compare its explanation with the example, trace the steps in the diagram
+                        and check whether the quiz and expected output agree. For Python examples, we also check what the editor prints.
                     </p>
+                    <h3 className="text-xl font-bold">Report a correction</h3>
+                    <p className="leading-relaxed text-slate-300">
+                        Share the lesson URL, the step that confused you and what you expected to happen.
+                        For a programming example, include the smallest snippet that reproduces the problem.
+                        Reports are public, so please leave out personal details.
+                    </p>
+                    <a className="inline-block font-semibold text-emerald-300 underline" href="https://github.com/lokesh267272/studytheskill/issues">
+                        Open the public issue tracker on GitHub
+                    </a>
                     <div className="pt-6">
                         <Link href="/" className="inline-flex items-center gap-2 px-8 py-4 bg-[#04AA6D] hover:bg-[#028A58] text-white font-bold rounded-xl shadow-[0_0_20px_rgba(4,170,109,0.3)] hover:shadow-[0_0_30px_rgba(4,170,109,0.5)] transition-all transform hover:-translate-y-1">
                             Start Learning Now <ArrowLeft className="rotate-180" size={20} />

@@ -274,11 +274,11 @@ Value X unna any node ki:
 **Idi Enduku Work Avutundi**
 Ordering property binary search enable chesthundi:
 1. Target ni root tho compare cheyandi
-2. Target < root ayithe, left subtree search cheyandi (right half eliminate)
-3. Target > root ayithe, right subtree search cheyandi (left half eliminate)
+2. Target < root ayithe, left subtree search cheyandi (right subtree eliminate)
+3. Target > root ayithe, right subtree search cheyandi (left subtree eliminate)
 4. Found ayye varaku leda NULL reach ayye varaku repeat cheyandi
 
-Prathi step lo, remaining nodes lo half eliminate chesthaaru — ade O(log n)!
+Prathi step lo oka branch follow avutham. Search time height meeda aadharapadutundi.
 
 **BST vs Regular Binary Tree**
 - **Regular Binary Tree:** Ordering constraint ledu. Kevalaam "at most 2 children"
@@ -307,9 +307,9 @@ Elements sorted order lo insert chesthe (1, 2, 3, 4, 5...), BST skewed tree (lin
     },
     '707': {
         title: 'BST lo Searching',
-        definition: "BST search ordering property use chesi prathi step lo remaining nodes lo half eliminate chesthundi. Root nundi start chesi, target value compare cheyandi: less ayithe left ki, greater ayithe right ki, equal ayithe found. Idi O(log n) average time complexity achieve chesthundi.",
-        why: "BST search linear search kanna dramatically faster. Prathi element check cheyadam O(n) badhul, prathi step lo tree half eliminate chesthaaru O(log n). 1 million elements ki, linear search 1 million comparisons chesundi; BST search at most 20 comparisons chesundi. Anduke BSTs database indexes mariyu symbol tables power chesthayi.",
-        example: "Dictionary lo word kavvadam: Page 1 nundi start cheyaru. Middle lo open chesthaaru. Mee word middle word kanna mundu vasthe, first half search chesthaaru. Tarvata vasthe, second half search chesthaaru. Word dorike varaku ee binary division repeat chesthaaru. BST search exactly ila work avutundi — divide and conquer.",
+        definition: "BST lo target current value kanna chinnadi ayithe edamavaipu, peddadi ayithe kudivaipu vellandi. Oka polika tho oka branch ni vadilestam. Rendu vaipula nodes samananga undalsina avasaram ledu.",
+        why: "Search samayam O(h). Ikkada h ante tree height. Balanced tree lo O(log n), oka chain la unte O(n).",
+        example: "1 nundi 7 varaku keys teesukondi. Balanced tree lo 7 kosam 4 → 6 → 7. Ade keys varusaga insert chesthe saadharana BST lo 1 nundi 7 varaku anni chudali.",
         story: `**Binary Search Algorithm**
 
 **Ela Work Avutundi**
@@ -320,15 +320,8 @@ Elements sorted order lo insert chesthe (1, 2, 3, 4, 5...), BST skewed tree (lin
 5. Target > current node → Right subtree search cheyandi (ikkada larger values untaayi)
 6. NULL reach ayithe → Kanugolekapoyaaru, NULL return cheyandi
 
-**Idi Enduku Fast**
-Prathi step lo, remaining nodes lo half eliminate avutundi:
-- Step 1: 50% eliminate (n/2 nodes miguluthayi)
-- Step 2: Remaining lo 50% eliminate (n/4 nodes miguluthayi)
-- Step 3: Remaining lo 50% eliminate (n/8 nodes miguluthayi)
-- ...
-- log₂(n) steps tarvata: 1 node migulutundi (found leda not found)
-
-Idi O(log n) — logarithmic time complexity.
+**Tree aakaram**
+Oka level lo oka node tho polustam. Balanced tree lo 7 kosam 4 → 6 → 7 ani moodu polikalu. Chain lo ade 7 kosam edu polikalu. Tree etthu perigite search pani perugutundi.
 
 **Recursive Implementation**
 \`\`\`
@@ -365,17 +358,12 @@ Node* search(Node* root, int target) {
 - **Recursive:** O(h) ikkada h height (recursion stack)
 - **Iterative:** O(1) — constant space
 
-**Linear Search tho Comparison**
-n = 1,000,000 elements ki:
-- **Linear Search:** 1,000,000 comparisons varaku
-- **BST Search:** 20 comparisons varaku (log₂(1,000,000) ≈ 20)
-
-Adi worst case lo 50,000x faster!`,
+Oke keys unna aakaram maarithe comparisons maarutayi. Root daggara dorikithe okka polika chaalu.`,
         revisionHook: "BST search: root tho compare, smaller ayithe left, larger ayithe right. O(log n) average, O(n) worst (skewed ayithe).",
         belAngle: {
             questionStyle: "Binary Search Tree lo searching yokka time complexity enti, mariyu enduku?",
-            answer: "Average case O(log n) endukante prathi step lo root tho compare chesi left leda right ki velli remaining nodes half eliminate chesthaaru. Worst case O(n) tree skewed (linked list laaga degenerate) ayithe. Logarithmic complexity prathi level lo binary division nundi vasthundi.",
-            confusion: "BST search eppudu O(log n) anukondi. Tree balanced unnapude O(log n). Elements sorted order lo insert chesthe, tree skewed avutundi mariyu search O(n) ki degrade avutundi. Inka, remember BST search linear search O(n) kanna faster, kani hash table lookup O(1) kanna slower."
+            answer: "Oka path maatrame follow avutham. Height h ayithe O(h). Balanced tree lo O(log n), skewed tree lo O(n).",
+            confusion: "BST lo rendu subtrees oke size undalsina avasaram ledu. Saadharana BST lo varusaga keys insert chesthe chain erpadavachu."
         }
     },
     '708': {
@@ -601,7 +589,7 @@ n = 1,000,000 elements ki:
         belAngle: {
             questionStyle: "Tree traversal time complexity gurinchi students chese common mistake enti?",
             answer: "Students traversal O(log n) anukuntharu search operations tho confuse chesi. Kani traversal prathi node ni exactly once visit chesthundi, daani valla tree shape tho sambandham lekundaa O(n) avutundi. Path length meeda depend ayye kevalaam search laanti operations ki balanced trees ki O(log n) complexity undi.",
-            confusion: "Traversal O(n) ni search O(log n) tho confuse cheyakandi. Traversal anni nodes visit cheyaali, so eppudu O(n). Search prathi step lo tree half eliminate cheyochu, balanced trees ki O(log n). Inka, remember traversal complexity tree shape meeda depend avvadu — eppudu O(n) because prathi node visit cheyaali."
+            confusion: "Traversal O(n) ni search O(log n) tho confuse cheyakandi. Traversal anni nodes visit cheyaali, so eppudu O(n). Search oka path follow chestundi. Balanced tree lo O(log n). Inka, remember traversal complexity tree shape meeda depend avvadu — eppudu O(n) because prathi node visit cheyaali."
         }
     },
     '712': {

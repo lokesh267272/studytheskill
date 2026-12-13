@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef, createContext, useContext } from 'react';
+import Link from 'next/link';
+import { AdSense } from './AdSense';
 import { usePathname } from 'next/navigation';
 import { Navbar } from './Layout/Navbar';
 import { Sidebar } from './Sidebar/Sidebar';
@@ -58,6 +60,7 @@ export function CourseLayout({ course, children }: CourseLayoutProps) {
 
     return (
         <LayoutContext.Provider value={{ isSidebarCollapsed, setIsSidebarCollapsed, sidebarOpen, setSidebarOpen }}>
+            <AdSense />
             <div className="flex flex-col h-screen bg-[#f8f9fa] text-slate-800 font-sans overflow-hidden">
                 <div ref={headerRef} className="shrink-0">
                     <Navbar
@@ -87,9 +90,11 @@ export function CourseLayout({ course, children }: CourseLayoutProps) {
                             {children}
                         </div>
 
-                        <div className="w-full text-center py-4 text-xs text-slate-400 font-mono border-t border-slate-200 bg-white/50 backdrop-blur-sm z-10 relative">
-                            Core Concept Mastery • {course.name} Module
-                        </div>
+                        <footer className="flex flex-wrap justify-center gap-x-5 gap-y-2 border-t border-slate-200 bg-white px-4 py-5 text-sm text-slate-600">
+                            <Link className="hover:underline" href="/about">About StudyTheSkill</Link>
+                            <Link className="hover:underline" href="/privacy">Privacy Policy</Link>
+                            <Link className="hover:underline" href="/about#corrections">Report a correction</Link>
+                        </footer>
                     </main>
                 </div>
             </div>

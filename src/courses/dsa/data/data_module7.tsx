@@ -615,11 +615,11 @@ For any node with value X:
 **Why It Works**
 The ordering property enables binary search:
 1. Compare target with root
-2. If target < root, search left subtree (eliminate right half)
-3. If target > root, search right subtree (eliminate left half)
+2. If target < root, search left subtree (eliminate right subtree)
+3. If target > root, search right subtree (eliminate left subtree)
 4. Repeat until found or reach NULL
 
-At each step, you eliminate half the remaining nodes — that's O(log n)!
+Follow one branch per comparison. The height bounds the search time.
 
 **BST vs Regular Binary Tree**
 - **Regular Binary Tree:** No ordering constraint. Just "at most 2 children"
@@ -685,8 +685,8 @@ If elements are inserted in sorted order (1, 2, 3, 4, 5...), the BST becomes a s
                 <SketchCard title="Why BST Works">
                     <div className="text-xs sm:text-sm space-y-2">
                         <p><strong>1.</strong> Compare target with root</p>
-                        <p><strong>2.</strong> If target &lt; root → search LEFT (eliminate right half)</p>
-                        <p><strong>3.</strong> If target &gt; root → search RIGHT (eliminate left half)</p>
+                        <p><strong>2.</strong> If target &lt; root → search LEFT (eliminate right subtree)</p>
+                        <p><strong>3.</strong> If target &gt; root → search RIGHT (eliminate left subtree)</p>
                         <p><strong>4.</strong> Repeat until found or NULL</p>
                         <p className="text-green-600 font-bold mt-2">Result: O(log n) search time!</p>
                     </div>
@@ -706,9 +706,9 @@ If elements are inserted in sorted order (1, 2, 3, 4, 5...), the BST becomes a s
         shortTitle: '7. BST Search',
         type: SectionType.VISUALIZATION,
         slug: 'bst-search',
-        definition: "BST search uses the ordering property to eliminate half the remaining nodes at each step. Starting at the root, compare the target value: if less, go left; if greater, go right; if equal, found. This achieves O(log n) average time complexity.",
-        why: "BST search is dramatically faster than linear search. Instead of checking every element O(n), you eliminate half the tree at each step O(log n). For 1 million elements, linear search needs up to 1 million comparisons; BST search needs at most 20 comparisons. This is why BSTs power database indexes and symbol tables.",
-        example: "Finding a word in a dictionary: You don't start at page 1. You open to the middle. If your word comes before the middle word, you search the first half. If after, you search the second half. You repeat this binary division until you find the word. This is exactly how BST search works — divide and conquer.",
+        definition: "Compare the target with the current node. Stop on equality, go left for a smaller target and right for a larger one. Ordering rules out one subtree. The two branches can have very different sizes.",
+        why: "A search follows one path. Its worst-case cost is O(h) for tree height h. A balanced tree gives O(log n) search. A chain can require O(n) comparisons.",
+        example: "Insert 4, 2, 6, 1, 3, 5, 7 into an ordinary BST. Finding 7 visits 4 → 6 → 7. Insert the same keys in ascending order into an empty BST and the search visits all seven nodes.",
         story: `**The Binary Search Algorithm**
 
 **How It Works**
@@ -719,15 +719,8 @@ If elements are inserted in sorted order (1, 2, 3, 4, 5...), the BST becomes a s
 5. If target > current node → Search right subtree (all values there are larger)
 6. If you reach NULL → Not found, return NULL
 
-**Why It's Fast**
-At each step, you eliminate half the remaining nodes:
-- Step 1: Eliminate 50% (n/2 nodes left)
-- Step 2: Eliminate 50% of remaining (n/4 nodes left)
-- Step 3: Eliminate 50% of remaining (n/8 nodes left)
-- ...
-- After log₂(n) steps: 1 node left (found or not found)
-
-This is O(log n) — logarithmic time complexity.
+**How shape affects search**
+Compare the two insertion orders above. At 4, a search for 7 skips 1, 2 and 3. At 6 it skips 5. In the chain, every left subtree is empty, so each comparison removes only the current node. The number of levels determines the work.
 
 **Recursive Implementation**
 \`\`\`
@@ -764,21 +757,16 @@ Node* search(Node* root, int target) {
 - **Recursive:** O(h) where h is height (recursion stack)
 - **Iterative:** O(1) — constant space
 
-**Comparison with Linear Search**
-For n = 1,000,000 elements:
-- **Linear Search:** Up to 1,000,000 comparisons
-- **BST Search:** Up to 20 comparisons (log₂(1,000,000) ≈ 20)
-
-That's 50,000x faster in worst case!`,
+For those seven keys, finding 7 takes three comparisons in the balanced tree and seven in the chain. A target at the root takes one comparison in either shape.`,
         revisionHook: "BST search: compare with root, go left if smaller, right if larger. O(log n) average, O(n) worst if skewed.",
         belAngle: {
             questionStyle: "What is the time complexity of searching in a Binary Search Tree, and why?",
-            answer: "Average case is O(log n) because at each step, you eliminate half the remaining nodes by comparing with the root and going left or right. Worst case is O(n) if the tree is skewed (degenerates to a linked list). The logarithmic complexity comes from the binary division at each level.",
-            confusion: "Don't assume BST search is always O(log n). It's O(log n) only when the tree is balanced. If elements are inserted in sorted order, the tree becomes skewed and search degrades to O(n). Also, remember that BST search is faster than linear search O(n), but slower than hash table lookup O(1)."
+            answer: "Each comparison follows at most one child. A path has at most h levels, giving O(h) worst-case search. This is O(log n) for a balanced tree and O(n) for a chain.",
+            confusion: "An ordinary BST can become a chain after sorted insertions. Self-balancing trees maintain logarithmic height by restructuring the tree."
         },
         content: (
             <div className="space-y-3 sm:space-y-4 md:space-y-6 px-0 sm:px-0">
-                <p className="text-sm sm:text-base md:text-lg">We don't need to check every node. We can eliminate half the tree at every step!</p>
+                <p className="text-sm sm:text-base md:text-lg">Follow one branch at each step. How many nodes will you visit?</p>
                 <SketchCard title="Interactive Search">
                     <BSTSearchPlayground />
                 </SketchCard>
@@ -803,11 +791,11 @@ That's 50,000x faster in worst case!`,
                         </div>
                         <div className="p-2 border border-black bg-green-50 rounded">
                             <strong className="text-green-700">BST Search</strong>
-                            <p className="mt-1 text-[10px] sm:text-xs">Eliminate half at each step</p>
+                            <p className="mt-1 text-[10px] sm:text-xs">Follow one child per level</p>
                             <p className="text-[10px] sm:text-xs font-bold">O(log n) average</p>
                         </div>
                     </div>
-                    <p className="text-[10px] sm:text-xs mt-3 text-center text-gray-600">For 1M elements: Linear = 1M comparisons, BST = ~20 comparisons!</p>
+                    <p className="text-[10px] sm:text-xs mt-3 text-center text-gray-600">Finding 7 takes 3 comparisons in the balanced example and 7 in the chain.</p>
                 </SketchCard>
 
                 <CodeSnippet
@@ -826,7 +814,7 @@ Node* search(Node* root, int target) {
             </div>
         ),
         mcqs: [
-            { id: 713, question: "Average search time in BST?", options: ["O(n)", "O(log n)", "O(1)"], correctIndex: 1, explanation: "Similar to Binary Search." },
+            { id: 713, question: "Worst-case search time in a height-balanced BST with n nodes?", options: ["O(n)", "O(log n)", "O(1)"], correctIndex: 1, explanation: "Search follows one path. A height-balanced tree has O(log n) levels." },
             { id: 714, question: "Worst case search in BST?", options: ["O(log n)", "O(n)", "O(1)"], correctIndex: 1, explanation: "If the tree becomes a line (skewed)." }
         ]
     },
@@ -1299,7 +1287,7 @@ For n = 1,000,000 elements:
         belAngle: {
             questionStyle: "What is a common mistake students make about tree traversal time complexity?",
             answer: "Students often think traversal is O(log n) because they confuse it with search operations. However, traversal visits every node exactly once, making it O(n) regardless of tree shape. Only operations that depend on path length (like search) have O(log n) complexity for balanced trees.",
-            confusion: "Don't confuse traversal O(n) with search O(log n). Traversal must visit all nodes, so it's always O(n). Search can eliminate half the tree at each step, giving O(log n) for balanced trees. Also, remember that traversal complexity doesn't depend on tree shape — it's always O(n) because you visit every node."
+            confusion: "Don't confuse traversal O(n) with search O(log n). Traversal must visit all nodes, so it's always O(n). Search follows one path, giving O(log n) for balanced trees. Also, remember that traversal complexity doesn't depend on tree shape — it's always O(n) because you visit every node."
         },
         content: (
             <div className="space-y-3 sm:space-y-4 md:space-y-6 px-0 sm:px-0">

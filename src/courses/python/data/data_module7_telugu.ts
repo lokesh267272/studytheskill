@@ -40,7 +40,7 @@ export const module7Telugu: Record<string, any> = {
         explanation:
             'Python lo set ante unordered collection of unique elements. Sets automatically duplicate values remove chestaayi mariyu element position leda insertion order record cheyavu. Index vadtundi set lo items access cheyalemu.',
         keyPoints: [
-            'Sets curly braces {} vadtundi create cheyadaaniki.',
+            'Values unte {1, 2} vaadandi. Khaali set kosam set() vaadandi. {} oka khaali dictionary. Print chesina order maaravachu.',
             'Sets automatically duplicates remove chestaayi.',
             'Set lo elements unordered, ante index numbers (like my_set[0]) vadtundi access cheyalemu.'
         ]

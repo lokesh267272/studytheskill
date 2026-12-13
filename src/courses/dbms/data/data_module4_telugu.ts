@@ -47,20 +47,15 @@ export const module4Telugu: Record<string, any> = {
     },
     't4-4': {
         title: 'BCNF (Strong 3NF)',
-        definition: 'BCNF ante "Super 3NF". Rule: "Nuvvu edaina decide chestunte, nuvvu kachitamga BOSS (Key) ayi undali."',
-        why: 'Konni sarlu regular column Key ni control chestadi. Adi tappu. BCNF danni fix chestundi.',
-        example: '"Professor" -> "Subject". Professor Key kakapothe, ayana Subject ni ela decide chestaru? Ayanani Key cheyandi!',
-        story: `BCNF anedi "Boss Rule".
-        
-        **Rule:** Vere column value ni nuvvu decide chestunte, nuvvu kachitamga Key (Boss) ayi undali.
-        
-        **Tappu:** (Student, Course) Key anukondi.
-        Sudden ga telisindi: "Professor Snape only Potions matrame cheptaru".
-        Ante Professor -> Course.
-        Professor ikkada Key kadu, kani Course ni control chestunnaru. Adi tappu!
-        
-        **Solution:** Professor ni valla sontha Table lo Key ga pettandi.`,
-        revisionHook: 'BCNF = Boss Must Be Key'
+        definition: 'BCNF lo prathi nontrivial dependency X → Y ki X superkey ayi undali. Y lo X ki bayata unna attribute kanisam okati undali.',
+        why: 'Employee ID okkate row ni gurthisthe adi candidate key. ID tho paatu department kalipina row ni gurthinchavachu. Ee rendu superkeys. BCNF ki minimal key avasaram ledu.',
+        example: 'Oka professor oka course maatrame cheptaru. Chala mandi students ade professor daggara chadavachu. Professor → Course unna, professor tho student teliyadu.',
+        story: `**Udaharana**
+        Mira, Dev iddaru Rao daggara Databases chaduvutunnaru. Professor tho course telustundi kani enrollment row teliyadu. Kabatti BCNF rule tappindi.
+
+        **Parishkaram**
+        Teaching lo (Professor, Course), Assignment lo (Student, Professor) pettandi. Professor meeda join chesthe rendu enrollments malli vastayi. Oka student ki oka course lo oke professor ane niyamanni rendu tables kalipi check cheyyalsi ravachu.`,
+        revisionHook: 'Prathi nontrivial dependency lo left side superkey ayi undali.'
     },
     't4-5': {
         title: '4NF (No Multi-Valued Facts)',

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const entries: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'monthly', priority: 1.0 },
+    ...['/about', '/privacy', '/dbms/revision'].map(path => ({ url: baseUrl + path })),
   ];
 
   for (const course of COURSES) {

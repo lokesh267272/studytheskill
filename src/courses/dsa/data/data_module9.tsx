@@ -312,14 +312,8 @@ Each time we call the function, the computer saves where we are (on the call sta
         title: 'Pitfalls and Cheat Sheet',
         shortTitle: '6. Pitfalls & Summary',
         type: SectionType.SUMMARY,
-        definition: "Do not use binary search on unsorted data. The result can be wrong or 'not found' even when the value is there. Summary: Linear = any order, O(n). Binary = sorted only, O(log n). Linked list = linear only.",
-        story: `**Main pitfall**
-Using binary search on an unsorted list. The algorithm assumes order. If the list is not sorted, it can say "not found" when the value is there, or give a wrong answer. Always use linear search on unsorted data, or sort first and then use binary.
-
-**Cheat sheet**
-- **Linear search:** Works on any list. Check one by one. Best O(1), worst O(n).
-- **Binary search:** Sorted list only. Cut in half each time. Best O(1), worst O(log n).
-- **Linked list:** Use linear search only; you cannot jump to the middle.`,
+        definition: "Do not use binary search on unsorted data. The result can be wrong or 'not found' even when the value is there. Summary: Linear = any order, O(n). Binary = sorted only, O(log n). Linked lists favor sequential access.",
+        story: "**Trace a failed search**\nLook for 4 in [7, 2, 9, 4, 6]. The middle value is 9. A binary search for a smaller value discards everything to its right, including 4. With the lower midpoint, it then checks 7 and reports a miss. The value was present at index 3.\n\n**Repeat after sorting**\nNow use [2, 4, 6, 7, 9]. Compare 4 with 6, then 2, then 4. This time the discarded ranges cannot contain the target. The sorted index is 1. Keep the original indices alongside the values if you need them later.\n\nFor one lookup a linear scan avoids sorting. Repeated searches can justify the cost of sorting once, provided you maintain the order when the data changes.",
         content: (
             <div className="space-y-4 sm:space-y-6">
                 <h3 className="text-base sm:text-xl font-bold text-red-600">Do not get lost</h3>
@@ -332,7 +326,7 @@ Using binary search on an unsorted list. The algorithm assumes order. If the lis
                     <ul className="space-y-1.5 sm:space-y-2 font-bold text-sm sm:text-lg">
                         <li className="flex items-center gap-1.5 sm:gap-2"><CheckCircle className="text-green-600 shrink-0 w-4 h-4 sm:w-5 sm:h-5" /> Linear = any order, worst case O(n)</li>
                         <li className="flex items-center gap-1.5 sm:gap-2"><CheckCircle className="text-green-600 shrink-0 w-4 h-4 sm:w-5 sm:h-5" /> Binary = sorted only, worst case O(log n)</li>
-                        <li className="flex items-center gap-1.5 sm:gap-2"><CheckCircle className="text-green-600 shrink-0 w-4 h-4 sm:w-5 sm:h-5" /> Linked list = use linear search only</li>
+                        <li className="flex items-center gap-1.5 sm:gap-2"><CheckCircle className="text-green-600 shrink-0 w-4 h-4 sm:w-5 sm:h-5" /> Linked lists favor a linear scan</li>
                     </ul>
                 </SketchCard>
             </div>

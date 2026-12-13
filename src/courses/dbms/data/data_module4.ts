@@ -177,27 +177,23 @@ export const module4: Module = {
         {
             id: 't4-4',
             title: 'BCNF (Strong 3NF)',
-            definition: 'BCNF is just a stricter, bossier version of 3NF. It says: "If you want to determine anything, you MUST be a candidate key." No ordinary column gets to dictate values.',
-            why: 'Sometimes 3NF misses rare edge cases where a regular column controls a prime key. BCNF cleans up those last few anomalies.',
-            example: 'Imagine a "Professor" column determining the "Subject". If Professor isn\'t a unique Key, this table violates BCNF. Make Professor a key in their own table!',
-            story: `BCNF is the "Boss" rule.
-            
-            **The Rule:** If you are powerful enough to determine another column's value, you MUST be a Key (a Boss).
-            
-            **The Violation:** In a table of (Student, Course, Professor), where Student+Course is the key.
-            Suddenly, we realize: "Professor Snape ONLY teaches Potions".
-            So, knowing the Professor implies the Course.
-            (Professor -> Course).
-            
-            But wait! Professor is not a Key. He's just a regular column. He shouldn't be bossing the Course around!
-            
-            **The Fix:** Promote the Professor to his own table where he IS the key. (Professor -> Course).`,
+            definition: 'A relation is in Boyce–Codd normal form (BCNF) when every nontrivial functional dependency X → Y has a superkey on the left. Nontrivial means Y includes an attribute outside X.',
+            why: 'Suppose an employee ID identifies a row. The combination of employee ID and department also identifies the row. Both are superkeys. Only the minimal one is a candidate key. BCNF allows either as a determinant.',
+            example: 'In Enrollment(Student, Course, Professor), suppose each professor teaches one course and each student has one professor per course. Professor determines Course but does not identify the student. This violates BCNF.',
+            story: `**Find the dependency**
+            Mira and Dev both take Databases with Rao. Each enrollment repeats the fact that Rao teaches Databases. Correcting only one row would give Rao two different courses.
+
+            **Check the keys**
+            (Student, Course) and (Student, Professor) are candidate keys under these rules. Professor alone cannot identify an enrollment. The dependency Professor → Course passes the 3NF test because Course is part of a candidate key, but fails BCNF.
+
+            **Decompose and check**
+            Store (Professor, Course) once in Teaching and (Student, Professor) in Assignment. Join on Professor to recover both enrollments. This is lossless because Professor determines the course in Teaching. Enforcing the original one-professor-per-student-and-course rule can now require a check across both tables.`,
             belAngle: {
                 questionStyle: 'BCNF is strictly stronger than?',
                 answer: '3NF.',
                 confusion: 'Every table in BCNF is in 3NF. But a table in 3NF might NOT be in BCNF.',
             },
-            revisionHook: 'BCNF = Boss Must Be A Key',
+            revisionHook: 'BCNF checks every nontrivial dependency for a superkey on the left.',
             animationType: 'norm_bcnf',
             slug: 'bcnf-strong-3nf',
             mcqs: [
@@ -210,17 +206,17 @@ export const module4: Module = {
                 },
                 {
                     id: 49,
-                    question: "For BCNF, if A -> B, then A must be...?",
+                    question: "In BCNF, for a nontrivial dependency A → B, what must A be?",
                     options: ["A Super Key", "A Primary Key", "A Foreign Key"],
                     correctIndex: 0,
-                    explanation: "The determinant (LHS) must ALWAYS be a super key."
+                    explanation: "A must uniquely identify the row. It can have extra attributes."
                 },
                 {
                     id: 50,
                     question: "Which of the following creates a BCNF violation?",
-                    options: ["A non-key attribute determining a part of a composite key", "A key determining a non-key", "A key determining another key"],
+                    options: ["A nontrivial dependency whose determinant is not a superkey", "A key determining a non-key", "A key determining another key"],
                     correctIndex: 0,
-                    explanation: "If a regular column determines part of the Primary Key, it's 3NF but not BCNF."
+                    explanation: "A determinant that fails to identify the row violates BCNF for a nontrivial dependency."
                 },
                 {
                     id: 51,

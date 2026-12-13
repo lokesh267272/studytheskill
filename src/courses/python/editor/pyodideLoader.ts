@@ -6,8 +6,12 @@
 const PYODIDE_VERSION = '0.26.2';
 const CDN_BASE = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full`;
 
+interface PythonNamespace {
+  destroy(): void;
+}
+
 export interface PyodideInterface {
-  runPythonAsync(code: string): Promise<unknown>;
+  runPythonAsync(code: string, options: { globals: PythonNamespace }): Promise<unknown>;
   runPython(code: string): unknown;
   setStdout?(opts: { batched?: (output: string) => void }): void;
   setStderr?(opts: { batched?: (output: string) => void }): void;
@@ -45,4 +49,30 @@ export function getPyodide(): Promise<PyodideInterface> {
   });
 
   return pyodidePromise;
+}
+
+// Pyodide shares output streams between editors, so serialize runs as well as
+// giving each independent exercise its own Python globals.
+let runQueue: Promise<void> = Promise.resolve();
+
+export function runExample(code: string): Promise<string> {
+  const run = runQueue.then(async () => {
+    const python = await getPyodide();
+    const globals = python.runPython("dict(__name__='__main__')") as PythonNamespace;
+    const lines: string[] = [];
+    const capture = (line: string) => { lines.push(line); };
+    try {
+      python.setStdout?.({ batched: capture });
+      python.setStderr?.({ batched: capture });
+      await python.runPythonAsync(code, { globals });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      lines.push(message.trim().split('\n').pop() || 'Python execution failed');
+    } finally {
+      globals.destroy();
+    }
+    return lines.length ? lines.join('\n') : '(no output)';
+  });
+  runQueue = run.then(() => undefined, () => undefined);
+  return run;
 }

@@ -34,7 +34,7 @@ export default function NotFound() {
             </div>
           </Link>
 
-          <Link href="/python-visual-series/roadmap" className="flex items-center gap-3 p-4 border border-slate-200 rounded-xl hover:border-blue-600 hover:bg-blue-50 transition-colors group">
+          <Link href="/python-visual-series/what-is-programming" className="flex items-center gap-3 p-4 border border-slate-200 rounded-xl hover:border-blue-600 hover:bg-blue-50 transition-colors group">
             <div className="bg-blue-600 p-2 rounded-lg text-white group-hover:scale-110 transition-transform">
               <Code size={20} />
             </div>

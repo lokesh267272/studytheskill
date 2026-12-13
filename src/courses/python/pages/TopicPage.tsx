@@ -1,5 +1,6 @@
 "use client";
 
+import { WorkedExample } from './WorkedExample';
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -280,6 +281,8 @@ export const PythonTopicPage = () => {
                         </>
                     )}
 
+                    <WorkedExample lessonId={currentLesson.id} translated={isTranslated} />
+
                     {currentLesson.animationType && (
                         <AnimationRenderer animationType={currentLesson.animationType} />
                     )}
@@ -310,6 +313,11 @@ export const PythonTopicPage = () => {
                                             starterCode={exercise.starterCode}
                                             expectedOutput={exercise.expectedOutput}
                                         />
+                                        <details className="text-sm text-slate-700">
+                                            <summary className="cursor-pointer font-semibold text-blue-800">Show worked solution</summary>
+                                            <pre className="my-3 overflow-x-auto rounded-lg bg-slate-900 p-4 text-white">{exercise.solution}</pre>
+                                            <p>{exercise.explanation}</p>
+                                        </details>
                                         {exercise.hint && (
                                             <p className="text-xs text-blue-600">Hint: {exercise.hint}</p>
                                         )}
