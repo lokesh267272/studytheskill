@@ -26,6 +26,43 @@ const courseCounts = Object.fromEntries(COURSES.map(course => [
 ]));
 const moduleCount = Object.values(courseCounts).reduce((sum, course) => sum + course.modules, 0);
 
+function StackPractice() {
+    const [items, setItems] = useState([20, 30, 40]);
+    const [message, setMessage] = useState('40 is on top. Push 50, then predict the next pop.');
+    const next = (items.at(-1) ?? 10) + 10;
+    return (
+        <section className="text-slate-800" aria-label="Stack practice">
+            <h3 className="text-lg font-bold">Which number comes out first?</h3>
+            <p className="mt-2 text-sm leading-6">A stack works like an undo history. Each push adds an item on top. A pop removes the most recent item still there.</p>
+            <div className="my-4 flex min-h-44 flex-col-reverse items-center gap-1 rounded-lg bg-slate-50 p-3" aria-label="Stack from bottom to top">
+                {items.length === 0 && <span>Empty stack</span>}
+                {items.map((item, index) => (
+                    <div key={item} className="w-36 rounded bg-teal-800 py-1 text-center font-mono text-sm font-bold text-white last:bg-orange-700">
+                        {item}{index === items.length - 1 && ' ← top'}
+                    </div>
+                ))}
+            </div>
+            <p role="status" className="mb-4 min-h-10 text-sm font-semibold">{message}</p>
+            <div className="flex flex-wrap justify-center gap-2 text-sm font-bold">
+                <button type="button" disabled={items.length >= 5}
+                    className="cursor-pointer rounded-lg bg-teal-800 px-4 py-2 text-white disabled:opacity-50"
+                    onClick={() => {
+                        setItems([...items, next]);
+                        setMessage('Pushed ' + next + '. It will come out first if you pop now.' + (items.length === 4 ? ' This demo holds five items.' : ''));
+                    }}>Push {next}</button>
+                <button type="button" disabled={!items.length}
+                    className="cursor-pointer rounded-lg bg-orange-700 px-4 py-2 text-white disabled:opacity-50"
+                    onClick={() => {
+                        setItems(items.slice(0, -1));
+                        setMessage('Popped ' + items.at(-1) + '. ' + (items.length === 1 ? 'The stack is empty.' : items.at(-2) + ' is now on top.'));
+                    }}>Pop</button>
+                <button type="button" className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2"
+                    onClick={() => { setItems([20, 30, 40]); setMessage('Reset. Try two pops in a row.'); }}>Reset</button>
+            </div>
+        </section>
+    );
+}
+
 export default function LandingPage() {
     const router = useRouter();
     const pathname = usePathname() ?? '/';
@@ -231,7 +268,6 @@ export default function LandingPage() {
                         </div>
                     </section>
                 </div>{/* end hero dark section */}
-            </main>
 
                 {/* ══════════════ DBMS COURSE SHOWCASE ══════════════ */}
                 <section className="bg-[#f0fdf9] py-16 md:py-24" style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 700px' }}>
@@ -364,30 +400,10 @@ export default function LandingPage() {
                                         <span className="text-xs text-slate-400 ml-2 font-mono">Stack Visualization</span>
                                     </div>
                                     <div className="p-6">
-                                        <div className="text-center font-bold text-lg text-slate-800 mb-4">Stack Data Structure</div>
-                                        <div className="flex items-end justify-center gap-8">
-                                            {/* Stack visualization */}
-                                            <div className="flex flex-col items-center gap-1">
-                                                <div className="text-xs font-bold text-green-800 mb-1">PUSH(50)</div>
-                                                <div className="w-24 h-9 bg-green-100 border-2 border-green-400 rounded flex items-center justify-center text-sm font-bold text-green-700">50</div>
-                                                <div className="text-green-500 text-lg">↓</div>
-                                            </div>
-                                            <div className="flex flex-col items-center gap-0.5">
-                                                <div className="w-28 h-9 bg-teal-700 rounded flex items-center justify-center text-sm font-bold text-white">Element 40</div>
-                                                <div className="w-28 h-9 bg-teal-700 rounded flex items-center justify-center text-sm font-bold text-white">Element 30</div>
-                                                <div className="w-28 h-9 bg-teal-700 rounded flex items-center justify-center text-sm font-bold text-white">Element 20</div>
-                                                <div className="w-28 h-2 bg-slate-300 rounded-b mt-1" />
-                                                <div className="text-[10px] text-slate-600 mt-1">LIFO: Last-In, First-Out</div>
-                                            </div>
-                                            <div className="flex flex-col items-center gap-1">
-                                                <div className="text-xs font-bold text-red-700 mb-1">POP() → 40</div>
-                                                <div className="w-24 h-9 bg-red-100 border-2 border-red-300 rounded flex items-center justify-center text-sm font-bold text-red-800">40</div>
-                                                <div className="text-red-400 text-lg">↑</div>
-                                            </div>
-                                        </div>
+                                        <StackPractice />
                                         <div className="mt-5 flex justify-center">
                                             <Link href="/dsa/module-5-stacks-1-intro-terms" className="px-4 py-2 bg-[#c2410c] text-white text-sm font-bold rounded-lg hover:bg-[#9a3412] transition-colors">
-                                                Try Interactive Demo →
+                                                Open the stack lesson →
                                             </Link>
                                         </div>
                                     </div>
@@ -584,6 +600,8 @@ export default function LandingPage() {
                         </div>
                     </div>
                 </section>
+
+            </main>
 
                 {/* ══════════════ FOOTER ══════════════ */}
                 <footer className="bg-[#282A35] text-white">

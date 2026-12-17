@@ -5,7 +5,6 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { motion } from 'framer-motion';
 import { PanelLeftClose, PanelLeftOpen, Maximize, Minimize, ChevronLeft, ChevronRight, Languages } from 'lucide-react';
 import { useLayoutContext } from '../../../components/CourseLayout';
 import { SketchyButton } from '../../../components/Controls/SketchyComponents';
@@ -241,11 +240,8 @@ export const PythonTopicPage = () => {
                     </div>
                 )}
 
-                <motion.div
+                <div
                     key={currentLesson.id}
-                    initial={{ opacity: 0, x: 14 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -14 }}
                     className="space-y-6"
                 >
                     <TopicHeadingBar
@@ -263,7 +259,7 @@ export const PythonTopicPage = () => {
                             </SketchyButton>
                         )}
                     />
-                    {currentLesson.animationType !== 'bitwise-lab-interactive' && currentLesson.animationType !== 'logical-lab-interactive' && currentLesson.animationType !== 'logic-flow-lab-interactive' && (
+                    {displayExplanation && (
                         <>
                             <ConceptDefinitionSection>
                                 {displayExplanation}
@@ -350,7 +346,7 @@ export const PythonTopicPage = () => {
                             )}
                         </div>
                     </nav>
-                </motion.div>
+                </div>
             </div>
         </div>
     );

@@ -12,11 +12,11 @@ export const module3Telugu: Record<string, any> = {
     },
     'py-m3-l2': {
         explanation:
-            'Python lo, float (floating-point number) ante decimal point leda scientific notation unna number. Idi real numbers ni represent chestundi, whole number kante ekkuva precision kavalasinappudu vadataru. Python lo floats usually double precision lo implement avtaayi, daadaapu 15 decimal places accuracy istaayi.',
+            'Python lo, float (floating-point number) ante decimal point leda scientific notation unna number. Idi real numbers ni represent chestundi, whole number kante ekkuva precision kavalasinappudu vadataru. Python lo floats usually double precision lo implement avtaayi, daadaapu 15 significant digits accuracy istaayi.',
         keyPoints: [
             'Floats real numbers ni represent chestaayi: 3.14, -1.0, 0.0.',
             'Vaatilo decimal point leda scientific "e" notation untundi.',
-            'Floats ki limited precision untundi (~15 decimal places accuracy).',
+            'Floats ki limited precision untundi (~15 significant digits accuracy).',
             'type(value) vadite value type check cheyochu, adi <class \'float\'> return chestundi.'
         ]
     },
@@ -46,7 +46,7 @@ export const module3Telugu: Record<string, any> = {
         explanation:
             'Type conversion leda "casting" ante value ni oka data type nundi inkoka data type ki change cheyadam. Python lo, idi interpreter dwara implicitly (like `int` mariyu `float` add chesettappudu) leda programmer dwara explicitly `int()`, `float()`, `str()`, mariyu `bool()` laanti built-in functions vadtaru. Oka operation ki specific data type kavalasinappudu idi essential, like text tho number concatenate chesettappudu.',
         keyPoints: [
-            'Casting variable ni oka data type nundi inkokadaniki change chestundi.',
+            'Conversion oka value istundi. Tarvata vadalante result ni save cheyandi.',
             'Explicit casting functions vadataru: `int()`, `float()`, `str()`, `bool()`.',
             '`int(3.9)` decimal ni truncate chesi `3` istundi.',
             '`float(5)` decimal add chesi `5.0` chestundi.',

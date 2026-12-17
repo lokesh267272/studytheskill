@@ -27,11 +27,11 @@ const module3Lessons: PythonLesson[] = [
         id: 'py-m3-l2',
         title: 'Float Data Type',
         slug: 'float-data-type',
-        explanation: 'In Python, a float (floating-point number) is a number that contains a decimal point or uses scientific notation. It represents real numbers and is typically used when you need more precision than a whole number can provide. Floats in Python are usually implemented as double precision, giving them about 15 decimal places of accuracy.',
+        explanation: 'In Python, a float (floating-point number) is a number that contains a decimal point or uses scientific notation. It represents real numbers and is typically used when you need more precision than a whole number can provide. Floats in Python are usually implemented as double precision, giving them about 15 significant digits of accuracy.',
         keyPoints: [
             'Floats represent real numbers: 3.14, -1.0, 0.0.',
             'They contain a decimal point or scientific "e" notation.',
-            'Floats have limited precision (~15 decimal places of accuracy).',
+            'Floats have limited precision (~15 significant digits of accuracy).',
             'You can check a value\'s type using type(value), which returns <class \'float\'>.'
         ],
         hasEditor: false,
@@ -74,7 +74,7 @@ const module3Lessons: PythonLesson[] = [
         explanation:
             'Type conversion or "casting" is the process of changing a value from one data type to another. In Python, this can be done implicitly by the interpreter (like adding an `int` and a `float`) or explicitly by the programmer using built-in functions like `int()`, `float()`, `str()`, and `bool()`. This is essential when a specific data type is required for an operation, such as concatenating text with a number.',
         keyPoints: [
-            'Casting changes a variable from one data type to another.',
+            'A conversion returns a value. Save the result if you need it later.',
             'Explicit casting uses functions: `int()`, `float()`, `str()`, `bool()`.',
             '`int(3.9)` truncates the decimal and results in `3`.',
             '`float(5)` adds a decimal making it `5.0`.',

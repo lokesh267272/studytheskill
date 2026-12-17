@@ -14,11 +14,11 @@ export const module6Telugu: Record<string, any> = {
     },
     'py-m6-l2': {
         explanation:
-            'while loop oka condition True ga unnapudu oka block of code ni repeat chestundi. Prathi iteration ki mundu, Python condition check chestundi — True ayite body run avtundi; False ayite loop aagipoyyi execution next unindented line tho continue avtundi. Loop body lopala condition ni update cheyali (example ki counter increment cheyali), lekapothe loop forever run avtundi (infinite loop). Mundu enni saarlu code repeat avvalo teliyanappudu while loops ideal.',
+            'while loop oka condition True ga unnapudu oka block of code ni repeat chestundi. Prathi iteration ki mundu, Python condition check chestundi — True ayite body run avtundi; False ayite loop aagipoyyi execution next unindented line tho continue avtundi. Condition false ayina leda break run ayina loop aaguthundi. Mundu enni saarlu code repeat avvalo teliyanappudu while loops ideal.',
         keyPoints: [
             'while condition: — condition True ga unnapudu body run avtundi.',
             'Condition prathi iteration ki mundu check avtundi, tarvata kaadu.',
-            'Infinite loops avoid cheyadaaniki loop lopala condition variable change cheyali.',
+            'Loop ela aaguthundo munduga alochinchandi.',
             'Counter variable loop ki mundu initialize chesi lopala update chestaru.',
             'while True: intentional infinite loop create chestundi (break tho stop chestaru).',
             'Indentation (4 spaces) ee lines loop body ki belong avtayo define chestundi.',

@@ -1,5 +1,6 @@
 "use client";
 
+import { TraceExercise } from '@/components/TraceExercise';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -384,6 +385,7 @@ export const TopicViewer: React.FC<Props> = ({ topic }) => {
               <span className="hidden md:inline text-[10px] font-mono text-slate-400 uppercase tracking-tighter">Click &quot;Next&quot; to build the model</span>
             </div>
             <AnimationCanvas type={topic.animationType} />
+            <TraceExercise slug={topic.slug} />
           </div>
         </div>
 

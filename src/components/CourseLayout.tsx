@@ -60,7 +60,7 @@ export function CourseLayout({ course, children }: CourseLayoutProps) {
 
     return (
         <LayoutContext.Provider value={{ isSidebarCollapsed, setIsSidebarCollapsed, sidebarOpen, setSidebarOpen }}>
-            <AdSense />
+            {pathname?.startsWith(course.basePath + '/') && pathname !== course.revisionPath && <AdSense />}
             <div className="flex flex-col h-screen bg-[#f8f9fa] text-slate-800 font-sans overflow-hidden">
                 <div ref={headerRef} className="shrink-0">
                     <Navbar
@@ -85,7 +85,7 @@ export function CourseLayout({ course, children }: CourseLayoutProps) {
                         revisionPath={course.revisionPath}
                     />
 
-                    <main ref={mainRef} className="flex-1 overflow-y-auto w-full relative">
+                    <main ref={mainRef} className="min-w-0 flex-1 overflow-y-auto w-full relative">
                         <div className="min-h-full pb-20 md:p-0">
                             {children}
                         </div>

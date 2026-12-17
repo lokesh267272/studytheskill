@@ -1,3 +1,5 @@
+import practiceCases from './practiceCases.json';
+
 interface Walkthrough {
     heading: string;
     body: string;
@@ -145,11 +147,14 @@ const examples: Record<string, { code: string; en: Walkthrough; te: Walkthrough 
 
 export function WorkedExample({ lessonId, translated }: { lessonId: string; translated: boolean }) {
     const example = examples[lessonId];
-    if (!example) return null;
-    const text = translated ? example.te : example.en;
+    const practice = practiceCases[lessonId as keyof typeof practiceCases];
+    if (!example && !practice) return null;
+    const text = practice ?? (translated ? example.te : example.en);
+    const code = practice?.code ?? example.code;
 
     return (
         <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 leading-7 text-slate-700 md:p-7">
+            {practice && translated && <p className="text-sm font-bold text-blue-800">Practice in English</p>}
             <h2 className="text-xl font-bold text-slate-900">{text.heading}</h2>
             <p>{text.body}</p>
             {lessonId === 'py-m1-l3' && (
@@ -157,9 +162,12 @@ export function WorkedExample({ lessonId, translated }: { lessonId: string; tran
                     Download Python from python.org
                 </a>
             )}
-            <pre className="overflow-auto rounded-lg bg-slate-900 p-4 text-sm leading-6 text-slate-50"><code>{example.code}</code></pre>
+            <pre className="overflow-auto rounded-lg bg-slate-900 p-4 text-sm leading-6 text-slate-50"><code>{code}</code></pre>
             <details>
                 <summary className="cursor-pointer font-semibold text-blue-800">{text.question}</summary>
+                {practice && (
+                    <pre className="mt-3 overflow-x-auto rounded-lg bg-emerald-50 p-4 text-sm text-emerald-950" aria-label="Expected output">{practice.output}</pre>
+                )}
                 <p className="mt-2">{text.answer}</p>
             </details>
         </section>

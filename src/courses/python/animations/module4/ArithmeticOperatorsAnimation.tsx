@@ -209,7 +209,7 @@ function DesktopLayout() {
 
             <rect x="490" y="692" width="440" height="46" rx="6" fill="#0f172a" stroke="#06b6d4" strokeWidth="1.5" />
             <rect x="490" y="692" width="5" height="46" rx="2" fill="#06b6d4" />
-            <text x="510" y="711" fontSize="13" fill="#22d3ee" fontWeight="bold">// drops the decimal</text>
+            <text x="510" y="711" fontSize="13" fill="#22d3ee" fontWeight="bold">// rounds down</text>
             <text x="510" y="728" fontSize="12" fill="#94a3b8" fontFamily="'Courier New', monospace">10 // 3 → <tspan fill="#22d3ee">3</tspan>  (not 3.33…)</text>
         </g>
     );

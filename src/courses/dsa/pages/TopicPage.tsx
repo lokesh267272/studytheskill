@@ -1,5 +1,6 @@
 "use client";
 
+import { TraceExercise } from '@/components/TraceExercise';
 import React, { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -7,7 +8,6 @@ import { contentData } from '../data/data';
 import { SectionType } from '../types';
 import { useLayoutContext } from '../../../components/CourseLayout';
 import { QuizComponent } from '../components/Quiz';
-import { motion } from 'framer-motion';
 import { SketchyButton, SketchyBox, TeacherNote } from '../../../components/Controls/SketchyComponents';
 import { TopicHeadingBar } from '../../../components/TopicHeadingBar';
 import { ConceptDefinitionSection } from '../../../components/ConceptDefinitionSection';
@@ -222,11 +222,8 @@ export const DSATopicPage = () => {
                 </div>
             )}
 
-            <motion.div
+            <div
                 key={currentSection.id}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
                 className={`max-w-7xl mx-auto p-3 md:p-8 lg:p-12 ${isFullscreen ? 'max-w-none pb-24 md:pb-12' : ''}`}
             >
 
@@ -324,6 +321,7 @@ export const DSATopicPage = () => {
                             </section>
                         )}
 
+                        <TraceExercise slug={topicSlug} />
                         {currentSection.content && (
                             <section>
                                 <div className="flex justify-between items-center mb-3 md:mb-5 flex-wrap gap-2">
@@ -534,7 +532,7 @@ export const DSATopicPage = () => {
 
                     </div>
                 )}
-            </motion.div>
+            </div>
         </div>
     );
 };

@@ -17,7 +17,7 @@ const module9Lessons: PythonLesson[] = [
         keyPoints: [
             'A class is defined using the `class` keyword followed by the class name (conventionally in PascalCase).',
             'A class body contains method definitions and optionally class-level attributes.',
-            'A class by itself does nothing until you create an object (instance) from it.',
+            'Python executes the class body when defining a class. You can read a class attribute before creating an instance.',
         ],
         hasEditor: true,
         starterCode: 'class Dog:\n    sound = "Woof"\n\nprint(Dog)\nprint(type(Dog))',
@@ -29,10 +29,10 @@ const module9Lessons: PythonLesson[] = [
         title: 'What is an Object?',
         slug: 'what-is-an-object',
         explanation:
-            'An object is a specific instance created from a class. While a class is the blueprint, an object is a real thing built from that blueprint. Each object has its own copy of the data defined by the class.',
+            'Calling an ordinary class such as Dog creates an instance. Each dog can have its own attributes and can also read shared attributes defined on Dog.',
         keyPoints: [
             'An object is created by calling the class name with parentheses, like calling a function: `MyClass()`.',
-            'Each object is a unique instance — multiple objects from the same class are independent of each other.',
+            'Assigning an existing instance to another name gives you two references to the same object.',
             'You can verify an object\'s type using `type()` or `isinstance()`.',
         ],
         hasEditor: true,
@@ -46,10 +46,10 @@ const module9Lessons: PythonLesson[] = [
         title: 'The __init__ Constructor',
         slug: 'init-constructor',
         explanation:
-            'The `__init__` method is a special method that Python automatically calls every time you create a new object. It is used to initialize the object\'s attributes with starting values. Think of it as the "setup routine" for your new object.',
+            'For an ordinary class, Python calls `__init__` after `__new__` has created the instance. It is used to initialize the object\'s attributes with starting values. Think of it as the "setup routine" for your new object.',
         keyPoints: [
-            '`__init__` is called automatically when you create an object — you never call it directly.',
-            'The first parameter of `__init__` is always `self`, which refers to the new object being created.',
+            '`__init__` is called automatically when you create an object — you usually let Python call it for you.',
+            'The first parameter refers to the new instance. Most Python programmers name it self.',
             'Arguments passed during object creation (e.g., `Dog("Rex")`) are forwarded to `__init__` after `self`.',
         ],
         hasEditor: true,
@@ -63,10 +63,10 @@ const module9Lessons: PythonLesson[] = [
         title: 'Instance Variables',
         slug: 'instance-variables',
         explanation:
-            'Instance variables are attributes that belong to a specific object. Each object created from a class gets its own independent copy of instance variables. Changing one object\'s data does not affect another.',
+            'Instance variables store data on an individual object. To give each dog its own list of tricks, create an empty list during each initialization.',
         keyPoints: [
             'Instance variables are created by assigning to `self.variable_name` inside methods (usually `__init__`).',
-            'Each object stores its own values — they are completely independent.',
+            'Two instance attributes can refer to the same object if you assign them the same list.',
             'Access instance variables using dot notation: `object.variable_name`.',
         ],
         hasEditor: true,
@@ -83,7 +83,7 @@ const module9Lessons: PythonLesson[] = [
             'Methods are functions defined inside a class. They describe the behaviors that objects of that class can perform. Methods can access and modify the object\'s instance variables through the `self` parameter.',
         keyPoints: [
             'Methods are defined with `def` inside the class body, just like regular functions.',
-            'The first parameter of every method is `self`, which gives the method access to the calling object\'s data.',
+            'An instance method receives the object as its first argument, conventionally named self.',
             'You call a method using dot notation: `object.method_name()`.',
         ],
         hasEditor: true,
@@ -94,7 +94,7 @@ const module9Lessons: PythonLesson[] = [
     },
     {
         id: 'py-m9-l6',
-        title: 'The self Keyword',
+        title: 'The self Parameter',
         slug: 'the-self-keyword',
         explanation:
             'The `self` parameter is a reference to the current instance of the class. It is how a method knows which object\'s data to read or write. Python passes `self` automatically — you just need to include it as the first parameter.',

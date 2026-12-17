@@ -1,13 +1,13 @@
 export const module4Telugu: Record<string, any> = {
     'py-m4-l1': {
         explanation:
-            'Arithmetic operators Python lo mathematical calculations cheyyadaaniki vadataru, calculator laaga. Python lo seven arithmetic operators untaayi: addition (+), subtraction (−), multiplication (*), division (/), floor division (//), modulus (%), mariyu exponentiation (**). Division eppudu float return chestundi, floor division decimal drop chesi integer return chestundi. Modulus operator division tarvata remainder istundi, exponentiation number ni power ki raise chestundi.',
+            'Arithmetic operators Python lo mathematical calculations cheyyadaaniki vadataru, calculator laaga. Python lo seven arithmetic operators untaayi: addition (+), subtraction (−), multiplication (*), division (/), floor division (//), modulus (%), mariyu exponentiation (**). Integers tho / float istundi. // quotient ni kinda unna integer vaipu round chestundi. Float operand unte result kuda float. Modulus operator division tarvata remainder istundi, exponentiation number ni power ki raise chestundi.',
         keyPoints: [
             '+ rendu numbers add chestundi: 5 + 3 → 8.',
             '- subtract chestundi: 10 - 4 → 6.',
             '* multiply chestundi: 3 * 7 → 21.',
             '/ divide chesi eppudu float return chestundi: 10 / 3 → 3.333…',
-            '// floor-divide chestundi (decimal drop): 10 // 3 → 3.',
+            '// kinda vaipu round chestundi. 10 // 3 = 3, -10 // 3 = -4.',
             '% remainder istundi (modulus): 10 % 3 → 1.',
             '** power ki raise chestundi (exponentiation): 2 ** 4 → 16.'
         ]

@@ -12,12 +12,11 @@ const module2Lessons: PythonLesson[] = [
         id: 'py-m2-l1',
         title: 'What is Memory?',
         slug: 'what-is-memory',
-        explanation:
-            'A computer has memory (RAM) made up of tiny numbered cells. Each cell can hold a piece of data. Variables give friendly names to these cells so your program can store a value once and use it many times without remembering raw addresses.',
+        explanation: "RAM holds the data a running program uses. Picture the grid below as a simplified map of bytes. Python builds objects from this storage and lets you refer to them by name. An object can occupy many bytes, and several names can refer to the same object.",
         keyPoints: [
-            'RAM is a grid of numbered storage cells.',
-            'Variables are labels that point to memory cells.',
-            'Storing a value means writing data into a specific cell.'
+            "Each address in this model identifies one byte.",
+            "The grid illustrates storage. Python manages the actual addresses for you.",
+            "A Python name refers to an object. Two names can share a single list."
         ],
         hasEditor: false,
         animationType: 'memory-grid'
@@ -40,12 +39,11 @@ const module2Lessons: PythonLesson[] = [
         id: 'py-m2-l2',
         title: 'What is a Variable?',
         slug: 'what-is-a-variable',
-        explanation:
-            'A variable is a name that points to a value stored in memory. Think of it as a label you stick on a box — the label is the variable name, and the data inside the box is the value. When you write x = 10, Python creates a box in memory, puts 10 inside, and attaches the label "x" so you can find it later.',
+        explanation: "A Python variable is a name bound to an object. In the box diagram the label is the name and the box represents the object. Assigning a second label to the same box lets you read the same value through either name.",
         keyPoints: [
-            'A variable is a name pointing to a value.',
-            'It acts as a label for a memory location.',
-            'x = 10 means: create a box, store 10, label it x.'
+            "Read x = 10 as binding x to the integer 10.",
+            "Python may reuse an existing integer object.",
+            "Reading a name before it has been defined can raise NameError."
         ],
         hasEditor: false,
         animationType: 'variable-box'
@@ -55,10 +53,10 @@ const module2Lessons: PythonLesson[] = [
         title: 'Variable Assignment',
         slug: 'variable-assignment',
         explanation:
-            'Assignment is the act of connecting a name to a value. When you write x = 10, Python first creates the value 10 in memory, then creates a label called x, and finally binds the label to that value. The = sign does not mean "equals" in math — it means "assign this value to this name."',
+            'Assignment is the act of connecting a name to a value. When you write x = 10, Python evaluates the expression on the right and binds x to the result. The = sign does not mean "equals" in math — it means "assign this value to this name."',
         keyPoints: [
             'x = 10 means: assign the value 10 to the name x.',
-            'Python creates the value first, then binds the name to it.',
+            'Python evaluates the right side first, then binds the name to it.',
             'The = sign is the assignment operator, not a math equality check.'
         ],
         hasEditor: false,
@@ -68,12 +66,11 @@ const module2Lessons: PythonLesson[] = [
         id: 'py-m2-l4',
         title: 'Reassigning Variables',
         slug: 'reassigning-variables',
-        explanation:
-            'When you write x = 20 after x = 10, Python does not change the 10. It creates a brand-new object 20 in a different memory location, then moves the label x to point at it. The old 10, now unlabelled, is automatically deleted by garbage collection. This is why reassignment is "moving the label," not "editing the box."',
+        explanation: "Run x = 10 followed by x = 20. Reading x now gives 20. The first integer keeps its value, and another name can still refer to it. Python may reuse an existing object when it evaluates the right side of an assignment.",
         keyPoints: [
-            'Reassignment creates a new object in memory — it does not edit the old one.',
-            'The variable label detaches from the old value and points to the new one.',
-            'The old, unreferenced value is automatically garbage-collected by Python.'
+            "Assignment changes which object a name refers to.",
+            "Changing a shared list in place affects everyone holding that list.",
+            "An unreachable object may be collected later. Assignment makes no promise about when memory is released."
         ],
         hasEditor: false,
         animationType: 'reassignment'
@@ -83,9 +80,9 @@ const module2Lessons: PythonLesson[] = [
         title: 'Naming Rules',
         slug: 'naming-rules',
         explanation:
-            'Python variable names must start with a letter or underscore, and can only contain letters, digits, and underscores. Names are case-sensitive, so "score" and "Score" are different variables. You cannot use Python reserved keywords like class, if, or return as variable names.',
+            'For ASCII identifiers, Python variable names must start with a letter or underscore, and can only contain letters, digits, and underscores. Names are case-sensitive, so "score" and "Score" are different variables. You cannot use Python reserved keywords like class, if, or return as variable names.',
         keyPoints: [
-            'Must start with a letter (a–z, A–Z) or underscore (_).',
+            'ASCII names start with a letter (a–z, A–Z) or underscore (_). Python also accepts many Unicode letters.',
             'Can contain letters, digits (0–9), and underscores only.',
             'Names are case-sensitive: score ≠ Score ≠ SCORE.',
             'Cannot use Python keywords like class, if, for, return.'

@@ -39,7 +39,11 @@ export const module5Telugu: Record<string, any> = {
         ]
     },
     'py-m5-l4': {
-        explanation: '',
-        keyPoints: []
+        explanation: "Age Check lo age >= 18 ani test chestam. 17 ki oka daari, 18 ki inkoka daari vastundi. Start nundi condition varaku velli result ki saripoye arrow ni follow avvandi.",
+        keyPoints: [
+            "Run Logic nokke mundu output oohinchandi.",
+            "17, 18, 19 values tho test cheyandi.",
+            "Temperature lo modati condition match ayyaka ye tests skip avutayo chudandi."
+        ]
     }
 };

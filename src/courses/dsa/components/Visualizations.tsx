@@ -483,7 +483,7 @@ export const ComplexityGraph: React.FC<{ types: ('O(1)' | 'O(log n)' | 'O(n)' | 
     return (
         <div className="space-y-2 md:space-y-3 px-1">
             <div className="h-56 md:h-72 w-full bg-white border-2 border-black p-2 md:p-3 rounded-lg relative shadow-sketch">
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 480, height: 200 }}>
                     <LineChart data={data} margin={{ top: 5, right: 10, left: 5, bottom: 20 }}>
                         <CartesianGrid strokeDasharray="4 4" opacity={0.15} />
                         <XAxis dataKey="n" tick={{ fontSize: 9 }} stroke="#666">

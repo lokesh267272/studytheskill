@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 
 /* ─────────────────────────────────────────────────────────
    Desktop SVG  (900 × 750)
-   Timeline:  x=10 → x=20 → wire moves → garbage collected
+   Timeline:  x=10 → x=20 → wire moves → x now refers to 20
    ───────────────────────────────────────────────────────── */
 
 const DesktopSVG = () => {
@@ -112,7 +112,7 @@ const DesktopSVG = () => {
                     100% { opacity:0; r:16; }
                 }
 
-                /* ── PHASE 5: Garbage collection (6.5-8s) ── */
+                /* ── PHASE 5: Previous binding (6.5-8s) ── */
                 @keyframes ra-gray-out {
                     0%   { opacity:1; filter:none; }
                     100% { opacity:0.5; filter:grayscale(1) brightness(0.6); }
@@ -210,17 +210,12 @@ const DesktopSVG = () => {
                 </g>
             </g>
 
-            {/* Red X cross over old value (Phase 5) */}
-            <g className="ra-p5-gc" opacity={0}>
-                <line x1={480} y1={170} x2={600} y2={290} stroke="#ef4444" strokeWidth={3.5} strokeLinecap="round" className="ra-p5-cross" />
-                <line x1={600} y1={170} x2={480} y2={290} stroke="#ef4444" strokeWidth={3.5} strokeLinecap="round" className="ra-p5-cross" />
-            </g>
 
-            {/* Garbage Collected label (Phase 5) */}
+            {/* Previous binding label (Phase 5) */}
             <g className="ra-p5-gc" opacity={0}>
                 <rect x={455} y={305} width={170} height={30} rx={8} fill="#fef2f2" stroke="#fca5a5" strokeWidth={1.5} filter="url(#ra-glow-red)" />
                 <text x={540} y={325} textAnchor="middle" fontSize={11} fontWeight={800} fill="#dc2626" fontFamily="system-ui,sans-serif" letterSpacing={0.5}>
-                    {"🗑 GARBAGE COLLECTED"}
+                    {"x no longer refers to 10"}
                 </text>
             </g>
 
@@ -231,11 +226,11 @@ const DesktopSVG = () => {
             {/* Burst ring */}
             <circle cx={740} cy={400} className="ra-p3-ring" fill="none" stroke="#06b6d4" strokeWidth={2.5} opacity={0} />
 
-            {/* "New Object Created!" label */}
+            {/* "Next value" label */}
             <g className="ra-p3-label" opacity={0}>
                 <rect x={650} y={340} width={180} height={28} rx={8} fill="#ecfdf5" stroke="#6ee7b7" strokeWidth={1.5} />
                 <text x={740} y={359} textAnchor="middle" fontSize={12} fontWeight={800} fill="#059669" fontFamily="system-ui,sans-serif">
-                    {"✨ New Object Created!"}
+                    {"Next value for x"}
                 </text>
             </g>
 
@@ -336,10 +331,10 @@ const DesktopSVG = () => {
             <g className="ra-p5-gc" opacity={0} style={{ animationDelay: '7.4s' }}>
                 <rect x={360} y={615} width={260} height={55} rx={12} fill="#fef2f2" stroke="#fca5a5" strokeWidth={1.5} />
                 <text x={490} y={640} textAnchor="middle" fontSize={13} fontWeight={700} fill="#991b1b" fontFamily="system-ui,sans-serif">
-                    {"Old 10 has no label → deleted"}
+                    {"10 keeps its value"}
                 </text>
                 <text x={490} y={658} textAnchor="middle" fontSize={11} fill="#dc2626" fontFamily="system-ui,sans-serif">
-                    {"Python garbage-collects unused data"}
+                    {"Other names can still refer to 10"}
                 </text>
             </g>
 
@@ -347,7 +342,7 @@ const DesktopSVG = () => {
             <g className="ra-p5-gc" style={{ animationDelay: '8.0s' }} opacity={0}>
                 <rect x={130} y={695} width={640} height={40} rx={12} fill="#f1f5f9" stroke="#e2e8f0" strokeWidth={1.5} />
                 <text x={450} y={721} textAnchor="middle" fontSize={14} fontWeight={700} fill="#334155" fontFamily="system-ui,sans-serif">
-                    {"Reassignment creates a new object  →  moves the label  →  old object is cleaned up"}
+                    {"Read the right side first, then move the label x to its result."}
                 </text>
             </g>
 
@@ -504,21 +499,16 @@ const MobileSVG = () => {
                 </g>
             </g>
 
-            {/* Red X over 10 */}
-            <g className="ra-p5-gc-m" opacity={0}>
-                <line x1={240} y1={125} x2={350} y2={235} stroke="#ef4444" strokeWidth={3} strokeLinecap="round" className="ra-p5-cross-m" />
-                <line x1={350} y1={125} x2={240} y2={235} stroke="#ef4444" strokeWidth={3} strokeLinecap="round" className="ra-p5-cross-m" />
-            </g>
             <g className="ra-p5-gc-m" opacity={0}>
                 <rect x={225} y={250} width={150} height={24} rx={7} fill="#fef2f2" stroke="#fca5a5" strokeWidth={1} filter="url(#ra-glow-red-m)" />
-                <text x={300} y={267} textAnchor="middle" fontSize={9} fontWeight={800} fill="#dc2626" fontFamily="system-ui,sans-serif">{"🗑 GARBAGE COLLECTED"}</text>
+                <text x={300} y={267} textAnchor="middle" fontSize={9} fontWeight={800} fill="#dc2626" fontFamily="system-ui,sans-serif">{"x no longer refers to 10"}</text>
             </g>
 
             {/* Value 20 */}
             <circle cx={300} cy={460} className="ra-p3-ring-m" fill="none" stroke="#06b6d4" strokeWidth={2} opacity={0} />
             <g className="ra-p3-label-m" opacity={0}>
                 <rect x={220} y={395} width={160} height={24} rx={7} fill="#ecfdf5" stroke="#6ee7b7" strokeWidth={1} />
-                <text x={300} y={412} textAnchor="middle" fontSize={10} fontWeight={800} fill="#059669" fontFamily="system-ui,sans-serif">{"✨ New Object Created!"}</text>
+                <text x={300} y={412} textAnchor="middle" fontSize={10} fontWeight={800} fill="#059669" fontFamily="system-ui,sans-serif">{"Next value for x"}</text>
             </g>
             <g className="ra-p3-val20-m" style={{ transformOrigin: '300px 460px' }}>
                 <rect x={230} y={425} width={130} height={130} rx={16} fill="url(#ra-val2-grad-m)" stroke="#06b6d4" strokeWidth={2} filter="url(#ra-glow-cyan-m)" />
@@ -574,15 +564,15 @@ const MobileSVG = () => {
             </g>
             <g className="ra-p5-gc-m" style={{ animationDelay: '7.2s' }} opacity={0}>
                 <rect x={210} y={695} width={170} height={48} rx={10} fill="#fef2f2" stroke="#fca5a5" strokeWidth={1} />
-                <text x={295} y={716} textAnchor="middle" fontSize={11} fontWeight={700} fill="#991b1b" fontFamily="system-ui,sans-serif">{"Old 10 → deleted"}</text>
-                <text x={295} y={732} textAnchor="middle" fontSize={10} fill="#dc2626" fontFamily="system-ui,sans-serif">{"garbage collected"}</text>
+                <text x={295} y={716} textAnchor="middle" fontSize={11} fontWeight={700} fill="#991b1b" fontFamily="system-ui,sans-serif">{"10 stays 10"}</text>
+                <text x={295} y={732} textAnchor="middle" fontSize={10} fill="#dc2626" fontFamily="system-ui,sans-serif">{"x now refers to 20"}</text>
             </g>
 
             {/* Summary */}
             <g className="ra-p5-gc-m" style={{ animationDelay: '7.8s' }} opacity={0}>
                 <rect x={20} y={765} width={360} height={34} rx={10} fill="#f1f5f9" stroke="#e2e8f0" strokeWidth={1} />
                 <text x={200} y={788} textAnchor="middle" fontSize={11} fontWeight={700} fill="#334155" fontFamily="system-ui,sans-serif">
-                    {"Reassign = new object → move label → clean up old"}
+                    {"Reassign x by moving its label to 20"}
                 </text>
             </g>
 

@@ -13,13 +13,13 @@ const module4Lessons: PythonLesson[] = [
         title: 'Arithmetic Operators',
         slug: 'arithmetic-operators',
         explanation:
-            'Arithmetic operators let you perform mathematical calculations in Python, just like a calculator. Python supports seven arithmetic operators: addition (+), subtraction (−), multiplication (*), division (/), floor division (//), modulus (%), and exponentiation (**). Division always returns a float, while floor division drops the decimal and returns an integer. The modulus operator gives the remainder after division, and exponentiation raises a number to a power.',
+            'Arithmetic operators let you perform mathematical calculations in Python, just like a calculator. Python supports seven arithmetic operators: addition (+), subtraction (−), multiplication (*), division (/), floor division (//), modulus (%), and exponentiation (**). With integers, / gives a float and // rounds the quotient down toward negative infinity. With a float operand, // gives a float such as 3.0. The modulus operator gives the remainder after division, and exponentiation raises a number to a power.',
         keyPoints: [
             '+ adds two numbers: 5 + 3 → 8.',
             '- subtracts: 10 - 4 → 6.',
             '* multiplies: 3 * 7 → 21.',
             '/ divides and always returns a float: 10 / 3 → 3.333…',
-            '// floor-divides (drops the decimal): 10 // 3 → 3.',
+            '// rounds down. Compare 10 // 3 = 3 with -10 // 3 = -4.',
             '% gives the remainder (modulus): 10 % 3 → 1.',
             '** raises to a power (exponentiation): 2 ** 4 → 16.'
         ],
@@ -73,7 +73,7 @@ const module4Lessons: PythonLesson[] = [
             'and returns True only when both sides are True.',
             'or returns True when at least one side is True.',
             'not flips a boolean: not True → False.',
-            'Logical operators work with any expressions that produce booleans.',
+            'With other values, and and or return one of the operands. For example, 0 or 7 returns 7.',
             'They are commonly used in if statements to check multiple conditions.',
             'Python evaluates left to right and uses short-circuit evaluation.'
         ],
@@ -91,8 +91,8 @@ const module4Lessons: PythonLesson[] = [
             '| (OR) sets a bit to 1 if either bit is 1: 5 | 3 → 7.',
             '^ (XOR) sets a bit to 1 if the bits are different: 5 ^ 3 → 6.',
             '~ (NOT) flips all bits (bitwise complement): ~5 → -6.',
-            '<< (Left Shift) shifts bits left, multiplying by 2: 5 << 1 → 10.',
-            '>> (Right Shift) shifts bits right, dividing by 2: 5 >> 1 → 2.',
+            '<< (Left Shift) shifts bits left, multiplying by 2 per position: 5 << 1 → 10.',
+            '>> (Right Shift) shifts bits right, floor-dividing by 2 per position: 5 >> 1 → 2.',
             'Bitwise operators only work on integers, not floats.'
         ],
         hasEditor: false,

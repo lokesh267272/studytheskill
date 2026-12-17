@@ -12,11 +12,11 @@ const module8Lessons: PythonLesson[] = [
         id: 'py-m8-l1',
         title: 'Introduction to Functions',
         slug: 'introduction-to-functions',
-        explanation: 'A function is a reusable block of code that performs exactly one specific task. Functions allow you to break your program into smaller, modular chunks, reducing repetition and making your code easier to read and maintain.',
+        explanation: 'A function is a reusable block of code that you can call by name. Functions allow you to break your program into smaller, modular chunks, reducing repetition and making your code easier to read and maintain.',
         keyPoints: [
             'Functions are defined using the `def` keyword.',
             'Code inside a function does not execute until the function is "called" using parentheses ().',
-            'Functions isolate code within their own local scope, protecting the rest of your program from accidental side-effects.'
+            'A function has local names. It can still change a shared object such as a list passed to it.'
         ],
         hasEditor: true,
         starterCode: 'def greet():\n    print("Hello, Functions!")\n\ngreet()',

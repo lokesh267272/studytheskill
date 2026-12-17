@@ -1,0 +1,370 @@
+{
+    "py-m2-l1": {
+        "heading": "How many bytes does one letter take?",
+        "body": "A form limits a username to eight bytes. Compare two entries with the same character count. The encode call turns the text into the bytes a UTF-8 file would contain.",
+        "code": "print(len(\"cafe\".encode(\"utf-8\")))\nprint(len(\"café\".encode(\"utf-8\")))",
+        "question": "Which entry takes more space?",
+        "output": "4\n5",
+        "answer": "The accented é needs two bytes in this spelling. Both strings contain four characters. These lengths measure the encoded text alone. A whole Python object occupies additional space."
+    },
+    "py-m2-bits-bytes": {
+        "heading": "Read a sensor byte",
+        "body": "A sensor sends 00100101. The rightmost bit has weight 1. Moving left doubles the weight at each position. Add only the weights whose switches are on.",
+        "code": "reading = 0b00100101\nprint(reading)\nprint(reading + 0b10000000)",
+        "question": "What changes when the leftmost bit turns on?",
+        "output": "37\n165",
+        "answer": "The original byte contributes 32 + 4 + 1. Switching on the high bit adds 128. Try switching off the bit worth 4 in the grid and check that you get 161."
+    },
+    "py-m2-l2": {
+        "heading": "Two names for one score",
+        "body": "A game displays the opening score beside the current score. Trace the names after each line. When opening is assigned, Python reads the value that score has at that moment.",
+        "code": "score = 7\nopening = score\nscore = 9\nprint(opening, score)",
+        "question": "Does opening follow the later change?",
+        "output": "7 9",
+        "answer": "Opening still refers to 7. Assigning a new value to score changes that one binding. To display a live score, read score again at the point where the display is updated."
+    },
+    "py-m2-l3": {
+        "heading": "Swap two seats without losing a name",
+        "body": "Mira and Ravi need to exchange seats. If you assign left = right first, you lose the original left value unless you saved it. Compare that approach with this single assignment.",
+        "code": "left = \"Mira\"\nright = \"Ravi\"\nleft, right = right, left\nprint(left, right)",
+        "question": "Why do both names survive the swap?",
+        "output": "Ravi Mira",
+        "answer": "Python evaluates both expressions on the right before assigning either name on the left. Using two consecutive lines, left = right and right = left, would give Ravi both times."
+    },
+    "py-m2-l4": {
+        "heading": "What happens to the previous price?",
+        "body": "A shop keeps the old price for comparison. Write the value of each name after each line. Pay attention to which name occurs on the left of the final assignment.",
+        "code": "price = 80\nprevious = price\nprice = price + 15\nprint(previous, price)",
+        "question": "Can the old price still be read?",
+        "output": "80 95",
+        "answer": "The expression reads 80 and adds 15. Only price is rebound. The name previous still refers to 80, so assuming that reassignment immediately deletes the old object gives the wrong prediction."
+    },
+    "py-m2-l5": {
+        "heading": "Find the silent spelling bug",
+        "body": "A scoreboard accepts a score for round two. Both assignments below are valid. Imagine that the programmer meant the second line to update the first.",
+        "code": "round_2 = 14\nRound_2 = 18\nprint(round_2)",
+        "question": "Why does the scoreboard show an old value?",
+        "output": "14",
+        "answer": "The capital R introduces a different name. Change the second line to round_2 = 18 to update the original. A digit can follow a letter, so round_2 works while 2_round would fail to parse."
+    },
+    "py-m3-l1": {
+        "heading": "Find the limit of a counter",
+        "body": "A device uses a 40-bit unsigned counter. Each bit has two possible states. The counter starts at zero, so its largest reading is one less than the number of distinct states.",
+        "code": "states = 2 ** 40\nprint(states)\nprint(states - 1)",
+        "question": "What is the last valid reading?",
+        "output": "1099511627776\n1099511627775",
+        "answer": "The subtraction accounts for zero. Python can calculate the next integer too. If you are simulating this device, you must enforce the 40-bit limit yourself."
+    },
+    "py-m3-l2": {
+        "heading": "Why does a total miss its target?",
+        "body": "A timer adds one tenth and two tenths of a second. Predict whether the result equals three tenths exactly. Then compare the gap with a tolerance of one millionth of a second.",
+        "code": "elapsed = 0.1 + 0.2\nprint(elapsed == 0.3)\nprint(abs(elapsed - 0.3) < 0.000001)",
+        "question": "Can both tests give different answers?",
+        "output": "False\nTrue",
+        "answer": "The closest binary fractions introduce a tiny difference. The second comparison accepts that difference for this timer. Choose a tolerance from the accuracy your measurement requires."
+    },
+    "py-m3-l3": {
+        "heading": "Keep a parcel code intact",
+        "body": "A parcel label begins with two zeroes. The first three characters identify a depot. Split the code before converting anything to an integer.",
+        "code": "label = \"00742\"\nprint(label[:3], label[3:])\nprint(int(label))",
+        "question": "Which representation preserves the depot?",
+        "output": "007 42\n742",
+        "answer": "The slice stops just before index 3. The second slice begins there. Conversion treats both leading zeroes as insignificant, so store identifiers as text when their spelling matters."
+    },
+    "py-m3-l4": {
+        "heading": "Read a yes or no setting",
+        "body": "A form sends the text False. Decide whether you want to know if the field contains text or whether the person explicitly chose true.",
+        "code": "reply = \"False\"\nprint(bool(reply))\nprint(reply.lower() == \"true\")",
+        "question": "Which check reads the choice correctly?",
+        "output": "True\nFalse",
+        "answer": "Any nonempty string is truthy. Comparing the normalized text reads the actual choice. For real input, handle unexpected spellings separately so a typo does not silently become a negative answer."
+    },
+    "py-m3-l5": {
+        "heading": "Convert a quantity without losing the label",
+        "body": "A booking form stores the number of tickets as text. You need the original field for the receipt and an integer for the total. Trace what the multiplication operator sees on each line.",
+        "code": "field = \"03\"\ncount = int(field)\nprint(field * 2)\nprint(count * 2)",
+        "question": "Why are the products different?",
+        "output": "0303\n6",
+        "answer": "Multiplying the string repeats it twice. Multiplying the integer doubles the quantity. Conversion left field unchanged, so you still have the original spelling for the receipt."
+    },
+    "py-m3-l6": {
+        "heading": "Allow for an empty response",
+        "body": "Imagine a visitor pressing Enter after typing only spaces. The first line simulates the text returned by input() so this example also runs without an interactive terminal.",
+        "code": "reply = \"   \"\nname = reply.strip()\nprint(\"Hello\", name or \"guest\")",
+        "question": "What greeting does the visitor see?",
+        "output": "Hello guest",
+        "answer": "The strip method removes surrounding whitespace. The resulting empty string is false in a condition, so or supplies the fallback. Replace the first line with reply = input(\"Name? \") in a terminal and try your name."
+    },
+    "py-m4-l1": {
+        "heading": "Place a timestamp before zero",
+        "body": "Divide a timeline into ten-second blocks. Block 0 covers seconds 0 through 9. Where does a measurement taken one second before the start belong?",
+        "code": "second = -1\nprint(second // 10, second % 10)\nprint(int(second / 10))",
+        "question": "Why do the block numbers disagree?",
+        "output": "-1 9\n0",
+        "answer": "Floor division puts second −1 in block −1 at offset 9. Check the identity −1 × 10 + 9 = −1. Converting −0.1 to int rounds toward zero and would put the reading in the wrong block."
+    },
+    "py-m4-l2": {
+        "heading": "Apply a bonus in the right order",
+        "body": "A quiz awards three bonus points and then doubles the score. Keep a running total beside the code and mark when the multiplier takes effect.",
+        "code": "points = 7\npoints += 3\npoints *= 2\nprint(points)",
+        "question": "What if the updates trade places?",
+        "output": "20",
+        "answer": "The bonus raises 7 to 10, then doubling gives 20. Doubling first would give 14 before the bonus, leaving 17. Each update uses the value left by the preceding line."
+    },
+    "py-m4-l3": {
+        "heading": "Test the edges of a booking",
+        "body": "A room is booked from hour 9 until hour 12. The next group may enter exactly at 12. Test the start, the final occupied hour and the handover.",
+        "code": "print(9 <= 9 < 12)\nprint(9 <= 11 < 12)\nprint(9 <= 12 < 12)",
+        "question": "Which endpoint belongs to the next group?",
+        "output": "True\nTrue\nFalse",
+        "answer": "The left comparison includes the start. The strict comparison excludes hour 12 so two adjacent bookings never claim it. Check hour 8 as a fourth test of the lower bound."
+    },
+    "py-m4-l4": {
+        "heading": "Avoid dividing by zero",
+        "body": "A class dashboard checks whether the average score reaches 60. On the first day there are no submissions. Predict which expression Python evaluates first.",
+        "code": "count = 0\ntotal = 0\nprint(count > 0 and total / count >= 60)",
+        "question": "Why is there no exception?",
+        "output": "False",
+        "answer": "The first test fails, which decides the entire and expression. Python skips the division. Reversing the order would attempt to divide by zero before the guard could help."
+    },
+    "py-m4-l5": {
+        "heading": "Read one flag without disturbing the others",
+        "body": "A lamp controller uses the lowest three bits for red, green and blue in that order. The current value 101 in binary means red and blue are on. The green mask selects only the middle bit.",
+        "code": "lamps = 0b101\ngreen = 0b010\nprint(lamps & green)\nprint(lamps | green)",
+        "question": "Is green on, and how do you turn it on?",
+        "output": "0\n7",
+        "answer": "AND finds no shared set bit. OR adds the middle bit while retaining both existing ones, producing 111 in binary. Repeat OR with the same flag and the result stays 7."
+    },
+    "py-m4-l6": {
+        "heading": "Trace a bit past the left edge",
+        "body": "Set A to 129 in the lab by enabling the two outside bits. Choose a left shift of one. Compare the full integer with the part that fits in the eight visible positions.",
+        "code": "a = 129\nprint(a << 1)\nprint((a << 1) & 255)",
+        "question": "Where did the high bit go?",
+        "output": "258\n2",
+        "answer": "Bit 7 moves into position 8 and contributes 256. The mask keeps positions 0 through 7, leaving only the contribution of 2. Change A to 127 to find the largest input that still fits after this shift."
+    },
+    "py-m4-l7": {
+        "heading": "Test two ways to enter a workshop",
+        "body": "The workshop accepts a ticket or a volunteer pass. Set A to True and B to False. Compare the OR result with the AND result in the lab, then reverse the inputs.",
+        "code": "ticket = True\nvolunteer = False\nprint(ticket or volunteer)\nprint(ticket and volunteer)",
+        "question": "Which rule admits a ticket holder alone?",
+        "output": "True\nFalse",
+        "answer": "The first rule needs at least one credential. The second requires both. Testing only two True inputs would hide this difference, so include a case with exactly one credential."
+    },
+    "py-m5-l1": {
+        "heading": "Handle the final seat",
+        "body": "A bus has one seat left. The sign should say Available whenever at least one seat remains. Predict the sign before reducing seats to zero.",
+        "code": "seats = 1\nif seats > 0:\n    print(\"Available\")\nelse:\n    print(\"Full\")",
+        "question": "Which test would incorrectly turn away one passenger?",
+        "output": "Available",
+        "answer": "Using seats > 1 would reject the last seat. Testing at 0, 1 and 2 distinguishes the two conditions. Only one branch executes for each value."
+    },
+    "py-m5-l2": {
+        "heading": "Choose the highest badge earned",
+        "body": "A score of 92 clears two thresholds. Work from the top of the chain and stop at the first true comparison.",
+        "code": "score = 92\nif score >= 90:\n    print(\"Gold\")\nelif score >= 75:\n    print(\"Silver\")\nelse:\n    print(\"Practice\")",
+        "question": "Why does the learner get only one badge?",
+        "output": "Gold",
+        "answer": "The first match ends the chain. Moving the lower threshold to the first position would award Silver to every Gold scorer. Test 74, 75, 89 and 90 before publishing the rules."
+    },
+    "py-m5-l3": {
+        "heading": "Trace a return at the library",
+        "body": "A return desk first checks whether a book was borrowed. Only a borrowed book can be late. Follow the indentation to see which condition controls each message.",
+        "code": "borrowed = True\nlate = False\nif borrowed:\n    if late:\n        print(\"Overdue\")\n    else:\n        print(\"On time\")\nelse:\n    print(\"No loan\")",
+        "question": "Which else runs for this book?",
+        "output": "On time",
+        "answer": "The outer condition passes and the inner one fails. The indented else belongs to the late check. Setting borrowed to False bypasses that entire check and prints No loan."
+    },
+    "py-m5-l4": {
+        "heading": "Find a one-character boundary bug",
+        "body": "In the Age Check diagram set the input to 18. Compare its decision with the second condition below. Both conditions agree at 17 and at 19, so those tests alone cannot catch a missing equals sign.",
+        "code": "age = 18\nprint(age >= 18)\nprint(age > 18)",
+        "question": "Which result matches the diagram?",
+        "output": "True\nFalse",
+        "answer": "The first result follows the inclusive test and reaches Adult. The second excludes exactly 18. In any diagram, write down one value below, one at and one above each cutoff."
+    },
+    "py-m6-l1": {
+        "heading": "Number the odd seats",
+        "body": "An usher walks down one side of a row of ten seats. Count how many seats they check, then change the stop value to 9 and predict which seat disappears.",
+        "code": "visited = 0\nfor seat in range(1, 11, 2):\n    visited += 1\nprint(visited, seat)",
+        "question": "Why is the final seat numbered 9?",
+        "output": "5 9",
+        "answer": "The sequence is 1, 3, 5, 7, 9. A step of two would take the next value to 11, which is excluded. A stop of 9 would exclude seat 9 too and leave four checks."
+    },
+    "py-m6-l2": {
+        "heading": "Pack a partial final box",
+        "body": "There are 13 books and a box holds at most five. Remove only as many books as remain, then count each box. Trace the number left after every pass.",
+        "code": "books = 13\nboxes = 0\nwhile books > 0:\n    books -= min(5, books)\n    boxes += 1\nprint(boxes, books)",
+        "question": "How many books go in the last box?",
+        "output": "3 0",
+        "answer": "The remaining count falls from 13 to 8 to 3 to 0. The third box holds three. Starting at zero should consume no boxes because the test happens before the first pass."
+    },
+    "py-m7-l1": {
+        "heading": "Protect a route while editing a copy",
+        "body": "A delivery driver wants to replace the middle stop and keep the original itinerary. Trace which list each name points to before the change.",
+        "code": "route = [\"A\", \"B\", \"C\"]\nplan = route.copy()\nplan[1] = \"D\"\nprint(route, plan)",
+        "question": "What changes if you remove .copy()?",
+        "output": "['A', 'B', 'C'] ['A', 'D', 'C']",
+        "answer": "A shallow copy creates a second outer list. With plan = route both names would point to the same list and both would show D. A shallow copy can still share nested objects."
+    },
+    "py-m7-l1b": {
+        "heading": "Track a queue after a cancellation",
+        "body": "Two people join a waiting list. One leaves before the next session. Predict the return value of each method separately from the contents of the list.",
+        "code": "queue = [\"Uma\"]\nresult = queue.append(\"Ravi\")\nleft = queue.pop(0)\nprint(result, left, queue)",
+        "question": "Which call returns a name?",
+        "output": "None Uma ['Ravi']",
+        "answer": "append changes the list and returns None. pop removes the person at index 0 and returns that name. Assigning queue = queue.append(\"Ravi\") would lose the reference stored in queue."
+    },
+    "py-m7-l2": {
+        "heading": "Keep a one-stop itinerary",
+        "body": "A route converter always expects a tuple, even for a single stop. Compare what Python counts when a comma is present and when it is missing.",
+        "code": "route = (\"Goa\",)\ntext = (\"Goa\")\nprint(len(route), len(text))",
+        "question": "Why are the lengths different?",
+        "output": "1 3",
+        "answer": "The comma creates a one-item tuple. Parentheses alone group the string, so len counts its three characters. Tuple slots are fixed, although a mutable object stored in a slot can still change."
+    },
+    "py-m7-l2b": {
+        "heading": "Find the first inspection",
+        "body": "An inspection log stores the sequence of results. Count every failure and find its earliest position without altering the record.",
+        "code": "checks = (\"pass\", \"fail\", \"pass\", \"fail\")\nprint(checks.count(\"fail\"), checks.index(\"fail\"))",
+        "question": "What happens if you look for pending?",
+        "output": "2 1",
+        "answer": "There are two failures and the first is at index 1. An absent value gives a count of zero, but index raises ValueError. Test membership first when absence is a valid outcome."
+    },
+    "py-m7-l3": {
+        "heading": "Count unique workshop visitors",
+        "body": "A student can scan the same badge more than once. Keep the original scans for the audit trail and build a separate collection for attendance.",
+        "code": "scans = [12, 7, 12, 9, 7]\nvisitors = set(scans)\nprint(len(scans), len(visitors))\nprint(sorted(visitors))",
+        "question": "How many scans were repeats?",
+        "output": "5 3\n[7, 9, 12]",
+        "answer": "Five scans represent three people, leaving two repeat scans. Sorting gives a stable display order. You still need the original list to know who arrived first."
+    },
+    "py-m7-l3b": {
+        "heading": "Process the same cancellation twice",
+        "body": "A booking service receives a cancellation twice. A second request should leave the same active members without stopping the program.",
+        "code": "active = {\"A\", \"B\"}\nactive.discard(\"B\")\nactive.discard(\"B\")\nprint(sorted(active))",
+        "question": "Why use discard instead of remove?",
+        "output": "['A']",
+        "answer": "The first call removes B. The second finds no B and does nothing. The second remove would raise KeyError, which is useful if a missing member should signal a mistake."
+    },
+    "py-m7-l4": {
+        "heading": "Choose a reliable lookup key",
+        "body": "Two students have the same name. Test what happens when you use that name as a key and then switch to unique roll numbers.",
+        "code": "marks = {\"Asha\": 75}\nmarks[\"Asha\"] = 82\nby_roll = {17: 75, 29: 82}\nprint(len(marks), marks[\"Asha\"], len(by_roll))",
+        "question": "Where did the first mark go?",
+        "output": "1 82 2",
+        "answer": "The second assignment replaces the value under the existing key. Roll numbers keep the records separate. A display name can be useful information even when it is a poor key."
+    },
+    "py-m7-l4b": {
+        "heading": "Count a new item safely",
+        "body": "An inventory starts empty. Use get to handle a missing entry, then record the new quantity. Inspect the dictionary after looking up an unrelated item.",
+        "code": "stock = {}\nstock[\"pen\"] = stock.get(\"pen\", 0) + 3\nprint(stock.get(\"book\", 0))\nprint(stock)",
+        "question": "Did looking up book add it to stock?",
+        "output": "0\n{'pen': 3}",
+        "answer": "The default is the result of the lookup only. The assignment on line two created the pen entry. There is no corresponding assignment for book."
+    },
+    "py-m8-l1": {
+        "heading": "Separate the definition from the call",
+        "body": "A label printer should produce two labels with a divider between them. Trace the program from the first line and mark exactly when the function body executes.",
+        "code": "def label():\n    print(\"Batch A\")\n\nlabel()\nprint(\"---\")\nlabel()",
+        "question": "Why are there only two labels?",
+        "output": "Batch A\n---\nBatch A",
+        "answer": "The def statement binds the name to a function. Only the two calls run its body. Remove the final parentheses and the bare function name produces no output in a script."
+    },
+    "py-m8-l2": {
+        "heading": "Send a parcel in the right direction",
+        "body": "The two city arguments have the same type, so reversing them may cause a logical mistake without a Python error. Compare a positional call and a named call.",
+        "code": "def ship(origin, destination):\n    print(origin, \"to\", destination)\n\nship(\"Goa\", \"Pune\")\nship(destination=\"Goa\", origin=\"Pune\")",
+        "question": "Why does the route reverse?",
+        "output": "Goa to Pune\nPune to Goa",
+        "answer": "The first call matches values by position. The second matches each value to its named parameter. Write out the two bindings before following the print statement."
+    },
+    "py-m8-l3": {
+        "heading": "Use a result twice",
+        "body": "A travel app needs a fare for one passenger and for a group of three. Return a number so the caller can decide what to do with it.",
+        "code": "def fare(stops):\n    return 10 + 5 * stops\n\nsingle = fare(4)\nprint(single, single * 3)",
+        "question": "What if fare only printed the price?",
+        "output": "30 90",
+        "answer": "Four stops cost 20 plus the base fare. A function that only prints and reaches the end returns None, so multiplying that result by three would fail."
+    },
+    "py-m8-l4": {
+        "heading": "Keep separate attendance sheets",
+        "body": "A default list can leak names from one class into the next. Use None to signal that the caller wants a fresh sheet and create it inside the call.",
+        "code": "def register(name, sheet=None):\n    if sheet is None:\n        sheet = []\n    sheet.append(name)\n    return sheet\n\nprint(register(\"A\"))\nprint(register(\"B\"))",
+        "question": "Why is A absent from the second sheet?",
+        "output": "['A']\n['B']",
+        "answer": "Each call builds a new list because no sheet was supplied. A default of sheet=[] would allocate one list when the function was defined, so later calls could inherit earlier names."
+    },
+    "py-m8-l5": {
+        "heading": "Separate a local count from a shared list",
+        "body": "A function can rebind a local name and still change an object passed by the caller. Track the integer and the list independently.",
+        "code": "count = 3\nlog = []\ndef record(items):\n    count = 4\n    items.append(count)\nrecord(log)\nprint(count, log)",
+        "question": "Which change reaches the caller?",
+        "output": "3 [4]",
+        "answer": "The assignment creates a local count. The name items refers to the same list as log, so the appended value remains when the function finishes. Local scope alone cannot prevent side effects."
+    },
+    "py-m8-l6": {
+        "heading": "Split line items from delivery charges",
+        "body": "A receipt has any number of item prices and optional charges. Check how the call assigns the first two values and the named fee.",
+        "code": "def total(*prices, **fees):\n    return sum(prices) + fees.get(\"delivery\", 0)\n\nprint(total(12, 18, delivery=5))\nprint(total(12, 18))",
+        "question": "Where does the five go?",
+        "output": "35\n30",
+        "answer": "The tuple prices contains 12 and 18 in both calls. Only the first fees dictionary has a delivery key. The second lookup returns the default of zero."
+    },
+    "py-m9-l1": {
+        "heading": "Read a class before creating a ticket",
+        "body": "A ticket office has one standard currency. Define it on the class, then read it from the class and from a ticket. Predict whether the first print can run before any ticket exists.",
+        "code": "class Ticket:\n    currency = \"INR\"\n\nprint(Ticket.currency)\nprint(Ticket().currency)",
+        "question": "When does currency become available?",
+        "output": "INR\nINR",
+        "answer": "Python executes the class body when it evaluates the class definition. The first lookup works immediately. The instance can also find the attribute on its class."
+    },
+    "py-m9-l2": {
+        "heading": "Count the remotes in the room",
+        "body": "A room has a shared remote and a spare. One person gives the first remote another name. Compare object identity before assuming there are three remotes.",
+        "code": "class Remote:\n    pass\n\nfirst = Remote()\nshared = first\nspare = Remote()\nprint(first is shared, first is spare)",
+        "question": "How many Remote instances exist?",
+        "output": "True False",
+        "answer": "Only the two calls to Remote() create instances here. The assignment to shared creates another reference to first. The is operator checks whether the references reach the same object."
+    },
+    "py-m9-l3": {
+        "heading": "Initialize a ticket number",
+        "body": "A ticket needs a number that remains available after setup. Compare the local parameter number with the attribute stored on the new instance.",
+        "code": "class Ticket:\n    def __init__(self, number):\n        self.number = number\n\nticket = Ticket(17)\nprint(ticket.number)",
+        "question": "Why write number twice?",
+        "output": "17",
+        "answer": "The name on the right is a local parameter. The target on the left stores that value on this ticket. Merely writing number = number would leave the instance without a number attribute."
+    },
+    "py-m9-l4": {
+        "heading": "Give each team its own roster",
+        "body": "Create two teams and add a member to just one. Look carefully at where the empty list is constructed, since that determines how many lists exist.",
+        "code": "class Team:\n    def __init__(self):\n        self.members = []\n\na = Team()\nb = Team()\na.members.append(\"Nila\")\nprint(a.members, b.members)",
+        "question": "What protects the second roster?",
+        "output": "['Nila'] []",
+        "answer": "Each initialization evaluates [] separately. Moving members = [] into the class body and removing the instance assignment would let both teams find the same shared list."
+    },
+    "py-m9-l5": {
+        "heading": "Separate a successful booking from a failed one",
+        "body": "A booking method should change the remaining seats only when a seat exists. Read the early return carefully before tracing a second booking.",
+        "code": "class Bus:\n    def __init__(self):\n        self.free = 1\n    def book(self):\n        if self.free == 0:\n            return False\n        self.free -= 1\n        return True\n\nbus = Bus()\nprint(bus.book(), bus.book(), bus.free)",
+        "question": "Can the second call make the count negative?",
+        "output": "True False 0",
+        "answer": "Python evaluates the arguments left to right. The first call uses the final seat. The second returns before subtraction. Returning a boolean lets the caller decide how to report the result."
+    },
+    "py-m9-l6": {
+        "heading": "See which object receives a call",
+        "body": "A method can be reached through an instance or explicitly through its class. Compare the two calls and identify the object used as self in each.",
+        "code": "class Meter:\n    def read(self):\n        return self.value\n\nm = Meter()\nm.value = 6\nprint(m.read(), Meter.read(m))",
+        "question": "Where is the first argument in m.read()?",
+        "output": "6 6",
+        "answer": "Looking up read through m binds the method to m. The class form passes m explicitly. The spelling self is a convention that makes this instance argument easy to recognize."
+    },
+    "py-m9-l7": {
+        "heading": "Build a small lending desk",
+        "body": "A library owns one copy of a book. A successful loan records a borrower. A second request must preserve that record until the first copy is returned. Trace both calls before reading the final attribute.",
+        "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n        self.reader = None\n    def lend(self, name):\n        if self.reader is not None:\n            return False\n        self.reader = name\n        return True\n\nbook = Book(\"Rivers\")\nprint(book.lend(\"Uma\"))\nprint(book.lend(\"Dev\"))\nprint(book.title, book.reader)",
+        "question": "Who holds the book after both calls?",
+        "output": "True\nFalse\nRivers Uma",
+        "answer": "The first call replaces None with Uma. The guard in the second call prevents Dev from overwriting her name. Add a return_book method that resets reader to None, then check that Dev can borrow the same copy."
+    }
+}

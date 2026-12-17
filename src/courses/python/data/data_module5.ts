@@ -66,8 +66,12 @@ const module5Lessons: PythonLesson[] = [
         id: 'py-m5-l4',
         title: 'Interactive Conditional Operators',
         slug: 'interactive-conditional-operators',
-        explanation: '',
-        keyPoints: [],
+        explanation: "A condition splits a program into paths. In the Age Check exercise the test includes 18, so ages 17 and 18 take different paths. Trace each input from Start to the first condition and follow the arrow that matches its result. The labels describe the rule chosen for this exercise.",
+        keyPoints: [
+            "Predict the output before pressing Run Logic.",
+            "Try 17, 18 and 19 to test both sides of the boundary.",
+            "Switch to Temperature and see which tests are skipped after the first match."
+        ],
         hasEditor: false,
         animationType: 'logic-flow-lab-interactive'
     }

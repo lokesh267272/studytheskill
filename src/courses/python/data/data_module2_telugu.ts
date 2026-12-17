@@ -1,11 +1,10 @@
 export const module2Telugu: Record<string, any> = {
     'py-m2-l1': {
-        explanation:
-            'Computer lo memory (RAM) untundi, adi chinna chinna numbered cells tho tayaru ayyindi. Prathi cell lo oka piece of data store cheyochu. Variables ee cells ki friendly names istaayi, so mee program oka value okasari store chesi, raw addresses gurtu pettukokunda chala saarlu use cheyagaladu.',
+        explanation: "Program run avutunnappudu data RAM lo untundi. Grid lo prati cell oka byte ni chupistundi. Python object ki chala bytes avasaram kavachu. Oke object ki rendu perlu undavachu.",
         keyPoints: [
-            'RAM ante numbered storage cells grid.',
-            'Variables ante memory cells ki point chese labels.',
-            'Value store cheyadam ante specific cell lo data rayadam.'
+            "Ee model lo prati address oka byte ni suchistundi.",
+            "Memory addresses ni Python manage chestundi.",
+            "Rendu perlu oke list ni suchinchavachu."
         ]
     },
     'py-m2-bits-bytes': {
@@ -18,35 +17,33 @@ export const module2Telugu: Record<string, any> = {
         ]
     },
     'py-m2-l2': {
-        explanation:
-            'Variable ante memory lo store chesina value ki point chese oka name. Daanni oka box meeda label antukondi — label ante variable name, box lopala data ante value. Meeru x = 10 raasthe, Python memory lo oka box create chesi, 10 lopala petti, "x" ane label antistundi, so meeru tarvata danni kanukkovachu.',
+        explanation: "Python lo variable oka object ki pettina peru. Diagram lo label peru, box object. Oke box ki rendu labels pedithe rendu perla tho ade value chadavachu.",
         keyPoints: [
-            'Variable ante value ki point chese oka name.',
-            'Idi memory location ki oka label laaga pani chestundi.',
-            'x = 10 ante: box create cheyandi, 10 store cheyandi, x ani label pettandi.'
+            "x = 10 ante x ane peru 10 ni suchistundi.",
+            "Python mundu unna integer object ni malli vadavachu.",
+            "Peru define cheyakunda vadithe NameError ravachu."
         ]
     },
     'py-m2-l3': {
         explanation:
-            'Assignment ante oka name ni oka value ki connect cheyadam. Meeru x = 10 raasthe, Python first value 10 ni memory lo create chestundi, tarvata x ane label create chesi, aa label ni aa value ki bind chestundi. = sign math lo "equals" kaadu — idi "ee value ni ee name ki assign cheyyi" ani meaning.',
+            'Assignment ante oka name ni oka value ki connect cheyadam. Meeru x = 10 raasthe, Python first right side expression ni evaluate chestundi, tarvata x ane label create chesi, aa label ni aa value ki bind chestundi. = sign math lo "equals" kaadu — idi "ee value ni ee name ki assign cheyyi" ani meaning.',
         keyPoints: [
             'x = 10 ante: x ane name ki 10 value assign cheyyi.',
-            'Python first value create chesi, tarvata name ni daniki bind chestundi.',
+            'Python first expression evaluate chesi, tarvata name ni daniki bind chestundi.',
             '= sign assignment operator, math equality check kaadu.'
         ]
     },
     'py-m2-l4': {
-        explanation:
-            'x = 10 tarvata x = 20 raasthe, Python 10 ni change cheyadu. Adi vere memory location lo brand-new object 20 create chesi, x label ni daniki move chestundi. Old 10, ippudu label ledu, garbage collection dwara automatically delete avtundi. Anduke reassignment ante "label move cheyadam," "box edit cheyadam" kaadu.',
+        explanation: "x = 10 tarvata x = 20 raasthe x ippudu 20 ni suchistundi. Vere peru inka 10 ni suchinchavachu. Python mundu unna object ni kuda vadavachu.",
         keyPoints: [
-            'Reassignment memory lo new object create chestundi — old danini edit cheyadu.',
-            'Variable label old value nundi detach ayyi new value ki point chestundi.',
-            'Old, unreferenced value ni Python automatically garbage-collect chestundi.'
+            "Assignment tho peru suchinche object marutundi.",
+            "Oke list ni rendu perlu suchisthe list lo chesina marpu renditilo kanipistundi.",
+            "Object ni evaru cherukolenappudu Python dani memory ni tarvata vidudala cheyavachu."
         ]
     },
     'py-m2-l5': {
         explanation:
-            'Python variable names letter leda underscore tho start avvali, mariyu letters, digits, mariyu underscores matrame undochu. Names case-sensitive, so "score" mariyu "Score" different variables. Python reserved keywords like class, if, leda return ni variable names ga vadakoodadu.',
+            'ASCII vadinappudu Python variable names letter leda underscore tho start avvali, mariyu letters, digits, mariyu underscores matrame undochu. Names case-sensitive, so "score" mariyu "Score" different variables. Python reserved keywords like class, if, leda return ni variable names ga vadakoodadu.',
         keyPoints: [
             'Letter (a–z, A–Z) leda underscore (_) tho start avvali.',
             'Letters, digits (0–9), mariyu underscores matrame undochu.',

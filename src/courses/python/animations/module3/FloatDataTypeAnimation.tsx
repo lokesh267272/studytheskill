@@ -119,7 +119,7 @@ function DesktopLayout() {
             <text x="415" y="146" fontSize="14" fill="#fbbf24" fontWeight="bold">real number</text>
             <text x="510" y="146" fontSize="14" fill="#e2e8f0"> using a decimal point or scientific notation.</text>
             <text x="52" y="166" fontSize="13" fill="#94a3b8">In Python, floats are implemented using double precision, providing </text>
-            <text x="515" y="166" fontSize="13" fill="#34d399" fontWeight="bold">~15 decimal places</text>
+            <text x="515" y="166" fontSize="13" fill="#34d399" fontWeight="bold">~15 significant digits</text>
             <text x="655" y="166" fontSize="13" fill="#94a3b8"> of accuracy.</text>
 
             {/* ── 02 NUMBER LINE ── */}
@@ -188,7 +188,7 @@ function DesktopLayout() {
             <rect x="462" y="426" width="454" height="30" rx="4" fill="#1e293b" />
             <text x="478" y="446" fontSize="13" fill="#94a3b8">Precision</text>
             <rect x="784" y="430" width="127" height="22" rx="11" fill="#064e3b" />
-            <text x="847" y="445" textAnchor="middle" fontSize="13" fill="#34d399" fontWeight="bold">~15 decimals</text>
+            <text x="847" y="445" textAnchor="middle" fontSize="13" fill="#34d399" fontWeight="bold">~15 sig. digits</text>
             <rect x="462" y="462" width="454" height="30" rx="4" fill="#0f172a" />
             <text x="478" y="482" fontSize="13" fill="#94a3b8">Operators</text>
             <text x="620" y="483" fontSize="15" fill="#7dd3fc" fontFamily="'Courier New', monospace" fontWeight="bold">+  −  *  /  %  **  //</text>
@@ -257,7 +257,7 @@ function MobileLayout() {
             <text x="146" y="208" fontSize="14" fill="#fbbf24" fontWeight="bold">real number</text>
             <text x="60" y="228" fontSize="14" fill="#e2e8f0">using a decimal or scientific format.</text>
             <text x="26" y="250" fontSize="13" fill="#94a3b8">Uses IEEE 754 double precision — </text>
-            <text x="26" y="270" fontSize="13" fill="#34d399" fontWeight="bold">~15 decimal places</text>
+            <text x="26" y="270" fontSize="13" fill="#34d399" fontWeight="bold">~15 significant digits</text>
             <text x="160" y="270" fontSize="13" fill="#94a3b8"> of accuracy.</text>
 
             {/* ── 02 NUMBER LINE ── */}
@@ -317,7 +317,7 @@ function MobileLayout() {
             {[
                 { y: 755, bg: "#1e293b", label: "Type Name", val: "float", valFill: "#fbbf24", badge: false, fs: "17" },
                 { y: 793, bg: "#0f172a", label: "Mutable?", val: "Immutable", valFill: "#fca5a5", badge: true, badgeFill: "#7f1d1d", fs: "14" },
-                { y: 831, bg: "#1e293b", label: "Precision", val: "~15 decimals", valFill: "#34d399", badge: true, badgeFill: "#064e3b", fs: "15" },
+                { y: 831, bg: "#1e293b", label: "Precision", val: "~15 sig. digits", valFill: "#34d399", badge: true, badgeFill: "#064e3b", fs: "15" },
                 { y: 869, bg: "#0f172a", label: "Operators", val: "+  −  *  /  %  **  //", valFill: "#7dd3fc", badge: false, valX: 110, fs: "16" },
                 { y: 907, bg: "#1e293b", label: "Category", val: "Numeric Type", valFill: "#c084fc", badge: false, fs: "15" },
             ].map(({ y, bg, label, val, valFill, badge, badgeFill, valX, fs }, i) => (
@@ -325,8 +325,8 @@ function MobileLayout() {
                     <rect x="22" y={y} width="376" height="32" rx="4" fill={bg} />
                     <text x="36" y={y + 21} fontSize="14" fill="#94a3b8">{label}</text>
                     {badge
-                        ? <><rect x={valX || 250} y={y + 4} width={val === "~15 decimals" ? 130 : 110} height="24" rx="12" fill={badgeFill} />
-                            <text x={(valX || 250) + (val === "~15 decimals" ? 65 : 55)} y={y + 20} textAnchor="middle" fontSize={fs} fill={valFill} fontWeight="bold">{val}</text></>
+                        ? <><rect x={valX || 250} y={y + 4} width={val === "~15 sig. digits" ? 130 : 110} height="24" rx="12" fill={badgeFill} />
+                            <text x={(valX || 250) + (val === "~15 sig. digits" ? 65 : 55)} y={y + 20} textAnchor="middle" fontSize={fs} fill={valFill} fontWeight="bold">{val}</text></>
                         : <text x={valX || 386} y={y + 21} textAnchor={valX ? "start" : "end"} fontSize={fs} fill={valFill} fontWeight={i === 0 ? "bold" : "normal"} fontFamily={i === 0 || i === 3 ? "'Courier New', monospace" : "system-ui, sans-serif"}>{val}</text>
                     }
                 </g>

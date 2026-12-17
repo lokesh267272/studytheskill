@@ -5,7 +5,7 @@ export const module8Telugu: Record<string, any> = {
         keyPoints: [
             'Functions ni `def` keyword tho define chestaru.',
             'Function lopala code parentheses () tho call cheste thappa run avvadu.',
-            'Functions code ni vaati own local scope lo isolate chestaayi, so mee program lo accidental side-effects raavu.'
+            'Function ki local names untayi. Argument ga ichina list ni function marchavachu.'
         ]
     },
     'py-m8-l2': {
